@@ -22,6 +22,7 @@
 
 use std::collections::BTreeMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::sync::LazyLock;
 
 use bsv_rs::primitives::bsv::sighash::{TxInput as SigTxInput, TxOutput as SigTxOutput};
 use bsv_rs::script::spend::{Spend, SpendParams};
@@ -138,7 +139,8 @@ pub fn word_for(spend_height: u32, utxo_height: u32, consensus: bool) -> Option<
 /// * `require_push_only`: the default mode's knob (read only when `flags` is `None`;
 ///   under a word push-only is the word's rule, `interpreter.cpp:2321–2334`).
 /// * `memory_limit`: `None` = bsv-rs's `DEFAULT_MEMORY_LIMIT` (32,000,000 bytes per
-///   stack, `spend.rs:109`), a LOCAL budget reported as `undecided`.
+///   stack, `spend.rs:109`), a LOCAL budget reported as `undecided`; no budget where the
+///   harness is linked to a source tree of bsv-rs (`unnamed_budget`).
 /// * the script-number length limit (0.3.28, bsv-rs#17): under a word the crate applies
 ///   the reference's limit by itself (`Spend::max_script_num_length`, `spend.rs:525–537`:
 ///   the coin's era's consensus width on the block path, the policy default of 10,000 on
@@ -274,7 +276,23 @@ fn panic_message(p: Box<dyn std::any::Any + Send>) -> String {
         .unwrap_or_else(|| "<non-string panic payload>".into())
 }
 
-/// Run input `i` of `tx` against `prevouts[i]` through the pinned bsv-rs engine.
+/// The budget a configuration that names none runs under. `None`, the crate's own default, at the
+/// pinned release: every record of this repository says how that release behaves as it ships.
+/// `usize::MAX`, bsv-rs's documented model of a node run with 0, where the lock carries bsv-rs with
+/// no `source`, a tree in place of the release: bsv-rs's own check builds the harness so
+/// (`.github/scripts/sibling_harness.py` there) and asks what the node decides, which a change of the
+/// tree's default must not move. The node's own stack limits are the flag word's in either case.
+fn unnamed_budget(lock: &str) -> Option<usize> {
+    lock.split("\n\n")
+        .any(|package| package.contains("name = \"bsv-rs\"\n") && !package.contains("\nsource = "))
+        .then_some(usize::MAX)
+}
+
+/// `unnamed_budget` of the lock this harness was built with.
+static UNNAMED_BUDGET: LazyLock<Option<usize>> =
+    LazyLock::new(|| unnamed_budget(include_str!("../Cargo.lock")));
+
+/// Run input `i` of `tx` against `prevouts[i]` through the bsv-rs engine the harness links.
 #[allow(
     clippy::result_large_err,
     reason = "the closure returns Spend::validate's own error, the pinned bsv-rs crate's type"
@@ -333,7 +351,7 @@ pub fn run_input(
             unlocking_script: unlock,
             input_sequence: input.sequence,
             lock_time: tx.lock_time,
-            memory_limit: cfg.memory_limit,
+            memory_limit: cfg.memory_limit.or(*UNNAMED_BUDGET),
             // No opt-in local work cap: retain the recorded evaluator configuration.
             work_limit: None,
         });
@@ -477,5 +495,19 @@ mod tests {
         );
         let j = EngineConfig::per_input().to_json();
         assert_eq!(EngineConfig::from_json(&j), EngineConfig::per_input());
+    }
+
+    /// The pinned release keeps its own default; the same lock with bsv-rs as a tree (cargo writes no
+    /// `source` and no `checksum` for a path) names no budget.
+    #[test]
+    fn a_tree_of_bsv_rs_runs_under_no_budget_and_the_pinned_release_under_its_own() {
+        let pinned = include_str!("../Cargo.lock");
+        assert_eq!(unnamed_budget(pinned), None);
+        let (before, package) = pinned.split_once("name = \"bsv-rs\"\n").unwrap();
+        let mut lines: Vec<&str> = package.lines().collect();
+        assert!(lines[1].starts_with("source = ") && lines[2].starts_with("checksum = "));
+        lines.drain(1..3);
+        let tree = format!("{before}name = \"bsv-rs\"\n{}\n", lines.join("\n"));
+        assert_eq!(unnamed_budget(&tree), Some(usize::MAX));
     }
 }
