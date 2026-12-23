@@ -11,7 +11,7 @@ no-default-features = false
 [advisories]
 version = 2
 # every advisory is an error (version 2: vulnerability, unmaintained, unsound and yanked all deny); an exception is a
-# dated `ignore` entry with its reason (none on 2026-10-14; one since 2026-10-26)
+# dated `ignore` entry with its reason (none on 2026-10-14; one since 2026-10-26, seven since 2026-12-23)
 yanked = "deny"
 ignore = [
   # 2026-10-26, #178: RUSTSEC-2026-0387 (issued 2026-10-23) on crypto-bigint 0.5.5, reached only through bsv-rs 0.7.0's
@@ -20,6 +20,16 @@ ignore = [
   # harness: it signs with deterministic test keys and holds no secret worth a timing channel. The entry leaves in the
   # landing that re-pins a bsv-rs release on k256 0.14 and p256 0.14.
   { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.5 under bsv-rs 0.7.0's k256/p256 0.13; test keys only; #178, Calhooon/bsv-rs#265" },
+  # 2026-12-23: six advisories on bsv-rs 0.7.0 itself (issued 2026-11-10 to 2026-11-13), each fixed in a 0.8 release. The
+  # pinned release is the harness's SUBJECT (docs/PROVENANCE.md section 1a): the corpora and the witness manifests record
+  # how 0.7.0 behaves, so its version moves only in a re-pin that records them again, never for an advisory. The harness
+  # reads this repository's corpora and holds no secret. The six leave in the landing that re-pins bsv-rs at 0.8.9 or later.
+  { id = "RUSTSEC-2026-0497", reason = "bsv-rs 0.7.0, the pinned subject: Transaction::from_json holds a malformed input txid as the zero txid; fixed in 0.8.6; no binary of the harness calls it" },
+  { id = "RUSTSEC-2026-0498", reason = "bsv-rs 0.7.0, the pinned subject: the transaction readers accept trailing bytes; fixed in 0.8.5; run_wire records what the pinned readers answer" },
+  { id = "RUSTSEC-2026-0499", reason = "bsv-rs 0.7.0, the pinned subject: Signature::from_der accepts a signature that is not strict DER; fixed in 0.8.6; the corpora record the pinned verdicts" },
+  { id = "RUSTSEC-2026-0500", reason = "bsv-rs 0.7.0, the pinned subject: BEEF validation accepts a raw entry that is not a transaction; fixed in 0.8.5; run_wire records what the pinned reader answers" },
+  { id = "RUSTSEC-2026-0501", reason = "bsv-rs 0.7.0, the pinned subject: Shamir recovery accepts a share at x = 0; fixed in 0.8.7; no binary of the harness calls it" },
+  { id = "RUSTSEC-2026-0529", reason = "bsv-rs 0.7.0, the pinned subject: KVStoreInterpreter::verify_signature_legacy answers true for every token; fixed in 0.8.9; no binary of the harness calls it" },
 ]
 
 [licenses]
