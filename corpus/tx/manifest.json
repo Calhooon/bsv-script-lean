@@ -288,5 +288,5 @@
   ],
   "engine_executions": 440,
   "generated": "2026-09-28",
-  "provenance": "the tx.* families with bsv-rs 0.3.30's SCRIPT verdicts under the reference's word per input (a pre-Genesis coin is not applicable to the crate: undecided); the transaction-level gate is the spec's (Bsvs.Run.txGate) and the node's (the block road): never the crate's; every outpoint synthetic (sha256 of the entry id and the input's label), rewritten to the funding outpoints by the road at run time; nothing from the private programs"
+  "provenance": "the tx.* families with bsv-rs 0.12.0's SCRIPT verdicts under the reference's word per input (a spend in a block from before Genesis is not applicable to the crate: undecided); the transaction-level gate is the spec's (Bsvs.Run.txGate) and the node's (the block road): never the crate's; every outpoint synthetic (sha256 of the entry id and the input's label), rewritten to the funding outpoints by the road at run time; nothing from the private programs"
 }

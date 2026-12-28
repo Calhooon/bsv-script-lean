@@ -45,7 +45,7 @@ REFERENCE = {
     "tx_invalid": "corpus/reference/bitcoin-sv-v1.2.3-tx_invalid.json",
     "sighash": "corpus/sighash/bitcoin-sv-v1.2.3-sighash.json",
     "sighash_mainnet": "corpus/sighash/mainnet.jsonl",
-    "ecdsa": "corpus/crypto/ecdsa-bsv-rs-0.7.0.jsonl",
+    "ecdsa": "corpus/crypto/ecdsa-bsv-rs-0.12.0.jsonl",
 }
 ALL = list(SCRIPT_CORPORA) + list(BLOCK_CORPORA) + list(REFERENCE)
 
@@ -344,7 +344,7 @@ def run_sighash_mainnet(path):
 
 
 def run_ecdsa(path):
-    """corpus/crypto/ecdsa-bsv-rs-0.7.0.jsonl: the equation alone (docs/DESIGN.md:311-314:
+    """corpus/crypto/ecdsa-bsv-rs-0.12.0.jsonl: the equation alone (docs/DESIGN.md:311-314:
     1,340 cases from 200 signatures, labelled BY CONSTRUCTION, not a node's verdict): the
     key decoded, the signature parsed, the digest read big-endian, the equation. Its
     column is a self-check of the curve, reported apart from the node comparisons."""

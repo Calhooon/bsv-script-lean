@@ -33,11 +33,13 @@ fn arg(args: &[String], name: &str) -> Option<String> {
         .and_then(|i| args.get(i + 1).cloned())
 }
 
-/// The provenance's "bsv-rs X.Y.Z's verdicts" re-stamped to the linked version on `--record` (a
+/// The provenance's "bsv-rs X.Y.Z's verdicts" (or "'s SCRIPT verdicts", corpus/tx) re-stamped to the linked version on `--record` (a
 /// provenance that names no such clause is left as it is).
 fn restamp_provenance(p: &str) -> String {
-    let needle = "'s verdicts";
-    if let Some(end) = p.find(needle) {
+    let clause = p
+        .find("'s verdicts")
+        .or_else(|| p.find("'s SCRIPT verdicts"));
+    if let Some(end) = clause {
         if let Some(start) = p[..end].rfind("bsv-rs ") {
             let v = &p[start + 7..end];
             if !v.is_empty() && v.chars().all(|c| c.is_ascii_digit() || c == '.') {

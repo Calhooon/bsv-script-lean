@@ -121,9 +121,9 @@ pub fn word_for(spend_height: u32, utxo_height: u32, consensus: bool) -> Option<
     let mut word =
         base.without(ScriptFlags::UTXO_AFTER_GENESIS | ScriptFlags::UTXO_AFTER_CHRONICLE);
     if let Some(coin) = ProtocolEra::mainnet(utxo_height) {
-        word = word | ScriptFlags::UTXO_AFTER_GENESIS;
+        word |= ScriptFlags::UTXO_AFTER_GENESIS;
         if coin.is_chronicle() {
-            word = word | ScriptFlags::UTXO_AFTER_CHRONICLE;
+            word |= ScriptFlags::UTXO_AFTER_CHRONICLE;
         }
     }
     Some(word)
