@@ -10,7 +10,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -39,7 +39,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -68,7 +68,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -107,7 +107,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -146,7 +146,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -185,7 +185,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -224,7 +224,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -263,7 +263,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -302,7 +302,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -331,7 +331,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -370,7 +370,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -399,7 +399,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -428,7 +428,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -467,7 +467,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -496,7 +496,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -525,7 +525,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -554,7 +554,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -593,7 +593,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -620,7 +620,7 @@
     "engine_config": {
       "not_applicable_entries": 18,
       "recorded": {
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version",
         "require_push_only": true,
         "words": "per-input"
@@ -650,7 +650,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -677,7 +677,7 @@
     "engine_config": {
       "not_applicable_entries": 3,
       "recorded": {
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version",
         "require_push_only": true,
         "words": "per-input"
@@ -698,8 +698,8 @@
     "witnesses": 0
   },
   "million": {
-    "aborts_as_witnesses": 4,
-    "agree_block": 0,
+    "aborts_as_witnesses": 0,
+    "agree_block": 4,
     "agree_mempool": 4,
     "bsv-rs": "0.12.0",
     "corpus": "../corpus/million/witnesses.jsonl",
@@ -708,7 +708,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -718,23 +718,13 @@
     "entries": 4,
     "file": "million.jsonl",
     "generated": "2026-12-28",
-    "rules": [
-      {
-        "column": "spec",
-        "decided_by": "the reference decides the input (its verdict recorded in the entry as sv-node@v1.2.2 on both instances, corpus/INDEX.md §4c; the spec's verdict in the witness); bsv-rs 0.12.0 spend/limits.rs (the LOCAL budget in force, memory_limit() 81: 100,000,000 bytes, named by engine.rs's RELEASE_BUDGET, the figure bsv-rs 0.3.30 to 0.7.0 took by themselves under a word; the crate's own default is 32,000,000 in every mode at 0.12.0, limits.rs:44), charged before any growth beside the word's own stack figures (check_node_budget 267, a verdict); the reference bounds an element after Genesis by the stack memory budget alone (limitedstack; configscriptpolicy.cpp:139–154; the consensus budget is the operator's MANDATORY -maxstackmemoryusageconsensus, bitcoind.cpp:140–157, 0 meaning INT64_MAX, configscriptpolicy.cpp:280–283 and consensus.h:82, and the spec's oracle sets 0, harness/oracle/bitcoin.conf:40; OP_NUM2BIN's own bound INT32_MAX at interpreter.cpp:1749–1752) and a number by its length at the read (script_num.cpp:62 → interpreter.cpp:1807–1810) or at the shift's result (script_num.cpp:303–317 at v1.2.3); through 0.3.29 the default mode's budget applied in every mode (spend.rs:73 at 0.3.29, spend.rs:72 at 0.3.28): the Finding on #47 (5860579463) is the block path's budget at 0.3.30; the class stays for the seeded run's six (T3's call and the parent's decision, 2026-09-28): under memory_limit Some(usize::MAX), the oracle's budget, each of the four witness lines gives the spec's verdict ([X-local] in T3's window, its sitting-4 END BLOCK, 2026-09-28T13:23:23Z)",
-        "entries": 4,
-        "from": "million-seed-969309",
-        "rule": "engine.resource-abort",
-        "ruling": "impl-wrong",
-        "witness": "witness-million-spec-engine.resource-abort-million-seed-969309"
-      }
-    ],
-    "sha256": "dab6df880c8039e34b57b0ad5a42591546c857d0944a3fef3225c5d589a76494",
+    "rules": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "spec": "spec@cb7e46e",
     "spec_config": "sv-mainnet-default",
     "undecided": 0,
     "unknown_messages": {},
-    "witnesses": 1
+    "witnesses": 0
   },
   "road": {
     "aborts_as_witnesses": 0,
@@ -747,7 +737,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -777,7 +767,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -806,7 +796,7 @@
       "recorded": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       },
@@ -833,7 +823,7 @@
     "engine_config": {
       "not_applicable_entries": 8,
       "recorded": {
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version",
         "require_push_only": true,
         "words": "per-input"
@@ -861,7 +851,7 @@
     "engine_config": {
       "not_applicable_entries": 4,
       "recorded": {
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version",
         "require_push_only": true,
         "words": "per-input"

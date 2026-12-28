@@ -10,6 +10,9 @@ Kinds: make-check, make-check-box and make-check-modal are the tripwire's record
 
 | stamp (UTC) | record | kind | commit | verdict | cited by |
 |---|---|---|---|---|---|
+| 2026-12-28 16:49:57 | [20261228-164957-column-bsv-rs-0.12.0-s3.txt](20261228-164957-column-bsv-rs-0.12.0-s3.txt) | measurement |  |  |  |
+| 2026-12-28 16:49:57 | [20261228-164957-column-bsv-rs-0.12.0-s3.md](20261228-164957-column-bsv-rs-0.12.0-s3.md) | measurement |  |  | `docs/WRITE-UP.md` |
+| 2026-12-28 16:49:57 | [20261228-164957-column-bsv-rs-0.12.0-s3.json](20261228-164957-column-bsv-rs-0.12.0-s3.json) | measurement |  |  |  |
 | 2026-12-28 16:05:00 | [20261228-160500-repin-bsv-rs-0.12.0-s3.md](20261228-160500-repin-bsv-rs-0.12.0-s3.md) | other |  |  | `docs/PROVENANCE.md`, `docs/STATE-OF-THE-WORLD.md` |
 | 2026-12-28 16:00:41 | [20261228-160041-wire-bsv-rs-0.12.0-s3.jsonl](20261228-160041-wire-bsv-rs-0.12.0-s3.jsonl) | other |  |  |  |
 | 2026-12-28 15:50:04 | [20261228-155004-column-bsv-rs-0.12.0-s3.txt](20261228-155004-column-bsv-rs-0.12.0-s3.txt) | measurement |  |  |  |

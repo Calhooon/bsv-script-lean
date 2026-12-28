@@ -467,7 +467,7 @@
       "name": "bsv-rs",
       "version": "0.12.0",
       "config": {
-        "memory_limit": 100000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version",
         "require_push_only": true,
         "words": "per-input"
@@ -644,7 +644,7 @@
   ],
   "engine_executions": 10413,
   "generated": "2026-10-06",
-  "provenance": "the generator families of #26 with bsv-rs 0.12.0's verdicts under the reference's word per input (the coin's era from the prevout's height, the spend's from params.spend_height; a pre-Genesis spend or coin undecided for bsv-rs); synthetic outpoints = sha256 of the entry id; nothing of any private program; the 32 MB number rungs are built in the script by OP_NUM2BIN, never pushed",
+  "provenance": "the generator families of #26 with bsv-rs 0.12.0's verdicts under the reference's word per input (the coin's era from the prevout's height, the spend's from params.spend_height; a spend in a block from before Genesis is not applicable to the crate: undecided); synthetic outpoints = sha256 of the entry id; nothing of any private program; the 32 MB number rungs are built in the script by OP_NUM2BIN, never pushed",
   "sha256_private": "2cc46823f40dd6def60cfbc8d39ff2c8612985813fbdd8ca6aa6bf16af59ba4f",
   "withheld_entries": 150,
   "withheld_groups": {
