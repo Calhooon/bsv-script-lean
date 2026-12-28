@@ -128,8 +128,7 @@ The rule vocabulary of `corpus/INDEX.md` §2 with the number of entries of the g
 | `engine.word-out-of-scope` | cpp-opcode | spec | 77263 | open | `witness-cpp-opcode-spec-engine.word-out-of-scope-cpp-opcode-144216` |
 | `engine.word-out-of-scope` | cpp-script | spec | 67634 | open | `witness-cpp-script-spec-engine.word-out-of-scope-cpp-script-00128` |
 | `engine.word-out-of-scope` | cpp-script_P2SH | spec | 8 | open | `witness-cpp-script_P2SH-spec-engine.word-out-of-scope-cpp-script_P2SH-00063` |
-| `engine.word-out-of-scope` | cpp-transaction | spec | 59 | open | `witness-cpp-transaction-spec-engine.word-out-of-scope-cpp-transaction-00044` |
-| `engine.word-out-of-scope` | cpp-txvalidationcache-t100-g102-c102 | spec | 2048 | open | `witness-cpp-txvalidationcache-t100-g102-c102-spec-engine.word-out-of-scope-cpp-txvalidationcache-00005` |
-| `engine.word-out-of-scope` | cpp-txvalidationcache-t101-g102-c1 | spec | 2 | open | `witness-cpp-txvalidationcache-t101-g102-c1-spec-engine.word-out-of-scope-cpp-txvalidationcache-172037` |
-| `engine.word-out-of-scope` | cpp-txvalidationcache-t101-g103-c103 | spec | 6144 | open | `witness-cpp-txvalidationcache-t101-g103-c103-spec-engine.word-out-of-scope-cpp-txvalidationcache-114693` |
+| `engine.word-out-of-scope` | cpp-transaction | spec | 21 | open | `witness-cpp-transaction-spec-engine.word-out-of-scope-cpp-transaction-00044` |
+| `engine.word-out-of-scope` | cpp-txvalidationcache-t100-g102-c102 | spec | 1024 | open | `witness-cpp-txvalidationcache-t100-g102-c102-spec-engine.word-out-of-scope-cpp-txvalidationcache-00005` |
+| `engine.word-out-of-scope` | cpp-txvalidationcache-t101-g103-c103 | spec | 3072 | open | `witness-cpp-txvalidationcache-t101-g103-c103-spec-engine.word-out-of-scope-cpp-txvalidationcache-114693` |
 

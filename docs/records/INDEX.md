@@ -10,8 +10,10 @@ Kinds: make-check, make-check-box and make-check-modal are the tripwire's record
 
 | stamp (UTC) | record | kind | commit | verdict | cited by |
 |---|---|---|---|---|---|
+| 2026-12-28 16:05:00 | [20261228-160500-repin-bsv-rs-0.12.0-s3.md](20261228-160500-repin-bsv-rs-0.12.0-s3.md) | other |  |  | `docs/PROVENANCE.md`, `docs/STATE-OF-THE-WORLD.md` |
+| 2026-12-28 16:00:41 | [20261228-160041-wire-bsv-rs-0.12.0-s3.jsonl](20261228-160041-wire-bsv-rs-0.12.0-s3.jsonl) | other |  |  |  |
 | 2026-12-28 15:50:04 | [20261228-155004-column-bsv-rs-0.12.0-s3.txt](20261228-155004-column-bsv-rs-0.12.0-s3.txt) | measurement |  |  |  |
-| 2026-12-28 15:50:04 | [20261228-155004-column-bsv-rs-0.12.0-s3.md](20261228-155004-column-bsv-rs-0.12.0-s3.md) | measurement |  |  |  |
+| 2026-12-28 15:50:04 | [20261228-155004-column-bsv-rs-0.12.0-s3.md](20261228-155004-column-bsv-rs-0.12.0-s3.md) | measurement |  |  | `docs/PROVENANCE.md`, `docs/STATE-OF-THE-WORLD.md` |
 | 2026-12-28 15:50:04 | [20261228-155004-column-bsv-rs-0.12.0-s3.json](20261228-155004-column-bsv-rs-0.12.0-s3.json) | measurement |  |  |  |
 
 ## October 2026
@@ -219,7 +221,7 @@ Kinds: make-check, make-check-box and make-check-modal are the tripwire's record
 | 2026-10-17 02:03:26 | [20261017-020326-s3-147-signer-column-go-sdk-s3.json](20261017-020326-s3-147-signer-column-go-sdk-s3.json) | measurement |  |  |  |
 | 2026-10-17 02:03:26 | [20261017-020326-s3-147-signer-column-bsv-rs-s3.json](20261017-020326-s3-147-signer-column-bsv-rs-s3.json) | measurement |  |  |  |
 | 2026-10-17 01:56:02 | [20261017-015602-column-bsv-rs-0.7.0-s3.txt](20261017-015602-column-bsv-rs-0.7.0-s3.txt) | measurement |  |  |  |
-| 2026-10-17 01:56:02 | [20261017-015602-column-bsv-rs-0.7.0-s3.md](20261017-015602-column-bsv-rs-0.7.0-s3.md) | measurement |  |  | `docs/PROVENANCE.md`, `docs/STATE-OF-THE-WORLD.md`, `docs/WRITE-UP.md`, `docs/recon.md` |
+| 2026-10-17 01:56:02 | [20261017-015602-column-bsv-rs-0.7.0-s3.md](20261017-015602-column-bsv-rs-0.7.0-s3.md) | measurement |  |  | `docs/PROVENANCE.md`, `docs/WRITE-UP.md`, `docs/recon.md` |
 | 2026-10-17 01:56:02 | [20261017-015602-column-bsv-rs-0.7.0-s3.json](20261017-015602-column-bsv-rs-0.7.0-s3.json) | measurement |  |  |  |
 | 2026-10-17 01:52:16 | [20261017-015216-s3-152-signer-chain-set.jsonl](20261017-015216-s3-152-signer-chain-set.jsonl) | other |  |  |  |
 | 2026-10-17 01:52:16 | [20261017-015216-s3-152-signer-chain-s3.md](20261017-015216-s3-152-signer-chain-s3.md) | other | 33cf7316 |  |  |
@@ -907,7 +909,7 @@ Kinds: make-check, make-check-box and make-check-modal are the tripwire's record
 | 2026-09-28 13:14:48 | [20260928-131448-logcap-landing-s3.txt](20260928-131448-logcap-landing-s3.txt) | other | 8917350 |  |  |
 | 2026-09-28 13:04:18 | [20260928-130418-legs-s2.txt](20260928-130418-legs-s2.txt) | other |  |  |  |
 | 2026-09-28 12:28:10 | [20260928-122810-make-check.txt](20260928-122810-make-check.txt) | make-check | 8917350 | GREEN |  |
-| 2026-09-28 12:15:37 | [20260928-121537-diff24-full-corpus-s3.md](20260928-121537-diff24-full-corpus-s3.md) | measurement |  |  | `docs/STATE-OF-THE-WORLD.md`, `docs/WRITE-UP.md` |
+| 2026-09-28 12:15:37 | [20260928-121537-diff24-full-corpus-s3.md](20260928-121537-diff24-full-corpus-s3.md) | measurement |  |  | `docs/WRITE-UP.md` |
 | 2026-09-28 12:15:00 | [20260928-121500-commit-map-s3.txt](20260928-121500-commit-map-s3.txt) | other |  |  |  |
 | 2026-09-28 12:07:40 | [20260928-120740-make-check.txt](20260928-120740-make-check.txt) | make-check | 9964040 | GREEN |  |
 | 2026-09-28 12:03:44 | [20260928-120344-moving-main-s3.txt](20260928-120344-moving-main-s3.txt) | other | 3ff5327 |  |  |

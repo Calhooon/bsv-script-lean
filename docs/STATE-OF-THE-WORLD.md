@@ -35,7 +35,7 @@ On the seed corpus the evaluator agrees with bsv-rs's recorded verdicts on 10,00
 ### S2 · The full consensus
 
 The remaining opcodes, the version-1 branch, the activation heights as parameters, the transaction checks and the history of P2SH are defined and proved.
-Against bsv-rs on the full corpus, the specification agrees on 13,184 of 13,257 entries in both flag words; the other 73 are not applicable to it, and no divergence is unexplained ([`docs/records/20260928-121537-diff24-full-corpus-s3.md`](records/20260928-121537-diff24-full-corpus-s3.md)).
+Against bsv-rs 0.12.0 on the nine corpora of `harness/run --corpus all`, the specification agrees on 13,736 of 13,765 entries in both flag words; the other 29 spend in a block from before Genesis, which bsv-rs does not judge, and there is no divergence ([`docs/records/20261228-160500-repin-bsv-rs-0.12.0-s3.md`](records/20261228-160500-repin-bsv-rs-0.12.0-s3.md)).
 
 ### S3 · The conformance harness
 
@@ -71,7 +71,7 @@ The per-release divergence gate's newest report is [`docs/records/20261017-23195
 ### S9 · The year held: columns per release, the loop, the board (open)
 
 One command re-records an implementation's column at a new release (`make column IMPL=<impl> PIN=<release>`).
-At bsv-rs 0.7.0 it re-recorded 27 corpora, 276,079 entries, with no row moved ([`docs/records/20261017-015602-column-bsv-rs-0.7.0-s3.md`](records/20261017-015602-column-bsv-rs-0.7.0-s3.md)).
+At bsv-rs 0.12.0 it re-recorded 27 corpora, 276,079 entries, with 142 rows moved and no decided verdict changed ([`docs/records/20261228-155004-column-bsv-rs-0.12.0-s3.md`](records/20261228-155004-column-bsv-rs-0.12.0-s3.md)).
 The loop (witness rows taken upstream to each implementation's maintainers) and the conformance board are the milestone's open deliverables ([glossary](GLOSSARY.md)).
 
 ### S10 · The producers
@@ -95,7 +95,7 @@ The pins are those of [`docs/PROVENANCE.md`](PROVENANCE.md) §1a, as [`README.md
 | bitcoin-sv (SV-node), the node of record | v1.2.3 · `6504a3a` | [`docs/CONFORMANCE-RPC-CONTRACT.md`](CONFORMANCE-RPC-CONTRACT.md) (its script rows: [`docs/CONFORMANCE-2026-09-27.md`](CONFORMANCE-2026-09-27.md)) |
 | Teranode | v0.16.0 · `4edb60a4` | [`docs/CONFORMANCE-TERANODE-MACHINE.md`](CONFORMANCE-TERANODE-MACHINE.md) and [`docs/CONFORMANCE-TERANODE-BRIDGE.md`](CONFORMANCE-TERANODE-BRIDGE.md) |
 | GoBDK, Teranode's script library | `4eab3acd` | [`docs/CONFORMANCE-2026-09-27.md`](CONFORMANCE-2026-09-27.md) |
-| bsv-rs | 0.7.0 · `5841f98c` | [`docs/CONFORMANCE-2026-09-27.md`](CONFORMANCE-2026-09-27.md) |
+| bsv-rs | 0.12.0 · `8c9d0bf7` | [`docs/records/20261228-160500-repin-bsv-rs-0.12.0-s3.md`](records/20261228-160500-repin-bsv-rs-0.12.0-s3.md) |
 | go-sdk | v1.7.2 · `2ca481c5` | [`docs/CONFORMANCE-2026-09-27.md`](CONFORMANCE-2026-09-27.md) |
 | @bsv/sdk (ts-sdk) | 3.0.0 · `4d0ea63c` | [`docs/CONFORMANCE-2026-09-27.md`](CONFORMANCE-2026-09-27.md) |
 
