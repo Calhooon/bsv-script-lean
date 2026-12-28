@@ -365,6 +365,7 @@ fn main() {
         engine_executions: execs,
         generated: "2026-09-23".into(),
         provenance: "constructed witnesses for docs/PARAMETERS.md §5/§7: the two nodes' expected mempool verdicts are read from source ([D]) and recorded in each entry's divergence record; bsv-rs's script verdicts are executed; every outpoint synthetic".into(),
+        export: BTreeMap::new(),
     };
     std::fs::write(
         format!("{out_dir}/policy-defaults-manifest.json"),

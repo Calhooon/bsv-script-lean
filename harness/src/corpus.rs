@@ -265,4 +265,8 @@ pub struct Manifest {
     pub engine_executions: u64,
     pub generated: String,
     pub provenance: String,
+    /// The keys the export adds in the public edition (`withheld_entries`, `withheld_groups`, `sha256_private`), kept as they
+    /// stand when a runner re-stamps the manifest.
+    #[serde(flatten)]
+    pub export: BTreeMap<String, serde_json::Value>,
 }
