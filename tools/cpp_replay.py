@@ -723,6 +723,12 @@ def cmd_project(src, out_dir):
         print(f"    {n} undecided: {why}")
 
 
+def bsvrs_judges(word):
+    """bsv-rs 0.12.0's scope (`ScriptFlags::check`, flags.rs:563-586): FORKID and GENESIS, and a word the reference takes."""
+    return bool(word & (1 << 16) and word & GENESIS and (word & UTXO_GENESIS or not word & UTXO_CHRONICLE)
+                and (word & P2SH or not word & CLEANSTACK))
+
+
 def judge_dir(cdir):
     """One corpus: the node's consensus column against the unit's two verdicts; (res, entries seen, words in bsv-rs's scope)."""
     res = {"asserted": {"agree": 0, "disagree": 0, "code_differs": 0, "none": 0},
@@ -744,11 +750,11 @@ def judge_dir(cdir):
                 res[tag]["agree"] += 1
                 if u.get("code") and node.get("code") and u["code"] != node["code"]:
                     res[tag]["code_differs"] += 1
-    # bsv-rs's scope (0.3.32 flags.rs:500–519): a word without SIGHASH_FORKID, GENESIS or UTXO_AFTER_GENESIS is refused, so its agreement
-    # there is the verdict alone (both invalid); counted so the page never reads a refusal as a judgment
+    # the words bsv-rs judges (`bsvrs_judges`); on any other its agreement is the verdict alone (both invalid), counted so the
+    # page never reads a refusal as a judgment
     in_scope = 0
     for e in read_lines(os.path.join(cdir, "cases.jsonl")):
-        if all(w & (1 << 16) and w & GENESIS and w & UTXO_GENESIS for w in e["flags"]):
+        if all(bsvrs_judges(w) for w in e["flags"]):
             in_scope += 1
     res["bsvrs_word_in_scope"] = in_scope
     return res, seen
