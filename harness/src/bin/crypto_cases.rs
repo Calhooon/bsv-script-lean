@@ -1,5 +1,5 @@
 //! crypto_cases (#11): the signature opcodes through the engine with REAL
-//! signatures (the pinned bsv-rs, 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24), signs with keys that are sha256 of fixed labels, `key` below, over the
+//! signatures (the pinned bsv-rs, 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24), signs with keys that are sha256 of fixed labels, `key` below, over the
 //! digest it computes for the case's transaction), emitted in the corpus
 //! format with bsv-rs's verdict for `lean/Test/CryptoCheck.lean`. P2PK and
 //! P2PKH, `CHECKSIGVERIFY`, every hash type with FORKID and the ANYONECANPAY
@@ -9,7 +9,7 @@
 //! non-empty dummy (the NULLDUMMY gate), the count errors, 0-of-0,
 //! `OP_CODESEPARATOR` before the check; each with its version-1 twin.
 //! Every family is COMPARABLE with bsv-rs under the node's standard word since
-//! bsv-rs 0.3.27 (the pin of 2026-09-23; 0.3.28 from 2026-09-24, 0.3.30 from 2026-09-27, 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07). Until then `crypto-candidate/…` was
+//! bsv-rs 0.3.27 (the pin of 2026-09-23; 0.3.28 from 2026-09-24, 0.3.30 from 2026-09-27, 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07). Until then `crypto-candidate/…` was
 //! recorded, never counted (#15's witnesses): a `CHECKSIG` executing in the
 //! unlocking script (0.3.24 required push-only unlocks regardless of version), a
 //! FORKID signature whose push appears in the scriptCode (0.3.24 deleted it before

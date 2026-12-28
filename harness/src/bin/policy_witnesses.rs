@@ -1,7 +1,7 @@
 //! policy_witnesses (#21): the witness transactions for the policy-default
 //! differences between bitcoin-sv v1.2.2 and Teranode v0.15.9 that a
 //! transaction can exhibit (`docs/PARAMETERS.md` §5 and §7). Each entry records
-//! the pinned bsv-rs's script verdict (`BSV_RS_KEY`: 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41; 0.3.32 from R1.6; 0.3.30 from #47's move, 0.3.28 from
+//! the pinned bsv-rs's script verdict (`BSV_RS_KEY`: 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41; 0.3.32 from R1.6; 0.3.30 from #47's move, 0.3.28 from
 //! 2026-09-24, 0.3.27 on 2026-09-23; under the node's standard word; the committed file keeps its 0.3.30 keys, and this
 //! generator at 0.3.32 emits the same verdicts and reasons under the 0.3.32 keys, lane merge32-49's run). bsv-rs has no
 //! transaction-level policy; at 0.3.32 (the model of 0.3.30: 0.3.31 changed docs only, 0.3.32 the `int64` reader only,

@@ -5,11 +5,11 @@
 //! not: a panic that recurs on every run is still a panic), any nondeterminism, and any entry with no recorded
 //! bsv-rs verdict (never compared): the tripwire's harness leg. Its GREEN line counts only the entries compared.
 //! `--smoke` with `--force-version` or `--record` is refused (exit 2): neither mode compares an entry.
-//! The undecided runs are counted by cause: a resource wall, not applicable (a pre-Genesis input), a panic. An entry the public edition withholds
+//! The undecided runs are counted by cause: a resource wall, not applicable (a spend in a block from before Genesis), a panic. An entry the public edition withholds
 //! (`Entry::withheld`) cannot run: it is skipped by name, counted, and kept byte for byte by `--record`, which counts it in
 //! `count` and leaves it out of `verdicts`. `--record` writes bsv-rs's verdict into every
 //! entry as `bsv-rs@<version>` (a hand-built corpus, #20: the eras corpus, whose manifest
-//! says `words: per-input`; since the pin's move to 0.3.30, #47 (again at 0.3.32, R1, 0.3.33, bsv-rs#41, and 0.4.4), every corpus's bsv-rs key is re-recorded
+//! says `words: per-input`; since the pin's move to 0.3.30, #47 (again at 0.3.32, R1, 0.3.33, bsv-rs#41, 0.4.4, 0.5.0, 0.7.0 and 0.12.0), every corpus's bsv-rs key is re-recorded
 //! this way, in place, every other engine's key and implementation row kept) and re-stamps the manifest
 //! (the sha256, the verdict histogram, the bsv-rs configuration, the executions, and the provenance's
 //! "bsv-rs X.Y.Z's verdicts"). `--manifest NAME` reads and writes `DIR/NAME` (default `manifest.json`;

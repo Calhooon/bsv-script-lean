@@ -1,5 +1,5 @@
 //! bytes_cases (#18): every byte 0x00–0xff as an opcode, through the pinned bsv-rs
-//! (0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23)) under the node's standard word, under both version
+//! (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23)) under the node's standard word, under both version
 //! branches, for `lean/Test/BytesCheck.lean`. Each case: the unlock pushes six
 //! small numbers (`1 2 3 4 5 6`, bottom first, so every arity is served), the
 //! lock is the byte (a push opcode with the data it needs: `b` bytes of `0x01`

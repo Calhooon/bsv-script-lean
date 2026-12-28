@@ -1,12 +1,12 @@
 //! flow_cases (this repo's; #8): the hand-written flow corpus. Every case is a
 //! (lock, unlock) pair written by hand in the table below (with a few families
-//! enumerated over sizes), emitted in the corpus format with the pinned bsv-rs's (0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41; 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24; 0.3.24 at birth)
+//! enumerated over sizes), emitted in the corpus format with the pinned bsv-rs's (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41; 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24; 0.3.24 at birth)
 //! verdict, for `lean/Test/FlowCheck.lean` (`make flowcheck`). Only pushes and
 //! the flow opcodes appear, so the machine of #8 can decide every case.
 //!
 //! Families: `flow/…`, `push/…`, `stack/…`, `flags/…` are COMPARABLE with bsv-rs
 //! under the node's standard word (`docs/DESIGN.md` §5.2; `EngineConfig::default`,
-//! the test states it). Until bsv-rs 0.3.27 (the pin of 2026-09-23; 0.3.28 from 2026-09-24, 0.3.30 from 2026-09-27, 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07) the families
+//! the test states it). Until bsv-rs 0.3.27 (the pin of 2026-09-23; 0.3.28 from 2026-09-24, 0.3.30 from 2026-09-27, 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07) the families
 //! `flow-candidate/…` (a truncated push, an undefined opcode, a second `OP_ELSE`,
 //! `OP_RETURN` in a conditional, the Chronicle version opcodes, a non-push
 //! unlocking script at version 2) and `flow-policy/…` (the upgradable NOPs under

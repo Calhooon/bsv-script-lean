@@ -8,7 +8,7 @@
 //!   mechanism-free (VENDORED pattern, see its header)
 //! * `corpus`  the corpus entry and manifest format of `docs/DESIGN.md` §6
 //! * `differential` shared corpus and specification readers for the conformance drivers ([LIT] #31)
-//! * `bsvrs_codes` the bsv-rs message → `SCRIPT_ERR_*` table, a cited table (#15; at 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, 0.3.32 from 2026-10-06, 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24)
+//! * `bsvrs_codes` the bsv-rs message → `SCRIPT_ERR_*` table, a cited table (#15; at 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, 0.3.32 from 2026-10-06, 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24)
 //! * `engines` the out-of-process SDK adapters (go-sdk, ts-sdk) over JSON lines (#29)
 //! * `flags_oracle` the flag word per input, asked of the spec's own executable and cached (#29)
 //! * `gosdk_codes`, `tssdk_codes` the engines' codes and messages → `SCRIPT_ERR_*`, cited tables (#29)
