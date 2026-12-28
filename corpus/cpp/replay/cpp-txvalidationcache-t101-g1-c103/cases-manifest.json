@@ -4,7 +4,7 @@
   "generator": "tools/cpp_replay.py project (#49 item 2; lane cpp-era-49): the CheckInputs calls of corpus/cpp/txvalidationcache_tests.jsonl.gz with their own chain context, the tip at 101, -genesisactivationheight 1 -chronicleactivationheight 103",
   "seed": "none (a projection of the committed C++ table, byte-deterministic)",
   "count": 8192,
-  "sha256": "7ba7b6955c0f4c696e145c99753955fa778ef76ad6af3fd6a571e4c965c51b9f",
+  "sha256": "ed0de27167dfefda03072773d8e2be707021c6b2e3263f1b4a61e8ce916ea3ef",
   "families": {
     "cpp/txvalidationcache_tests/checkinputs_test": 8192
   },
@@ -18,11 +18,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": 100000000,
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

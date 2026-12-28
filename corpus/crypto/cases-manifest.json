@@ -4,7 +4,7 @@
   "generator": "bsv-script-harness crypto_cases 0.0.1 (real signatures by bsv-rs; #11)",
   "seed": "the keys are sha256 of labels",
   "count": 84,
-  "sha256": "1159327df5c9b01421e24d7436eb3a39cf2866021cffcf242238caf418729df6",
+  "sha256": "f4a85382976fe29220d88647fb5f80d6b28aed80180ecf90e332bff412a3ffd1",
   "families": {
     "crypto/checksig-in-unlock": 1,
     "crypto/checksig-in-unlock/v1": 1,
@@ -97,11 +97,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": 100000000,
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }
@@ -259,5 +259,5 @@
   ],
   "engine_executions": 1260,
   "generated": "2026-09-23",
-  "provenance": "signature-opcode cases with real bsv-rs signatures and bsv-rs 0.5.0's verdicts under the node's standard word; 84 comparable (every family since 0.3.27); synthetic outpoints = sha256 of the entry id"
+  "provenance": "signature-opcode cases with real bsv-rs signatures and bsv-rs 0.12.0's verdicts under the node's standard word; 84 comparable (every family since 0.3.27); synthetic outpoints = sha256 of the entry id"
 }

@@ -53,9 +53,9 @@ pub mod txroad;
 
 /// The pinned bsv-rs (docs/PROVENANCE.md §1). `cargo` pins it exactly in Cargo.toml;
 /// the test below refuses a drift between this string and Cargo.lock.
-pub const BSV_RS_VERSION: &str = "0.7.0";
+pub const BSV_RS_VERSION: &str = "0.12.0";
 /// The key under which bsv-rs's verdict is recorded in a corpus entry.
-pub const BSV_RS_KEY: &str = "bsv-rs@0.7.0";
+pub const BSV_RS_KEY: &str = "bsv-rs@0.12.0";
 /// The pinned bitcoin-sv tag (docs/PROVENANCE.md §1a `reference.tag`): the node adapters' subversion gates, their
 /// manifest rows and the scenario binaries read it, so `make column IMPL=sv-node` moves one site (#124; check_pins reads it).
 pub const SV_NODE_TAG: &str = "v1.2.3";

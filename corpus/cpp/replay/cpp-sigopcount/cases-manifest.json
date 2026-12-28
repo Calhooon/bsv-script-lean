@@ -4,7 +4,7 @@
   "generator": "tools/cpp_replay.py project (#49 item 2): the spend form of corpus/cpp/sigopcount_tests.jsonl",
   "seed": "none (a projection of the committed C++ table, byte-deterministic)",
   "count": 6,
-  "sha256": "ddbae6cccc7e923ba2777003c5970a8d0f47ca32a2b6c07555064c589cc87e2c",
+  "sha256": "3a60218fcc6d0316a5882c020dd39ca7e9c8035ec58d40be0ed7c152e7e84951",
   "families": {
     "cpp/sigopcount_tests/GetTxSigOpCost": 6
   },
@@ -17,11 +17,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": 100000000,
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

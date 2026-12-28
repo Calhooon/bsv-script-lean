@@ -6,6 +6,14 @@ An issue written "archived #n" in a record, and a link to the issue tracker of t
 
 Kinds: make-check, make-check-box and make-check-modal are the tripwire's records (`tools/check.sh`), by where it ran; replay, verify, lens, recon, filing and measurement as the file name says; other for the rest.
 
+## December 2026
+
+| stamp (UTC) | record | kind | commit | verdict | cited by |
+|---|---|---|---|---|---|
+| 2026-12-28 15:50:04 | [20261228-155004-column-bsv-rs-0.12.0-s3.txt](20261228-155004-column-bsv-rs-0.12.0-s3.txt) | measurement |  |  |  |
+| 2026-12-28 15:50:04 | [20261228-155004-column-bsv-rs-0.12.0-s3.md](20261228-155004-column-bsv-rs-0.12.0-s3.md) | measurement |  |  |  |
+| 2026-12-28 15:50:04 | [20261228-155004-column-bsv-rs-0.12.0-s3.json](20261228-155004-column-bsv-rs-0.12.0-s3.json) | measurement |  |  |  |
+
 ## October 2026
 
 | stamp (UTC) | record | kind | commit | verdict | cited by |

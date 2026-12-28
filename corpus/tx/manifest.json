@@ -4,7 +4,7 @@
   "generator": "bsv-script-harness gen 0.0.2 (#26, D97, 2026-09-26: the tx.* families tx.locktime, tx.sequence, tx.rules for the block road, harness/src/txroad.rs; two spend-height groups, 620,600 and 610,000; every prevout height a funding height)",
   "seed": "0x0026002600260026",
   "count": 40,
-  "sha256": "9c7746f6b6fff19fd39df47231ec0ee91caefe3843a105ebca96caa6784e5c16",
+  "sha256": "17cf96f83741d177963b99600eefa15bc69d7705c8972024ff090146d32f626b",
   "families": {
     "tx/locktime/height/above": 1,
     "tx/locktime/height/below": 1,
@@ -54,16 +54,17 @@
     "tx.sequence": 10
   },
   "verdicts": {
-    "undecided": 26,
-    "valid": 14
+    "invalid": 10,
+    "undecided": 8,
+    "valid": 22
   },
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
-        "memory_limit": 32000000,
-        "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Chronicle marker by the coin's era; a pre-Genesis spend or coin is not applicable = undecided), the transaction's own version",
+        "memory_limit": 100000000,
+        "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version",
         "require_push_only": true,
         "words": "per-input"
       }

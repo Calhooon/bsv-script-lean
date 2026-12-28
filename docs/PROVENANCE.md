@@ -100,10 +100,10 @@ go-safe-conversion.tag    = v1.2.0
 go-safe-conversion.commit = ebbf2d452e66904f70ac6ee772721b026322f3b9
 go-safe-conversion.clone  = $BSV_SPEC_GO_SAFE_CONVERSION_CLONE
 # bsv-rs (crates.io; the checksum is Cargo.lock's; the tag and commit are the crate's repository)
-bsv-rs.crate              = 0.7.0
-bsv-rs.checksum           = a4bd3df9f2d8d2277dc3965692de93e4dc5f669e736c7c89937b4a805601b71d
-bsv-rs.tag                = v0.7.0
-bsv-rs.commit             = 5841f98c839859658c0661dd034722f63d545e2f
+bsv-rs.crate              = 0.12.0
+bsv-rs.checksum           = 3fba99ba5868f9b9f99507c2fde6e33ad2be81dc586a122f9ab17f31cb7ebf04
+bsv-rs.tag                = v0.12.0
+bsv-rs.commit             = 8c9d0bf75e6f2354c620f8cf1492f5945c3498e1
 bsv-rs.clone              = $BSV_SPEC_BSV_RS_CLONE
 # go-sdk (the Go module proxy; re-pinned 2026-10-12 at #99 from v1.7.1)
 # read 2026-10-12T00:06:00Z https://api.github.com/repos/bsv-blockchain/go-sdk/git/tags/7ab43c0ff9f302386d92cc7766bb90799b73e557

@@ -4,7 +4,7 @@
   "generator": "tools/cpp_replay.py project (#49 item 2): the spend form of corpus/cpp/lrshiftnum_tests.jsonl",
   "seed": "none (a projection of the committed C++ table, byte-deterministic)",
   "count": 36,
-  "sha256": "0432976b9dca846cc2c88ab4eff80ae3fa50f312a8290ea976ce55e585adcc51",
+  "sha256": "47a4733428ca9fd88d5908202e33b869fa0f1542f36ac7360837b5d34c49290c",
   "families": {
     "cpp/lrshiftnum_tests/eval_script_large_op_lshiftnum_1bit": 1,
     "cpp/lrshiftnum_tests/eval_script_large_op_rshiftnum_1bit": 1,
@@ -28,11 +28,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": 100000000,
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

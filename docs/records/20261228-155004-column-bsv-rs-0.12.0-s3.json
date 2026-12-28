@@ -1,0 +1,3256 @@
+{
+ "adapter": "",
+ "branch": "lane/repin-012",
+ "command": "make column IMPL=bsv-rs PIN=0.12.0 COMMIT=8c9d0bf75e6f2354c620f8cf1492f5945c3498e1",
+ "corpora": [
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "arith",
+   "equal": true,
+   "file": "corpus/arith/cases.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 692,
+     "spec-mempool": 692
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 692,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 692,
+     "spec-mempool": 692
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 692,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "bytes",
+   "equal": true,
+   "file": "corpus/bytes/cases.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 512,
+     "spec-mempool": 512
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 512,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 512,
+     "spec-mempool": 512
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 512,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "cpp-bn_op",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-bn_op/cases.jsonl",
+   "moved": 2,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 75,
+     "spec-mempool": 170
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "5d34f5576b7dd62f09c39c9397be6a113d377d74baa4f35a9dd5271b2ce36eb5",
+    "classified_runs": {
+     "spec": 95
+    },
+    "entries": 170,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 75,
+     "spec-mempool": 170
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "5d34f5576b7dd62f09c39c9397be6a113d377d74baa4f35a9dd5271b2ce36eb5",
+    "classified_runs": {
+     "spec": 95
+    },
+    "entries": 170,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "cpp-lrshiftnum",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-lrshiftnum/cases.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 13,
+     "spec-mempool": 32
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "a340d07a92c34e22d2928894e5502725c393e0bc271cc54a172f4004651dc2cd",
+    "classified_runs": {
+     "spec": 23
+    },
+    "entries": 36,
+    "undecided": 4,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 13,
+     "spec-mempool": 32
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "a340d07a92c34e22d2928894e5502725c393e0bc271cc54a172f4004651dc2cd",
+    "classified_runs": {
+     "spec": 23
+    },
+    "entries": 36,
+    "undecided": 4,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "cpp-multisig",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-multisig/cases.jsonl",
+   "moved": 30,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 24,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "d9620ffd552489d48e847d59b134c3c5e0cc6def3006e2e899117765bfb54c31",
+    "classified_runs": {
+     "spec": 6
+    },
+    "entries": 30,
+    "undecided": 30,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 24,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "d9620ffd552489d48e847d59b134c3c5e0cc6def3006e2e899117765bfb54c31",
+    "classified_runs": {
+     "spec": 6
+    },
+    "entries": 30,
+    "undecided": 30,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "cpp-opcode",
+   "equal": false,
+   "file": "corpus/cpp/replay/cpp-opcode/cases.jsonl.gz",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 67061,
+     "spec-mempool": 123
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "35e7c8b68b3d13a90528de31ea01ad29d6ba47344de2b021366cdbddff2698c1",
+    "classified_runs": {
+     "spec": 77263
+    },
+    "entries": 144324,
+    "undecided": 144201,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 67061,
+     "spec-mempool": 96248
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "35e7c8b68b3d13a90528de31ea01ad29d6ba47344de2b021366cdbddff2698c1",
+    "classified_runs": {
+     "spec": 77263
+    },
+    "entries": 144324,
+    "undecided": 48076,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "cpp-script",
+   "equal": false,
+   "file": "corpus/cpp/replay/cpp-script/cases.jsonl.gz",
+   "moved": 30,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 357,
+     "spec-mempool": 134
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "186a46c2b9273f8941d496cb8734212d0431bd35b48f14d68ca0b61e31b8fe4d",
+    "classified_runs": {
+     "spec": 67634
+    },
+    "entries": 67991,
+    "undecided": 67857,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 357,
+     "spec-mempool": 278
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "186a46c2b9273f8941d496cb8734212d0431bd35b48f14d68ca0b61e31b8fe4d",
+    "classified_runs": {
+     "spec": 67634
+    },
+    "entries": 67991,
+    "undecided": 67713,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "cpp-script_P2SH",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-script_P2SH/cases.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 56,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "78be1fea439acef7bc3e22629df66167c7332c6e811bff48eadfacfbb524ec8c",
+    "classified_runs": {
+     "spec": 8
+    },
+    "entries": 64,
+    "undecided": 64,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 56,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "78be1fea439acef7bc3e22629df66167c7332c6e811bff48eadfacfbb524ec8c",
+    "classified_runs": {
+     "spec": 8
+    },
+    "entries": 64,
+    "undecided": 64,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "cpp-sigopcount",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-sigopcount/cases.jsonl",
+   "moved": 1,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 6,
+     "spec-mempool": 2
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 6,
+    "undecided": 4,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 6,
+     "spec-mempool": 2
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 6,
+    "undecided": 4,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "cpp-transaction",
+   "equal": false,
+   "file": "corpus/cpp/replay/cpp-transaction/cases.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 108,
+     "spec-mempool": 66
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "17c3f1b557e1a3fa1588820237a17a7a4e21f0b4840a086c2afb747737e0bb36",
+    "classified_runs": {
+     "spec": 59
+    },
+    "entries": 167,
+    "undecided": 101,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 146,
+     "spec-mempool": 132
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "b413b183a4cc12673b593e4ef8be537cbe9ff3c0020a50f6e5943149b3dd09f1",
+    "classified_runs": {
+     "spec": 21
+    },
+    "entries": 167,
+    "undecided": 35,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-regtest(genesis=1,chronicle=1)",
+   "corpus": "cpp-txvalidationcache-t100-g1-c1",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c1/cases.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 1024,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 1024,
+    "undecided": 1024,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 1024,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 1024,
+    "undecided": 1024,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-regtest(genesis=1,chronicle=102)",
+   "corpus": "cpp-txvalidationcache-t100-g1-c102",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c102/cases.jsonl.gz",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 2048,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 2048,
+    "undecided": 2048,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 2048,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 2048,
+    "undecided": 2048,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-regtest(genesis=102,chronicle=102)",
+   "corpus": "cpp-txvalidationcache-t100-g102-c102",
+   "equal": false,
+   "file": "corpus/cpp/replay/cpp-txvalidationcache-t100-g102-c102/cases.jsonl.gz",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 2049,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "776fc6537015918ee3289b0d638100a2315f5062808e1759425cd70d3572491b",
+    "classified_runs": {
+     "spec": 2048
+    },
+    "entries": 4097,
+    "undecided": 4097,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 3073,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "c1919f53153051cb7657e60398cbec57003a9e41973eb8f3d0f3e26e50e8b794",
+    "classified_runs": {
+     "spec": 1024
+    },
+    "entries": 4097,
+    "undecided": 4097,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-regtest(genesis=1,chronicle=1)",
+   "corpus": "cpp-txvalidationcache-t101-g1-c1",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c1/cases.jsonl.gz",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 4096,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 4096,
+    "undecided": 4096,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 4096,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 4096,
+    "undecided": 4096,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-regtest(genesis=1,chronicle=103)",
+   "corpus": "cpp-txvalidationcache-t101-g1-c103",
+   "equal": true,
+   "file": "corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c103/cases.jsonl.gz",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 8192,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 8192,
+    "undecided": 8192,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 8192,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 8192,
+    "undecided": 8192,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-regtest(genesis=102,chronicle=1)",
+   "corpus": "cpp-txvalidationcache-t101-g102-c1",
+   "equal": false,
+   "file": "corpus/cpp/replay/cpp-txvalidationcache-t101-g102-c1/cases.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 1,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "e35a1a872b5cbb03ea21e8e3b58d25ac677aa6d95def1ea305e412fe3fcae3d2",
+    "classified_runs": {
+     "spec": 2
+    },
+    "entries": 3,
+    "undecided": 3,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 3,
+     "spec-mempool": 0
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 3,
+    "undecided": 3,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-regtest(genesis=103,chronicle=103)",
+   "corpus": "cpp-txvalidationcache-t101-g103-c103",
+   "equal": false,
+   "file": "corpus/cpp/replay/cpp-txvalidationcache-t101-g103-c103/cases.jsonl.gz",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 10240,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "fc2b6b63e89465bb1ac2c739c279b31107b7c3b763caa46336818217db3be3d4",
+    "classified_runs": {
+     "spec": 6144
+    },
+    "entries": 16384,
+    "undecided": 16384,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 13312,
+     "spec-mempool": 0
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "54d6c9b64431d82482fd0c2cfa55180ffb6d0c0eb957878d61e49aa593421f33",
+    "classified_runs": {
+     "spec": 3072
+    },
+    "entries": 16384,
+    "undecided": 16384,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "crypto",
+   "equal": true,
+   "file": "corpus/crypto/cases.jsonl",
+   "moved": 1,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 84,
+     "spec-mempool": 84
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 84,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 84,
+     "spec-mempool": 84
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 84,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "eras",
+   "equal": false,
+   "file": "corpus/eras/eras.jsonl",
+   "moved": 42,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 32,
+     "spec-mempool": 32
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 74,
+    "undecided": 42,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 56,
+     "spec-mempool": 56
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 74,
+    "undecided": 18,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "flow",
+   "equal": true,
+   "file": "corpus/flow/flow.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 1094,
+     "spec-mempool": 1094
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 1094,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 1094,
+     "spec-mempool": 1094
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 1094,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "gen",
+   "equal": false,
+   "file": "corpus/gen/gen.jsonl",
+   "moved": 5,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 1152,
+     "spec-mempool": 1152
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 1157,
+    "undecided": 5,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 1004,
+     "spec-mempool": 1004
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 1157,
+    "undecided": 3,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "million",
+   "equal": true,
+   "file": "corpus/million/witnesses.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 4,
+    "agree": {
+     "spec": 0,
+     "spec-mempool": 4
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "1059995ec8b31c989bff73a0539c391006bf3f13dc8225fa3e3f686897f55832",
+    "classified_runs": {
+     "spec": 4
+    },
+    "entries": 4,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "run": {
+    "aborts_as_witnesses": 4,
+    "agree": {
+     "spec": 0,
+     "spec-mempool": 4
+    },
+    "class_rows": 1,
+    "class_rows_sha256": "1059995ec8b31c989bff73a0539c391006bf3f13dc8225fa3e3f686897f55832",
+    "classified_runs": {
+     "spec": 4
+    },
+    "entries": 4,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 1
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "road",
+   "equal": false,
+   "file": "corpus/road/road.jsonl",
+   "moved": 1,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 13512,
+     "spec-mempool": 13512
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 13512,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 13508,
+     "spec-mempool": 13508
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 13512,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "seed",
+   "equal": true,
+   "file": "corpus/seed/seed.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 10000,
+     "spec-mempool": 10000
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 10000,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 10000,
+     "spec-mempool": 10000
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 10000,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "stack",
+   "equal": true,
+   "file": "corpus/stack/cases.jsonl",
+   "moved": 0,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 262,
+     "spec-mempool": 262
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 262,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 262,
+     "spec-mempool": 262
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 262,
+    "undecided": 0,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "tx",
+   "equal": false,
+   "file": "corpus/tx/tx.jsonl",
+   "moved": 26,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 14,
+     "spec-mempool": 14
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 40,
+    "undecided": 26,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 32,
+     "spec-mempool": 32
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 40,
+    "undecided": 8,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  },
+  {
+   "config": "sv-mainnet-default",
+   "corpus": "xsig-144",
+   "equal": true,
+   "file": "corpus/xsig-144/xsig-144.jsonl",
+   "moved": 4,
+   "recorded": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 12,
+     "spec-mempool": 12
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 16,
+    "undecided": 4,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "run": {
+    "aborts_as_witnesses": 0,
+    "agree": {
+     "spec": 12,
+     "spec-mempool": 12
+    },
+    "class_rows": 0,
+    "class_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "classified_runs": {},
+    "entries": 16,
+    "undecided": 4,
+    "unexplained_runs": {},
+    "witnesses": 0
+   },
+   "verdict": "run_diff: GREEN (every divergence explained by a rule with its citation)"
+  }
+ ],
+ "differing": [
+  "cpp-opcode",
+  "cpp-script",
+  "cpp-transaction",
+  "cpp-txvalidationcache-t100-g102-c102",
+  "cpp-txvalidationcache-t101-g102-c1",
+  "cpp-txvalidationcache-t101-g103-c103",
+  "eras",
+  "gen",
+  "road",
+  "tx"
+ ],
+ "ended": "2026-12-28T15:58:38Z",
+ "host": "Johns-Mac-Studio",
+ "load1_end": 15.87,
+ "load1_start": 14.57,
+ "mode": "pin move 0.7.0 -> 0.12.0",
+ "moved_rows": [
+  {
+   "corpus": "cpp-bn_op",
+   "id": "cpp-bn_op-00216",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-bn_op",
+   "id": "cpp-bn_op-00230",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00001",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00002",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00003",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00004",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00005",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00006",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00007",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00008",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00009",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00010",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00011",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00012",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00013",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00014",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00015",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00016",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00017",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00018",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00019",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00020",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00021",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00022",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00023",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00024",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00025",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00026",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00027",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00028",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00029",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-multisig",
+   "id": "cpp-multisig-00030",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00135",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00136",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00137",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00138",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00139",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00140",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00141",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00142",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00143",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00144",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00145",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-00146",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135410",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135411",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135416",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135417",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135418",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135419",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135420",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135421",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135422",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135423",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135440",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135441",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135442",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135443",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135444",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135445",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135446",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-script",
+   "id": "cpp-script-135447",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "cpp-sigopcount",
+   "id": "cpp-sigopcount-00052",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "crypto",
+   "id": "crypto-00079",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00001",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00003",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00005",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00007",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00009",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00011",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00013",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00015",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00017",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00019",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00021",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00024",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00027",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00030",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00033",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00040",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00043",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00044",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00045",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00046",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00047",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00048",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00049",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00050",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00051",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00052",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00053",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00054",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00055",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00056",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00057",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00058",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00059",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00060",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00061",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00062",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00065",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00066",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00068",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00070",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00072",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "eras",
+   "id": "eras-00074",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "gen",
+   "id": "gen-00001",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "gen",
+   "id": "gen-00002",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "gen",
+   "id": "gen-00994",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "gen",
+   "id": "gen-00995",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "gen",
+   "id": "gen-00996",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "road",
+   "id": "road-crypto-00079",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00001",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00002",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00003",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00004",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00005",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00006",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00007",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00008",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00009",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00010",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00012",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00013",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00014",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00015",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00016",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00017",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "invalid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00018",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00019",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": null,
+    "verdict": "valid"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00032",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00033",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00034",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00035",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00036",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00037",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00038",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "tx",
+   "id": "tx-00039",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "xsig-144",
+   "id": "xsig-00001",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "xsig-144",
+   "id": "xsig-00002",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "xsig-144",
+   "id": "xsig-00015",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  },
+  {
+   "corpus": "xsig-144",
+   "id": "xsig-00016",
+   "key": "bsv-rs",
+   "now": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   },
+   "was": {
+    "code": null,
+    "input": 0,
+    "verdict": "undecided"
+   }
+  }
+ ],
+ "pin": {
+  "bsv-rs.checksum": "3fba99ba5868f9b9f99507c2fde6e33ad2be81dc586a122f9ab17f31cb7ebf04",
+  "bsv-rs.commit": "8c9d0bf75e6f2354c620f8cf1492f5945c3498e1",
+  "bsv-rs.crate": "0.12.0",
+  "bsv-rs.tag": "v0.12.0"
+ },
+ "red": [],
+ "scratch": "harness/target/column/20261228-155004-bsv-rs",
+ "sites_moved": [
+  {
+   "after": "0.12.0",
+   "before": "0.7.0",
+   "site": "harness/Cargo.toml (^bsv-rs\\s*=\\s*(?:\\{\\s*version\\s*=\\s*)?\"=([^\"]+)\")"
+  },
+  {
+   "after": "0.12.0",
+   "before": "0.7.0",
+   "site": "harness/src/lib.rs (pub const BSV_RS_VERSION: &str = \"([^\"]+)\")"
+  },
+  {
+   "after": "0.12.0",
+   "before": "0.7.0",
+   "site": "harness/src/lib.rs (pub const BSV_RS_KEY: &str = \"bsv-rs@([^\"]+)\")"
+  },
+  {
+   "after": "0.12.0",
+   "before": "0.7.0",
+   "site": "docs/PROVENANCE.md \u00a71a bsv-rs.crate"
+  },
+  {
+   "after": "3fba99ba5868f9b9f99507c2fde6e33ad2be81dc586a122f9ab17f31cb7ebf04",
+   "before": "a4bd3df9f2d8d2277dc3965692de93e4dc5f669e736c7c89937b4a805601b71d",
+   "site": "docs/PROVENANCE.md \u00a71a bsv-rs.checksum"
+  },
+  {
+   "after": "v0.12.0",
+   "before": "v0.7.0",
+   "site": "docs/PROVENANCE.md \u00a71a bsv-rs.tag"
+  },
+  {
+   "after": "8c9d0bf75e6f2354c620f8cf1492f5945c3498e1",
+   "before": "5841f98c839859658c0661dd034722f63d545e2f",
+   "site": "docs/PROVENANCE.md \u00a71a bsv-rs.commit"
+  },
+  {
+   "after": "0.12.0 3fba99ba5868f9b9f99507c2fde6e33ad2be81dc586a122f9ab17f31cb7ebf04",
+   "before": "0.7.0 a4bd3df9f2d8d2277dc3965692de93e4dc5f669e736c7c89937b4a805601b71d",
+   "site": "harness/Cargo.lock bsv-rs"
+  },
+  {
+   "after": "byte-identical",
+   "before": "corpus/numbers/bsv-rs-0.7.0.jsonl",
+   "site": "corpus/numbers/bsv-rs-0.12.0.jsonl"
+  },
+  {
+   "after": "byte-identical",
+   "before": "corpus/sighash/bsv-rs-0.7.0.jsonl",
+   "site": "corpus/sighash/bsv-rs-0.12.0.jsonl"
+  },
+  {
+   "after": "byte-identical",
+   "before": "corpus/arith/bsv-rs-0.7.0.jsonl",
+   "site": "corpus/arith/bsv-rs-0.12.0.jsonl"
+  },
+  {
+   "after": "byte-identical",
+   "before": "corpus/crypto/ecdsa-bsv-rs-0.7.0.jsonl",
+   "site": "corpus/crypto/ecdsa-bsv-rs-0.12.0.jsonl"
+  },
+  {
+   "after": "0.12.0",
+   "before": "0.7.0",
+   "site": "tools/check.sh: the vector names"
+  },
+  {
+   "after": "0.12.0",
+   "before": "0.7.0",
+   "site": "Makefile: the vector names"
+  }
+ ],
+ "skipped": [],
+ "started": "2026-12-28T15:50:04Z",
+ "tree": "f5085625cddc94348fe3367da58e3a5bbd2fe342",
+ "uncommitted_paths_at_start": 0,
+ "verdict": "column: bsv-rs 0.12.0 (pin move 0.7.0 -> 0.12.0): 27 corpora, 276,079 entries; agree spec 126,742 (recorded 122,716); spec-mempool 124,122 (recorded 27,897); corpora differing 10; moved rows 142; RED 0; unexplained 0; wall 514 s: MEASURED",
+ "wall_s": 514
+}

@@ -4,7 +4,7 @@
   "generator": "bsv-script-harness bytes_cases 0.0.1 (every byte, both versions; #18)",
   "seed": "none (enumerated)",
   "count": 512,
-  "sha256": "cd0cf6cf4d1d6675d2c13235c507394dafa03130565e62288c31ded0c267608f",
+  "sha256": "dce7531e1789b9842393d05e6f4dda5917de5960249a87c79f1499b6658a151d",
   "families": {
     "bytes/00": 1,
     "bytes/00/v1": 1,
@@ -529,11 +529,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": 100000000,
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }
@@ -675,5 +675,5 @@
   ],
   "engine_executions": 7680,
   "generated": "2026-09-23",
-  "provenance": "every byte 0x00–0xff as the locking script on a six-element stack under both versions, bsv-rs 0.5.0's verdicts under the node's standard word; 512 comparable (every byte since 0.3.27; the class names of the former bytes-candidate/ and bytes-policy/ families kept); synthetic outpoints = sha256 of the entry id"
+  "provenance": "every byte 0x00–0xff as the locking script on a six-element stack under both versions, bsv-rs 0.12.0's verdicts under the node's standard word; 512 comparable (every byte since 0.3.27; the class names of the former bytes-candidate/ and bytes-policy/ families kept); synthetic outpoints = sha256 of the entry id"
 }
