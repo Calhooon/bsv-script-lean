@@ -56,7 +56,6 @@ import hashlib
 import json
 import os
 import re
-import socket
 import subprocess
 import sys
 
@@ -476,7 +475,7 @@ def build(a, stamp):
     prev_path, prev_mode, prev_note = previous_record(stamp, a.previous, a.live)
     data = {
         "gate": "#95", "stamp": stamp, "mode": "dry-run" if a.dry_run else "live", "pins": pins(),
-        "commit": git_head(), "host": socket.gethostname().split(".")[0],
+        "commit": git_head(), "host": host_vars.record_host(),
         "sources": {s: sha256(s) for s in sources},
         "scenario": {"records": scen_paths, "run_ids": [h.get("run_id") for h in heads],
                      "base_commits": sorted({(h.get("base_commit") or "")[:8] for h in heads}),

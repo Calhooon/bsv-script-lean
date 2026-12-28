@@ -62,7 +62,7 @@ red=0
 fuzz_smoke() {
   echo "== bench fuzz: seed_gen fresh cases, twice, byte-identical; run_bsvrs --smoke on them (#137) =="
   if ! command -v cargo >/dev/null 2>&1; then
-    echo "bench fuzz: SKIPPED BY NAME (cargo is not on PATH on host $(hostname -s); the fuzz smoke needs the harness's seed_gen and run_bsvrs)"
+    echo "bench fuzz: SKIPPED BY NAME (cargo is not on PATH on this host; the fuzz smoke needs the harness's seed_gen and run_bsvrs)"
     return 0
   fi
   local count="${BENCH_FUZZ_COUNT:-50000}" seed="${BENCH_FUZZ_SEED:-}"
@@ -102,7 +102,7 @@ walls_judge() {
     # the log is written through tee: the chain leg's verdict line may land a moment late (tools/check.sh's require_leg_lines)
     local i=0; while [ $i -lt 10 ] && ! grep -q '^ *chain: GREEN' "$src"; do sleep 1; i=$((i + 1)); done
   fi
-  BENCH_SAMPLES="${src}.samples" BENCH_BIN="${BENCH_BIN_DIR:-$ROOT/lean/.lake/build/bin}" BENCH_ROOT="$ROOT" BENCH_KIND="$kind" BENCH_SRC="$src" BENCH_HOSTNAME="${BENCH_HOST:-$(hostname -s)}" python3 - <<'PY'
+  BENCH_SAMPLES="${src}.samples" BENCH_BIN="${BENCH_BIN_DIR:-$ROOT/lean/.lake/build/bin}" BENCH_ROOT="$ROOT" BENCH_KIND="$kind" BENCH_SRC="$src" BENCH_HOSTNAME="${BENCH_HOST:-$(python3 "$ROOT/tools/host_vars.py" RECORD_HOST)}" python3 - <<'PY'
 import calendar, glob, json, os, re, subprocess, sys, time
 root, kind, src, host = (os.environ[k] for k in ("BENCH_ROOT", "BENCH_KIND", "BENCH_SRC", "BENCH_HOSTNAME"))
 bindir = os.environ["BENCH_BIN"]

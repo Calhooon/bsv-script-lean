@@ -411,7 +411,7 @@ enginesdiff: $(if $(filter gosdk,$(ENGINES)),gosdk-build) $(if $(filter gobdk,$(
 .PHONY: column
 ## one implementation's column on one release: IMPL=<impl> PIN=<version>
 column:
-	@$(call CLEAN_BASH_WITH,COMMIT="$(COMMIT)" PLAN="$(PLAN)" CORPUS="$(CORPUS)") tools/column.sh "$(IMPL)" "$(PIN)"
+	@$(call CLEAN_BASH_WITH,COMMIT="$(COMMIT)" PLAN="$(PLAN)" RECORD="$(RECORD)" CORPUS="$(CORPUS)") tools/column.sh "$(IMPL)" "$(PIN)"
 
 # The per-release divergence gate of #95 (tools/teranode_gate.sh's header is the manual; tools/teranode_gate.py the writer):
 # Teranode against the reference at the pins of docs/PROVENANCE.md section 1a, on the scenario and script corpora, read through

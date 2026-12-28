@@ -107,7 +107,7 @@ record_run() {
     echo "make check record (tools/check.sh; #43)"
     echo "commit: $commit ($REC_DIRTY0 uncommitted paths at the start of the run, $dirty_end at its end)"
     echo "started: $REC_STAMP UTC; wall: ${wall}s ($((wall / 60)) min $((wall % 60)) s)"
-    echo "host: $(hostname -s); load at start: $REC_LOAD0; load at end: $(uptime | sed 's/.*load averages*: //')"
+    echo "host: $(python3 "$ROOT/tools/host_vars.py" RECORD_HOST); load at start: $REC_LOAD0; load at end: $(uptime | sed 's/.*load averages*: //')"
     if [ -n "${CHECK_RECORD_NOTE:-}" ]; then echo "where: $CHECK_RECORD_NOTE"; fi
     echo "status: $([ "$status" = 0 ] && echo GREEN || echo "RED (exit $status)")"
     echo "legs (the verdict lines, in order):"

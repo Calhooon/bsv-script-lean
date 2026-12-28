@@ -201,6 +201,7 @@ under no status (tools/withheld_legs.txt).
 ```sh
 make column IMPL=bsv-rs PIN=0.12.0     # the current pin: a dry run, compared with the committed column
 make column IMPL=go-sdk PIN=<release>  # another release: the pin move (a landing of its own)
+make column IMPL=bsv-rs PIN=0.12.0 RECORD=1   # the current pin, recorded again in place: the harness's own rule moved
 make column IMPL=ts-sdk PIN=3.0.0 PLAN=1   # every site a move touches, with its value now; writes nothing
 ```
 
