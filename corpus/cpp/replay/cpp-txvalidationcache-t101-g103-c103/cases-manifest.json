@@ -4,7 +4,7 @@
   "generator": "tools/cpp_replay.py project (#49 item 2; lane cpp-era-49): the CheckInputs calls of corpus/cpp/txvalidationcache_tests.jsonl.gz with their own chain context, the tip at 101, -genesisactivationheight 103 -chronicleactivationheight 103",
   "seed": "none (a projection of the committed C++ table, byte-deterministic)",
   "count": 16384,
-  "sha256": "a04963062209fa92929cd923b8b6d8a210827820dd110be8f73430b40e1383cf",
+  "sha256": "0ddfd3286a02adc8292b6675e9adc45a852620774a37f8fa95832e33f27bad0c",
   "families": {
     "cpp/txvalidationcache_tests/checkinputs_test": 16384
   },
@@ -18,11 +18,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

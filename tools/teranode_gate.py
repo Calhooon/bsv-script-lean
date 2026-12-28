@@ -56,12 +56,12 @@ import hashlib
 import json
 import os
 import re
-import socket
 import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import host_vars  # noqa: E402  the public label of this machine
 RECORDS = os.path.join(ROOT, "docs", "records")
 OBLIGATIONS = "corpus/teranode/obligations.json"
 ABSENCES = "corpus/teranode/absences.json"
@@ -476,7 +476,7 @@ def build(a, stamp):
     prev_path, prev_mode, prev_note = previous_record(stamp, a.previous, a.live)
     data = {
         "gate": "#95", "stamp": stamp, "mode": "dry-run" if a.dry_run else "live", "pins": pins(),
-        "commit": git_head(), "host": socket.gethostname().split(".")[0],
+        "commit": git_head(), "host": host_vars.record_host(),
         "sources": {s: sha256(s) for s in sources},
         "scenario": {"records": scen_paths, "run_ids": [h.get("run_id") for h in heads],
                      "base_commits": sorted({(h.get("base_commit") or "")[:8] for h in heads}),

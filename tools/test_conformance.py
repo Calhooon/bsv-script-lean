@@ -104,5 +104,45 @@ class InstanceReplacementTests(unittest.TestCase):
         self.assertIn("gap or overlap", " ".join(refusals))
 
 
+class SpliceTests(unittest.TestCase):
+    PAGE = ("intro a at old\n\n### a\n\n| c |\n|---|\n| old |\n\n### b\n\n| c |\n|---|\n| kept |\n\n"
+            "### a (2 class rows)\n\n| class |\n|---|\n| gone |\n| stays |\n\n## 3\n\n| a | 0 | 0 | 0 | 2 |\n| b | 1 | 0 | 0 | 0 |\n")
+    REPORT = ("intro\n\n### a\n\n| c |\n|---|\n| new |\n\n### b\n\n| c |\n|---|\n| other |\n\n"
+              "### a (1 class rows)\n\n| class |\n|---|\n| stays |\n\n## 3\n\n| a | 0 | 0 | 0 | 1 |\n| b | 9 | 0 | 0 | 0 |\n")
+
+    def test_one_implementation_rewritten_the_rest_kept(self):
+        once = conformance.splice(self.PAGE, self.REPORT, "a", "abc", "2026-12-28")
+        self.assertIn("### a (1 class rows)", once)
+        self.assertIn("| new |", once)
+        self.assertIn("| kept |", once)
+        self.assertIn("| a | 0 | 0 | 0 | 1 |\n| b | 1 | 0 | 0 | 0 |", once)
+        for gone in ("| old |", "| gone |", "| other |"):
+            self.assertNotIn(gone, once)
+        self.assertEqual(conformance.splice(once, self.REPORT, "a", "abc", "2026-12-28"), once)
+
+    CPP = ("| file | entries | bsv-rs: agree | sv-node: agree |\n|---|---|---|---|\n| `x` | 9 | {} | {} |\n| the family | 9 | {} | {} |\n\n"
+           "(Counts. {} `x` ends it.)\n")
+    OLD_SCOPE = "bsv-rs refuses a word without SIGHASH_FORKID, GENESIS or UTXO_AFTER_GENESIS, whose word the crate judges."
+
+    def test_the_cpp_table_changes_in_one_implementation_s_cells_alone(self):
+        page = self.CPP.format("1 · 2", "3 · 4", "1 · 2", "3 · 4", self.OLD_SCOPE)
+        report = self.CPP.format("5 · 6", "7 · 8", "5 · 6", "7 · 8", conformance.CPP_SCOPE)
+        once = conformance.splice_cpp(page, report, "bsv-rs", "abc", "2026-12-28")
+        self.assertEqual(once, "(bsv-rs's cells of this table were written again on 2026-12-28 at the commit `abc`.)\n\n"
+                         + self.CPP.format("5 · 6", "3 · 4", "5 · 6", "3 · 4", conformance.CPP_SCOPE))
+        self.assertEqual(conformance.splice_cpp(once, report, "bsv-rs", "abc", "2026-12-28"), once)
+        self.assertEqual(conformance.splice_cpp(page, report, "go-sdk", "abc", "2026-12-28"), page)
+        with self.assertRaises(SystemExit):
+            conformance.splice_cpp(page.replace("| `x` |", "| `y` |"), report, "bsv-rs", "abc", "2026-12-28")
+
+    def test_the_withheld_entries_are_named_and_the_line_is_replaced(self):
+        line = conformance.not_run({"gen": {"entries": 1157, "withheld_entries": 150}, "seed": {"entries": 9}})[0]
+        self.assertIn("150 of the 1157 entries of `corpus/gen`, so its rows add up to 1007", line)
+        report = self.REPORT.replace("### a\n\n", f"### a\n\n{line}\n\n", 1)
+        once = conformance.splice(self.PAGE, report, "a", "abc", "2026-12-28")
+        self.assertEqual(once.count(line), 1)
+        self.assertEqual(conformance.splice(once, report, "a", "abc", "2026-12-28"), once)
+
+
 if __name__ == "__main__":
     unittest.main()

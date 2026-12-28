@@ -1,5 +1,5 @@
 //! arith_cases (#9): the hand-written and enumerated bitwise and arithmetic
-//! corpus, emitted in the corpus format with the pinned bsv-rs's verdict (0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41; 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24; 0.3.24 at birth), for
+//! corpus, emitted in the corpus format with the pinned bsv-rs's verdict (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41; 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24; 0.3.24 at birth), for
 //! `lean/Test/ArithCheck.lean` (`make arithcheck`). The value-level vectors are
 //! `arith_vectors`; this file exercises the opcodes THROUGH the engine: the
 //! bitwise family on byte vectors (`OP_AND`/`OP_OR`/`OP_XOR`, `OP_INVERT`,
@@ -12,7 +12,7 @@
 //! the Lean check must reproduce bsv-rs's verdict.
 //!
 //! Families: `bitwise/…`, `arith/…` are COMPARABLE with bsv-rs under the node's
-//! standard word. Until bsv-rs 0.3.27 (the pin of 2026-09-23; 0.3.28 from 2026-09-24, 0.3.30 from 2026-09-27, 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07) `arith-candidate/…`
+//! standard word. Until bsv-rs 0.3.27 (the pin of 2026-09-23; 0.3.28 from 2026-09-24, 0.3.30 from 2026-09-27, 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07) `arith-candidate/…`
 //! held `OP_2MUL`/`OP_2DIV`, which 0.3.24 disabled always where the reference
 //! executes them for a post-Chronicle UTXO (`interpreter.cpp:360–375`): #15's
 //! witnesses, fixed upstream (bsv-rs#12) and comparable since.

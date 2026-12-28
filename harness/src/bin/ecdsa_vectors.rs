@@ -1,4 +1,4 @@
-//! ecdsa_vectors (#11): signatures made by the pinned bsv-rs (0.4.4 since 2026-10-12; 0.3.33 from bsv-rs#41, 2026-10-07; 0.3.32 from R1, 2026-10-06; 0.3.30 from #47, 0.3.29 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23;
+//! ecdsa_vectors (#11): signatures made by the pinned bsv-rs (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12; 0.3.33 from bsv-rs#41, 2026-10-07; 0.3.32 from R1, 2026-10-06; 0.3.30 from #47, 0.3.29 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23;
 //! the output at 0.3.32 byte-identical to the 0.3.30 file, renamed `corpus/crypto/ecdsa-bsv-rs-0.3.32.jsonl` (`cmp`, the bump record of 0.3.32);
 //! at 0.3.30 to the committed file, regenerated 2026-10-05, `docs/records/20261005-225025-ecdsa-identity-0.3.30-s3.md`; at the earlier pins to 0.3.24's by their own `cmp`s;
 //! RustCrypto's `k256`, not libsecp256k1: the lock file carries no `secp256k1` crate) on random keys and digests, their

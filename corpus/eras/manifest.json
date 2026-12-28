@@ -4,7 +4,7 @@
   "generator": "lean/Test/ErasCheck.lean --write-corpus (the hand-written table of #20 and #23: the era boundaries, the activation heights, P2SH; bsv-script-lean)",
   "seed": "none (hand-written)",
   "count": 74,
-  "sha256": "2190075538d0315db3c8a03c497aeecd7048b850abbbc3bfa36663c9c082fb64",
+  "sha256": "c6a062806e4e89342206b64477ae647ace645b27c489fc4f0dfabb69e0e60196",
   "families": {
     "eras/coin/2mul-dead/post-chronicle": 1,
     "eras/coin/2mul-dead/post-genesis": 1,
@@ -99,17 +99,17 @@
     "p2sh.pushonly": 1
   },
   "verdicts": {
-    "invalid": 9,
-    "undecided": 42,
-    "valid": 23
+    "invalid": 29,
+    "undecided": 18,
+    "valid": 27
   },
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
-        "memory_limit": 32000000,
-        "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Chronicle marker by the coin's era; a pre-Genesis spend or coin is not applicable = undecided), the transaction's own version",
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
+        "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version",
         "require_push_only": true,
         "words": "per-input"
       }

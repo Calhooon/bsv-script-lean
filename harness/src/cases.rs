@@ -478,6 +478,7 @@ impl Corpus {
             engine_executions: self.execs,
             generated: text.generated,
             provenance: text.provenance,
+            export: BTreeMap::new(),
         };
         std::fs::write(
             format!("{out_dir}/{}", text.manifest),

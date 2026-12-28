@@ -147,7 +147,7 @@ above `INT32_MAX` before this conversion (`interpreter.cpp:1718–1721`);
 the v1.2.2 abort reading at v1.2.2 `interpreter.cpp:1718–1721` is history.
 `OP_PICK`/`OP_ROLL` remain the separate Q8 sites. `catch(...)` →
 `SCRIPT_ERR_UNKNOWN_ERROR`, `1823–1826`, is resource exhaustion), an input an
-engine does not model (bsv-rs before Genesis), and an entry without a spec
+engine does not model (bsv-rs in a block before Genesis), and an entry without a spec
 verdict. An ENGINE's abort on an input the reference decides (a resource wall,
 a crash, an exception, a timeout that survives one re-run at ten times the
 adapter wall) is not `undecided` but a WITNESS under a class naming the

@@ -4,7 +4,7 @@
   "generator": "bsv-script-harness stack_cases 0.0.1 (a hand-written table; #10)",
   "seed": "none (hand-written)",
   "count": 262,
-  "sha256": "f0e9621cabf1a72fa663d414f28df6b383f0165c430c59efa5be42eb6a086434",
+  "sha256": "f43d4a21519931d4ec7230870c7b5b75b20ca9edda44787beb93ed12d1010253",
   "families": {
     "splice/bin2num": 16,
     "splice/bin2num/underflow": 1,
@@ -146,11 +146,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }
@@ -308,5 +308,5 @@
   ],
   "engine_executions": 3930,
   "generated": "2026-09-23",
-  "provenance": "stack and splice cases with bsv-rs 0.5.0's verdicts under the node's standard word; all 262 comparable (stack/, splice/; the two OP_NUM2BIN entries at 40,000,000 bytes relabelled from stack-candidate/num2bin-memory and splice.num2bin.width to splice/num2bin/memory and splice.num2bin.memory on 2026-09-28, #26: bsv-rs decides them since 0.3.30, every verdict key kept); synthetic outpoints = sha256 of the entry id"
+  "provenance": "stack and splice cases with bsv-rs 0.12.0's verdicts under the node's standard word; all 262 comparable (stack/, splice/; the two OP_NUM2BIN entries at 40,000,000 bytes relabelled from stack-candidate/num2bin-memory and splice.num2bin.width to splice/num2bin/memory and splice.num2bin.memory on 2026-09-28, #26: bsv-rs decides them since 0.3.30, every verdict key kept); synthetic outpoints = sha256 of the entry id"
 }

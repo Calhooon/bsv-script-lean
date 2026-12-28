@@ -246,7 +246,7 @@ seed:
 # Regenerate the bsv-rs number vectors (deterministic; corpus/INDEX.md §3).
 ## regenerate the bsv-rs number vectors
 numvectors:
-	cd harness && cargo run --release --locked --bin num_vectors -- --count 1000 > ../corpus/numbers/bsv-rs-0.7.0.jsonl
+	cd harness && cargo run --release --locked --bin num_vectors -- --count 1000 > ../corpus/numbers/bsv-rs-0.12.0.jsonl
 # Regenerate the hand-written flow corpus with bsv-rs's verdicts (corpus/INDEX.md §1).
 ## regenerate the flow corpus with bsv-rs's verdicts
 flowcases:
@@ -254,11 +254,11 @@ flowcases:
 # Regenerate the bsv-rs BIP143 sighash vectors (deterministic; corpus/INDEX.md §4).
 ## regenerate the bsv-rs sighash vectors
 sighashvectors:
-	cd harness && cargo run --release --locked --bin sighash_vectors -- --count 500 > ../corpus/sighash/bsv-rs-0.7.0.jsonl
+	cd harness && cargo run --release --locked --bin sighash_vectors -- --count 500 > ../corpus/sighash/bsv-rs-0.12.0.jsonl
 # Regenerate the bsv-rs arithmetic value vectors (deterministic; corpus/INDEX.md §3).
 ## regenerate the bsv-rs arithmetic value vectors
 arithvectors:
-	cd harness && cargo run --release --locked --bin arith_vectors -- --count 10000 > ../corpus/arith/bsv-rs-0.7.0.jsonl
+	cd harness && cargo run --release --locked --bin arith_vectors -- --count 10000 > ../corpus/arith/bsv-rs-0.12.0.jsonl
 # Regenerate the bitwise and arithmetic engine cases with bsv-rs's verdicts (corpus/INDEX.md §1).
 ## regenerate the arithmetic and bitwise engine cases
 arithcases:
@@ -270,7 +270,7 @@ stackcases:
 # Regenerate the ECDSA vectors and the signature cases with bsv-rs (corpus/INDEX.md §1, §3).
 ## regenerate the bsv-rs ECDSA vectors
 ecdsavectors:
-	cd harness && cargo run --release --locked --bin ecdsa_vectors -- --count 200 > ../corpus/crypto/ecdsa-bsv-rs-0.7.0.jsonl
+	cd harness && cargo run --release --locked --bin ecdsa_vectors -- --count 200 > ../corpus/crypto/ecdsa-bsv-rs-0.12.0.jsonl
 ## regenerate the signature cases with bsv-rs
 cryptocases:
 	cd harness && cargo run --release --locked --bin crypto_cases -- --out ../corpus/crypto
@@ -411,7 +411,7 @@ enginesdiff: $(if $(filter gosdk,$(ENGINES)),gosdk-build) $(if $(filter gobdk,$(
 .PHONY: column
 ## one implementation's column on one release: IMPL=<impl> PIN=<version>
 column:
-	@$(call CLEAN_BASH_WITH,COMMIT="$(COMMIT)" PLAN="$(PLAN)" CORPUS="$(CORPUS)") tools/column.sh "$(IMPL)" "$(PIN)"
+	@$(call CLEAN_BASH_WITH,COMMIT="$(COMMIT)" PLAN="$(PLAN)" RECORD="$(RECORD)" CORPUS="$(CORPUS)") tools/column.sh "$(IMPL)" "$(PIN)"
 
 # The per-release divergence gate of #95 (tools/teranode_gate.sh's header is the manual; tools/teranode_gate.py the writer):
 # Teranode against the reference at the pins of docs/PROVENANCE.md section 1a, on the scenario and script corpora, read through

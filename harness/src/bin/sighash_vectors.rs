@@ -1,11 +1,11 @@
-//! sighash_vectors (this repo's; #12): the pinned bsv-rs's BIP143-style signature (0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23); byte-identical to 0.3.24's)
+//! sighash_vectors (this repo's; #12): the pinned bsv-rs's BIP143-style signature (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23); byte-identical to 0.3.24's)
 //! hash on random transactions, as JSON lines for `lean/Test/SighashCheck.lean`.
 //! This generator selects the crate's BIP143 serializer for every scope it draws
-//! (`build_sighash_preimage` and `compute_sighash_for_signing`, `sighash.rs:857–860`
-//! at 0.4.4), the non-FORKID scopes included, so these vectors cover
-//! `SignatureHashBIP143`'s serializer only. 0.4.4 also implements the original
-//! digest (`compute_sighash_original_for_signing`, `sighash.rs:891–900`, and the
-//! reference's dispatch, `compute_sighash_dispatched_for_signing`, `:878–884`);
+//! (`build_sighash_preimage` and `compute_sighash_for_signing`, `sighash.rs:439`,
+//! `:512` at 0.12.0), the non-FORKID scopes included, so these vectors cover
+//! `SignatureHashBIP143`'s serializer only. The crate also implements the original
+//! digest (`compute_sighash_original_for_signing`, `sighash/dispatch.rs:309`, and the
+//! reference's dispatch, `compute_sighash_dispatched_for_signing`, `:293`);
 //! this generator does not call them, and the original digest's vectors are the
 //! reference's own `src/test/data/sighash.json` at the pin. Deterministic from
 //! the seed. Each line: the transaction hex, the prevouts, the input index, the
@@ -144,7 +144,7 @@ fn main() {
                 scope,
             };
             let preimage = build_sighash_preimage(&params);
-            let digest = compute_sighash_for_signing(&params); // natural order (`compute_sighash` reverses for display, sighash.rs:837–843 at 0.4.4)
+            let digest = compute_sighash_for_signing(&params); // natural order (`compute_sighash` reverses for display, sighash.rs:491 at 0.12.0)
             let line = serde_json::json!({
                 "tx": hex::encode(tx.encode()),
                 "prevouts": prevout_scripts.iter().zip(prevout_sats.iter()).map(|(s, v)| serde_json::json!({"script": hex::encode(s), "satoshis": v})).collect::<Vec<_>>(),

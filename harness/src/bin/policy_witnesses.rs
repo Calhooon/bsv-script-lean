@@ -1,13 +1,11 @@
 //! policy_witnesses (#21): the witness transactions for the policy-default
 //! differences between bitcoin-sv v1.2.2 and Teranode v0.15.9 that a
 //! transaction can exhibit (`docs/PARAMETERS.md` §5 and §7). Each entry records
-//! the pinned bsv-rs's script verdict (`BSV_RS_KEY`: 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41; 0.3.32 from R1.6; 0.3.30 from #47's move, 0.3.28 from
-//! 2026-09-24, 0.3.27 on 2026-09-23; under the node's standard word; the committed file keeps its 0.3.30 keys, and this
-//! generator at 0.3.32 emits the same verdicts and reasons under the 0.3.32 keys, lane merge32-49's run). bsv-rs has no
-//! transaction-level policy; at 0.3.32 (the model of 0.3.30: 0.3.31 changed docs only, 0.3.32 the `int64` reader only,
-//! by the crate's CHANGELOG), under a flag word, it keeps ONE stack memory budget over both stacks at 32 bytes per
-//! element (`spend.rs:452–473`, `flags.rs:70`), and on the mempool path its policy verdict at 100,000,000 bytes fires
-//! whatever the local budget (`spend.rs:486–500`, `2406–2421`). Each entry also carries the `divergence` record with the two
+//! the pinned bsv-rs's script verdict (`BSV_RS_KEY`: 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41; 0.3.32 from R1.6; 0.3.30 from #47's move, 0.3.28 from
+//! 2026-09-24, 0.3.27 on 2026-09-23; under the node's standard word; the committed file is this
+//! generator's at the pin). bsv-rs has no
+//! transaction-level policy; under a mempool word its stack memory policy of 100,000,000 bytes (`flags.rs:70`, 32 bytes
+//! per element beside its size) is a verdict whatever the local budget (`spend/owner.rs:140–149`). Each entry also carries the `divergence` record with the two
 //! nodes' mempool verdicts read from source (`[D]`, the citations in
 //! `decided_by`), and for `lean/Test/WitnessCheck.lean` to decide on the
 //! spec under both nodes' derived parameters, the one executed check of the
@@ -132,7 +130,7 @@ fn stack_memory_witness() -> Built {
         ruling: "open".into(),
         minimized: None,
         minimized_prevouts: None,
-        note: "a policy-default difference, both consensus-valid: relayed by a default Teranode, refused by a default SV-node's mempool, valid in a block for both. bsv-rs at the pin, under the standard word: invalid under all three recorded keys (its default local budget, memory_limit 104,857,600 and memory_limit 100,000,000 alike), the crate's own mempool-path policy of 100,000,000 bytes refusing the 100,663,360-byte stack before any local budget is reached (the recorded reason); no key ran the crate under a 104,857,600-byte limit, so the cross-engine comparison at Teranode's figure is not measured here.".into(),
+        note: "a policy-default difference, both consensus-valid: relayed by a default Teranode, refused by a default SV-node's mempool, valid in a block for both. bsv-rs at the pin, under the standard word: invalid with no local budget and under memory_limit 104,857,600, the crate's own mempool-path policy of 100,000,000 bytes refusing the 100,663,360-byte stack (the recorded reason); undecided under memory_limit 100,000,000, where the crate's wider count reaches that local budget before the policy's; no key ran the crate under a policy of 104,857,600 bytes, so the cross-engine comparison at Teranode's figure is not measured here.".into(),
     };
     let entry = Entry {
         id,
@@ -350,7 +348,7 @@ fn main() {
     for (k, v) in EngineConfig::default().to_json() {
         config.insert(k, v);
     }
-    config.insert("also".into(), serde_json::json!("witness-policy-00001 under memory_limit 104,857,600 and 100,000,000 (the expect keys): invalid under every key, the crate's mempool-path policy of 100,000,000 bytes refusing first"));
+    config.insert("also".into(), serde_json::json!("witness-policy-00001 under memory_limit 104,857,600 (invalid, the crate's mempool-path policy of 100,000,000 bytes) and 100,000,000 (undecided, the local budget reached first), the expect keys"));
     let manifest = Manifest {
         corpus: "witnesses/policy-defaults".into(),
         file: "policy-defaults.jsonl (+ policy-defaults-large.jsonl, regenerated, not committed)".into(),
@@ -365,6 +363,7 @@ fn main() {
         engine_executions: execs,
         generated: "2026-09-23".into(),
         provenance: "constructed witnesses for docs/PARAMETERS.md §5/§7: the two nodes' expected mempool verdicts are read from source ([D]) and recorded in each entry's divergence record; bsv-rs's script verdicts are executed; every outpoint synthetic".into(),
+        export: BTreeMap::new(),
     };
     std::fs::write(
         format!("{out_dir}/policy-defaults-manifest.json"),

@@ -3,10 +3,13 @@ tally as committed and takes the runner's `verdicts` and `provenance` everywhere
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
+from unittest import mock
 
-from tools import column
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tools import column  # noqa: E402
 
 
 def committed_manifest(verdicts, provenance):
@@ -67,6 +70,20 @@ class RestoreOtherRowsTests(unittest.TestCase):
         self.assertEqual(m["provenance"], "cases with bsv-rs 0.7.0's verdicts")
         self.assertEqual((m["sha256"], m["count"]), ("bb" * 32, 17))
         self.assertEqual([r["version"] for r in m["implementations"]], ["0.7.0", "1.2.0"])
+
+
+class RecordHostTests(unittest.TestCase):
+    def test_a_record_never_carries_the_host_name(self):
+        name = "Some-Private-Host"
+        with mock.patch.dict(os.environ), mock.patch.object(column.host_vars.socket, "gethostname", return_value=name + ".local"):
+            os.environ.pop("RECORD_HOST", None)
+            self.assertNotIn(name, column.host_vars.record_host())
+        with mock.patch.object(column.host_vars.socket, "gethostname", return_value="box"):
+            self.assertEqual(column.host_vars.record_host(), "box")
+        for tool in ("column.py", "check.sh", "bench_leg.sh", "teranode_gate.py", "box_status.sh", "modal_check.py",
+                     "../harness/engines/instance41/road.py"):
+            with open(os.path.join(os.path.dirname(column.__file__), tool), encoding="utf-8") as f:
+                self.assertNotRegex(f.read(), r"gethostname\(|hostname -s", tool)
 
 
 if __name__ == "__main__":

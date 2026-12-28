@@ -4,7 +4,7 @@
   "generator": "tools/xsig_witness.py (#144, lane xsig-144): the witness on a fresh regtest instance of v1.2.3, signed by go-sdk v1.7.2, @bsv/sdk 3.0.0 and by hand",
   "seed": "the keys are sha256('xsig-144/' + label); shape B's in-script key is d = 1",
   "count": 16,
-  "sha256": "7db4149afd92f546a1be99142d1df9f739038ef9cda0f0539df4e1fbe491a9cc",
+  "sha256": "f45a619ff9e8686315a118201018e32b931240d2d34e0d7e74a364dd7bc398d5",
   "families": {
     "crypto/checksig-in-unlock/xsig/A/a:go-sdk-lock-only": 1,
     "crypto/checksig-in-unlock/xsig/A/b:ts-sdk-template-lock-only": 1,
@@ -33,12 +33,12 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
+        "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version",
         "require_push_only": true,
-        "words": "per-input",
-        "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Chronicle marker by the coin's era; a pre-Genesis spend or coin is not applicable = undecided), the transaction's own version"
+        "words": "per-input"
       }
     },
     {

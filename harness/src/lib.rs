@@ -8,7 +8,7 @@
 //!   mechanism-free (VENDORED pattern, see its header)
 //! * `corpus`  the corpus entry and manifest format of `docs/DESIGN.md` §6
 //! * `differential` shared corpus and specification readers for the conformance drivers ([LIT] #31)
-//! * `bsvrs_codes` the bsv-rs message → `SCRIPT_ERR_*` table, a cited table (#15; at 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, 0.3.32 from 2026-10-06, 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24)
+//! * `bsvrs_codes` the bsv-rs message → `SCRIPT_ERR_*` table, a cited table (#15; at 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, 0.3.32 from 2026-10-06, 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24)
 //! * `engines` the out-of-process SDK adapters (go-sdk, ts-sdk) over JSON lines (#29)
 //! * `flags_oracle` the flag word per input, asked of the spec's own executable and cached (#29)
 //! * `gosdk_codes`, `tssdk_codes` the engines' codes and messages → `SCRIPT_ERR_*`, cited tables (#29)
@@ -53,9 +53,9 @@ pub mod txroad;
 
 /// The pinned bsv-rs (docs/PROVENANCE.md §1). `cargo` pins it exactly in Cargo.toml;
 /// the test below refuses a drift between this string and Cargo.lock.
-pub const BSV_RS_VERSION: &str = "0.7.0";
+pub const BSV_RS_VERSION: &str = "0.12.0";
 /// The key under which bsv-rs's verdict is recorded in a corpus entry.
-pub const BSV_RS_KEY: &str = "bsv-rs@0.7.0";
+pub const BSV_RS_KEY: &str = "bsv-rs@0.12.0";
 /// The pinned bitcoin-sv tag (docs/PROVENANCE.md §1a `reference.tag`): the node adapters' subversion gates, their
 /// manifest rows and the scenario binaries read it, so `make column IMPL=sv-node` moves one site (#124; check_pins reads it).
 pub const SV_NODE_TAG: &str = "v1.2.3";

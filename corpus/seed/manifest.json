@@ -4,7 +4,7 @@
   "generator": "bsv-script-harness seed_gen 0.0.2 (adapted from a predecessor harness of the owner's, its fuzz binary's pattern @ 0fc5ced, mechanism-free; format of DESIGN v1 §6)",
   "seed": "0x5EED5C7197000001",
   "count": 10000,
-  "sha256": "bc0651d0f7f8193aebbd233b258148d81ca553a8f43a01fc2594b51610f554b0",
+  "sha256": "f7754b99d24059d90ea686e9ba615b43329a90e383514a34425b86c06985aa74",
   "families": {
     "arith/1ADD": 239,
     "arith/1ADD/twin": 239,
@@ -114,11 +114,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

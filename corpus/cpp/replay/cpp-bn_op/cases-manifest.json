@@ -4,7 +4,7 @@
   "generator": "tools/cpp_replay.py project (#49 item 2): the spend form of corpus/cpp/bn_op_tests.jsonl",
   "seed": "none (a projection of the committed C++ table, byte-deterministic)",
   "count": 170,
-  "sha256": "6abc7d1fc9f994f1423d1a603ccbf0064840d12d9e42c5f5dfd56a733f2586bf",
+  "sha256": "e93247fcf5e3615b0104170dd342b349f419387476b6a4f03bdd957bc45d4fb1",
   "families": {
     "cpp/bn_op_tests/bint_binary_ops": 44,
     "cpp/bn_op_tests/bint_bint_numequalverify": 4,
@@ -42,11 +42,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

@@ -4,7 +4,7 @@
   "generator": "tools/cpp_replay.py project (#49 item 2): the spend form of corpus/cpp/multisig_tests.jsonl",
   "seed": "none (a projection of the committed C++ table, byte-deterministic)",
   "count": 30,
-  "sha256": "9938598831dc4d57c24f81756f637a64252fcbcbd8a9198145f086b24efb0ffd",
+  "sha256": "d83781220561e74480ad84b08bcb77d92aa9ade2bd160bdec0535c60d34413c8",
   "families": {
     "cpp/multisig_tests/multisig_verify": 30
   },
@@ -17,11 +17,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

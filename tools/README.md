@@ -15,7 +15,7 @@ Classes: gate (a check that can fail a run), generator (writes a committed file)
 | `tools/block_cases.py` | Derives the block boundary rows (#63) from the pinned reference source, without Lean or a node | corpus/INDEX.md | generator |
 | `tools/block_check.sh` | Checks the measured public headers and the derived block boundaries (#63) | Makefile: blockcheck | gate |
 | `tools/block_headers.py` | Selects the header ranges of #63 from publicly read block archives | corpus/INDEX.md | generator |
-| `tools/box_status.sh` | Posts the build machine's verdict on the legs a hosted runner cannot run as a commit status | tools/withheld_legs.py | maintainers' route |
+| `tools/box_status.sh` | Posts the build machine's verdict on the legs a hosted runner cannot run as a commit status | tools/test_column.py; tools/withheld_legs.py | maintainers' route |
 | `tools/cargo_deny.sh` | Runs cargo-deny at its pin on the harness crate (advisories, licenses, bans, sources) | check.sh: deny | gate |
 | `tools/chain_check.sh` | Checks the source-derived chain transition column (#64) | Makefile: chaincheck | gate |
 | `tools/chain_leg.sh` | Runs the chain leg: the scenario projection, the status fixtures and the chain family executables | Makefile: chain-check; check.sh: chain | gate |
@@ -27,7 +27,7 @@ Classes: gate (a check that can fail a run), generator (writes a committed file)
 | `tools/check_route.sh` | Routes `make check` to a local run, the build machine or a container by load and by MAKE_CHECK | Makefile: check; Makefile: check-modal; Makefile: check-box | maintainers' route |
 | `tools/check_signer.sh` | Runs the signer column on demand, once per signer pin move (#145) | Makefile: check-signer | measurement |
 | `tools/cite_check.py` | Checks that every file:line citation of lean/ and docs/ still holds at its pinned source (#43) | check.sh: cite | gate |
-| `tools/column.py` | Measures one implementation's column on one release and writes its record (#124) | tools/column.sh | measurement |
+| `tools/column.py` | Measures one implementation's column on one release and writes its record (#124) | tools/column.sh; tools/test_column.py | measurement |
 | `tools/column.sh` | Runs `make column`: one implementation's column on one release in one command (#124) | Makefile: column | measurement |
 | `tools/conformance.py` | Writes the conformance report from what the harness records (#30) | corpus/INDEX.md | generator |
 | `tools/cpp_era_chain.py` | Builds the reference unit-test fixture chain so its validation rows run at their own era (#49) | tools/cpp_era_run.sh; tools/cpp_replay.py | measurement |
@@ -54,7 +54,7 @@ Classes: gate (a check that can fail a run), generator (writes a committed file)
 | `tools/fuzz_compose.py` | Composes one fuzz batch's corpus | tools/fuzz_campaign.sh | measurement |
 | `tools/fuzz_daily.sh` | Prints the fuzz campaign's one line per day | harness/README.md | maintainers' route |
 | `tools/gate_leg.sh` | Runs one job of the hosted gate through the same steps of tools/check.sh (#116) | .github/workflows/gate.yml | gate |
-| `tools/host_vars.py` | Resolves the pins block's `$NAME` host values from the environment or the maintainers' host file; unresolved, a gate skips by name and a tool stops; `python3 tools/host_vars.py NAME` prints one for a shell script (#177) | tools/check_pins.py; tools/cite_check.py; tools/column.py; ... | gate |
+| `tools/host_vars.py` | Resolves the pins block's `$NAME` host values from the environment or the maintainers' host file; unresolved, a gate skips by name and a tool stops; `python3 tools/host_vars.py NAME` prints one for a shell script (#177) | tools/bench_leg.sh; tools/box_status.sh; tools/check.sh; ... | gate |
 | `tools/jscpd/.jscpd.json` | Sets the copy-paste leg's threshold, paths and ignore list (#138) | check.sh: jscpd | gate |
 | `tools/jscpd/package-lock.json` | Pins the copy-paste detector's install (#138) | check.sh: jscpd | gate |
 | `tools/jscpd/package.json` | Pins the copy-paste detector's version (#138) | check.sh: jscpd | gate |
@@ -102,7 +102,7 @@ Classes: gate (a check that can fail a run), generator (writes a committed file)
 | `tools/teranode_map.py` | Renders spec/teranode-map.md from corpus/teranode/map.json and verifies its citations (#87) | Makefile: teranode-map; check.sh: cite | generator |
 | `tools/test_chain_lint.py` | Tests the chain purity lint on disposable fixtures (#77) | by hand | test |
 | `tools/test_check_parameters.py` | Mutation-tests the parameter census gate (#59) | by hand | test |
-| `tools/test_column.py` | Tests the column's manifest merge on a pin move (#148) | by hand | test |
+| `tools/test_column.py` | Tests the column's manifest merge on a pin move (#148) and that a record carries no host name | by hand | test |
 | `tools/test_conformance.py` | Tests that a replacement run keeps receipts and cannot hide missing spends | by hand | test |
 | `tools/test_export_cargo.py` | Tests the export's Cargo and Makefile transforms on synthetic fixtures (#107) | by hand | test |
 | `tools/test_export_gate.py` | Tests that a failed subprocess or a missing export cannot pass the export gate | by hand | test |

@@ -4,7 +4,7 @@
   "generator": "tools/road_variant.py (#27; the direction audit's (C) item 1; S3, 2026-09-27): the script corpora's post-Chronicle entries as funded transactions for the block road",
   "seed": "derived",
   "count": 13512,
-  "sha256": "e77a5c139f5eed8fefa178d18a35e6ac61bc4dc2c60a490ad6c243086fcea869",
+  "sha256": "8cfe562565e388ffcd48067bdd2f3a84d274b27b986a1fc91664413753b31af6",
   "families": {
     "arith/1ADD": 239,
     "arith/1ADD/twin": 239,
@@ -1199,17 +1199,17 @@
     "stack.roll": 8
   },
   "verdicts": {
-    "invalid": 6115,
-    "valid": 7397
+    "invalid": 6113,
+    "valid": 7395
   },
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }
@@ -1231,7 +1231,7 @@
       "version": "v1.2.2",
       "config": {
         "base_height": 600000,
-        "mode": "sendrawtransaction <hex> false true (allowhighfees false, dontcheckfee true) on the POLICY instance holding a copy of the block instance's chain at spend_height \u2212 1 (spec-node.sh block adopt-into-policy): the node's mempool verdict under its default policy, the fee check skipped; a coinbase entry is undecided here",
+        "mode": "sendrawtransaction <hex> false true (allowhighfees false, dontcheckfee true) on the POLICY instance holding a copy of the block instance's chain at spend_height − 1 (spec-node.sh block adopt-into-policy): the node's mempool verdict under its default policy, the fee check skipped; a coinbase entry is undecided here",
         "node": "/Bitcoin SV:1.2.2/",
         "policy_settings": {
           "maxopsperscriptpolicy": 4294967295,
@@ -1271,7 +1271,7 @@
           "bip34_height": 100000000,
           "bip34_source": "regtest's compiled consensus.BIP34Height, chainparams.cpp:1463 at 6504a3a; the instance's configuration sets no BIP34 height [SRC]",
           "chronicle_height": 943816,
-          "excluded_rule": "the coinbase height requirement (BIP34), validation.cpp:6085\u20136093 bad-cb-height: block context, outside the transaction gate by the owner's ruling R2 on #32; recorded from source, never executed by the road",
+          "excluded_rule": "the coinbase height requirement (BIP34), validation.cpp:6085–6093 bad-cb-height: block context, outside the transaction gate by the owner's ruling R2 on #32; recorded from source, never executed by the road",
           "genesis_height": 620538,
           "instance": "the block instance (harness/oracle/bitcoin-block.conf, regtest, bitcoin-sv v1.2.3 6504a3a)",
           "mainnet_bip34_height": 227931,
@@ -1296,7 +1296,7 @@
       "version": "v1.2.3",
       "config": {
         "base_height": 600000,
-        "mode": "sendrawtransaction <hex> false true (allowhighfees false, dontcheckfee true) on the POLICY instance holding a copy of the block instance's chain at spend_height \u2212 1 (spec-node.sh block adopt-into-policy): the node's mempool verdict under its default policy, the fee check skipped; a coinbase entry is undecided here",
+        "mode": "sendrawtransaction <hex> false true (allowhighfees false, dontcheckfee true) on the POLICY instance holding a copy of the block instance's chain at spend_height − 1 (spec-node.sh block adopt-into-policy): the node's mempool verdict under its default policy, the fee check skipped; a coinbase entry is undecided here",
         "node": "/Bitcoin SV:1.2.3/",
         "policy_settings": {
           "maxopsperscriptpolicy": 4294967295,
@@ -1332,7 +1332,7 @@
       "name": "go-sdk",
       "version": "v1.7.2",
       "config": {
-        "adapter": "gosdk-runner (bsv-script-lean #29) go-sdk v1.7.2 (docs/PROVENANCE.md \u00a71a)",
+        "adapter": "gosdk-runner (bsv-script-lean #29) go-sdk v1.7.2 (docs/PROVENANCE.md §1a)",
         "mode": "under the reference's flag word of the entry's own params (the block word unless the entry gives one), the word asked of eval/bsvs (Params.derive), one run per input"
       }
     },
@@ -1340,7 +1340,7 @@
       "name": "go-sdk-mempool",
       "version": "v1.7.2",
       "config": {
-        "adapter": "gosdk-runner (bsv-script-lean #29) go-sdk v1.7.2 (docs/PROVENANCE.md \u00a71a)",
+        "adapter": "gosdk-runner (bsv-script-lean #29) go-sdk v1.7.2 (docs/PROVENANCE.md §1a)",
         "mode": "under the mempool word of the same configuration (Params.derive with consensus = false)"
       }
     }

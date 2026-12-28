@@ -11,26 +11,10 @@ no-default-features = false
 [advisories]
 version = 2
 # every advisory is an error (version 2: vulnerability, unmaintained, unsound and yanked all deny); an exception is a
-# dated `ignore` entry with its reason (none on 2026-10-14; one since 2026-10-26, seven since 2026-12-23)
+# dated `ignore` entry with its reason (none since 2026-12-28: the re-pin at bsv-rs 0.12.0, on k256 0.14 and p256 0.14,
+# took the seven of 2026-10-26 and 2026-12-23 away)
 yanked = "deny"
-ignore = [
-  # 2026-10-26, #178: RUSTSEC-2026-0387 (issued 2026-10-23) on crypto-bigint 0.5.5, reached only through bsv-rs 0.7.0's
-  # k256 0.13.4 and p256 0.13.2 (elliptic-curve 0.13.8, ecdsa 0.16.9); the fix (>= 0.7.6) exists only under the 0.14 line,
-  # which bsv-rs does not take yet (Calhooon/bsv-rs#265), so no lockfile move reaches it. The harness is a conformance
-  # harness: it signs with deterministic test keys and holds no secret worth a timing channel. The entry leaves in the
-  # landing that re-pins a bsv-rs release on k256 0.14 and p256 0.14.
-  { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5.5 under bsv-rs 0.7.0's k256/p256 0.13; test keys only; #178, Calhooon/bsv-rs#265" },
-  # 2026-12-23: six advisories on bsv-rs 0.7.0 itself (issued 2026-11-10 to 2026-11-13), each fixed in a 0.8 release. The
-  # pinned release is the harness's SUBJECT (docs/PROVENANCE.md section 1a): the corpora and the witness manifests record
-  # how 0.7.0 behaves, so its version moves only in a re-pin that records them again, never for an advisory. The harness
-  # reads this repository's corpora and holds no secret. The six leave in the landing that re-pins bsv-rs at 0.8.9 or later.
-  { id = "RUSTSEC-2026-0497", reason = "bsv-rs 0.7.0, the pinned subject: Transaction::from_json holds a malformed input txid as the zero txid; fixed in 0.8.6; no binary of the harness calls it" },
-  { id = "RUSTSEC-2026-0498", reason = "bsv-rs 0.7.0, the pinned subject: the transaction readers accept trailing bytes; fixed in 0.8.5; run_wire records what the pinned readers answer" },
-  { id = "RUSTSEC-2026-0499", reason = "bsv-rs 0.7.0, the pinned subject: Signature::from_der accepts a signature that is not strict DER; fixed in 0.8.6; the corpora record the pinned verdicts" },
-  { id = "RUSTSEC-2026-0500", reason = "bsv-rs 0.7.0, the pinned subject: BEEF validation accepts a raw entry that is not a transaction; fixed in 0.8.5; run_wire records what the pinned reader answers" },
-  { id = "RUSTSEC-2026-0501", reason = "bsv-rs 0.7.0, the pinned subject: Shamir recovery accepts a share at x = 0; fixed in 0.8.7; no binary of the harness calls it" },
-  { id = "RUSTSEC-2026-0529", reason = "bsv-rs 0.7.0, the pinned subject: KVStoreInterpreter::verify_signature_legacy answers true for every token; fixed in 0.8.9; no binary of the harness calls it" },
-]
+ignore = []
 
 [licenses]
 version = 2
@@ -47,10 +31,8 @@ exceptions = []
 multiple-versions = "deny"
 wildcards = "deny"
 highlight = "all"
-# [M] 2026-10-14 the one duplicate of the locked tree: syn 2.0.119 (thiserror-impl 1.0.69, under bsv-rs 0.5.0's thiserror 1)
-# beside syn 3.0.6 (async-trait, futures-macro); both proc-macro build dependencies of the pinned bsv-rs 0.5.0, gone when
-# bsv-rs moves to thiserror 2 (a pin move, T3's)
-skip = [{ crate = "syn@2.0.119", reason = "thiserror-impl 1.0.69 under the pinned bsv-rs 0.5.0; a pin move retires it" }]
+# no duplicate since 2026-12-28: bsv-rs 0.12.0 took thiserror 1 and its syn 2 with it
+skip = []
 deny = []
 
 [sources]

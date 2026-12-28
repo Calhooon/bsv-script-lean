@@ -8,6 +8,7 @@ What it does, in order:
   2. PIN equal to the current pin is a DRY RUN: no site moves, and nothing under corpus/ is written. PIN different
      is a PIN MOVE: the implementation's sites (the ones section 1a names and `make check-pins` reads) move to PIN in
      this worktree, and the new verdicts are recorded into the corpora as the bump records of 2026-10-12 did;
+     --record at the current pin (RECORD=1) moves no site and records in place, for a change of the harness's own rule;
   3. builds or installs the implementation at the pin as harness/README.md prescribes (cargo for bsv-rs, `make
      gosdk-build`, `make tssdk-install`, `make gobdk-build`); sv-node and teranode are the owner's instances: this
      command names the instance it needs and never starts one;
@@ -40,7 +41,6 @@ import os
 import re
 import shlex
 import shutil
-import socket
 import subprocess
 import sys
 
@@ -547,22 +547,24 @@ def main():
     ap.add_argument("--pin", required=True)
     ap.add_argument("--commit", default="")
     ap.add_argument("--plan", action="store_true", help="list the sites a move would touch, with their values now; write nothing")
+    ap.add_argument("--record", action="store_true", help="at the current pin, record the run into the corpora: the harness's own rule moved, not the release")
     ap.add_argument("--corpus", action="append", default=[], help="restrict to these corpora (by name); the record says so")
     a = ap.parse_args()
     rec = Receipt()
     impl, spec = a.impl, IMPLS[a.impl]
     pins = pins_block()
     current = pins[spec["pin"]]
-    dry = a.pin == current
+    move = a.pin != current
+    dry = not move and not a.record
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
     t_start = time.time()
     started = utc()
     load_start = load1()
     head = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     branch = subprocess.run(["git", "-C", ROOT, "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip()
-    host = socket.gethostname().split(".")[0]
+    host = host_vars.record_host()
     dirty = len([l for l in subprocess.run(["git", "-C", ROOT, "status", "--porcelain"], capture_output=True, text=True).stdout.splitlines() if l.strip()])
-    mode = "dry run on the current pin" if dry else f"pin move {current} -> {a.pin}"
+    mode = "dry run on the current pin" if dry else f"pin move {current} -> {a.pin}" if move else "recorded again at the current pin"
     rec.note(f"column: {impl} at {a.pin} ({mode}); tree {head[:12]} on {branch}; host {host}; start {started}; load1 {load_start:.2f}")
 
     if a.plan:
@@ -588,11 +590,11 @@ def main():
                      "harness/oracle/spec-node.sh local start and policy start): pass SV_RPC, SV_COOKIE, SV_RPC_MEMPOOL and "
                      "SV_COOKIE_MEMPOOL; this command never starts one")
     if a.corpus and not dry:
-        stop(rec, 2, "a pin move re-records every corpus of the column; CORPUS= is for a dry run")
+        stop(rec, 2, "a recording covers every corpus of the column; CORPUS= is for a dry run")
     if not dry and branch in ("main", "HEAD"):
-        stop(rec, 2, "a pin move is a landing of its own: run it on a lane branch, never on main")
+        stop(rec, 2, "a recording is a landing of its own: run it on a lane branch, never on main")
     if not dry and subprocess.run(["git", "-C", ROOT, "status", "--porcelain"], capture_output=True, text=True).stdout.strip():
-        stop(rec, 2, "a pin move starts from a clean tree (the record names the commit it measured)")
+        stop(rec, 2, "a recording starts from a clean tree (the record names the commit it measured)")
 
     global MOVING
     moves = []
@@ -622,7 +624,7 @@ def main():
                         f"{'; skipped by name ' + str(len(skipped)) if skipped else ''}; wall {wall} s: {word}")
         out_md = os.path.join(ROOT, "docs", "records", f"{stamp}-column-{impl}-{a.pin}-s3")
         data = {"command": f"make column IMPL={impl} PIN={a.pin}" + (f" COMMIT={a.commit}" if a.commit else "")
-                           + (" CORPUS=" + ",".join(a.corpus) if a.corpus else ""),
+                           + (" RECORD=1" if a.record else "") + (" CORPUS=" + ",".join(a.corpus) if a.corpus else ""),
                 "mode": mode, "tree": head, "uncommitted_paths_at_start": dirty, "branch": branch, "host": host, "started": started, "ended": utc(), "wall_s": wall,
                 "load1_start": load_start, "load1_end": load1(), "pin": pin_facts(impl, pins), "adapter": adapter,
                 "sites_moved": [{"site": s, "before": b, "after": n} for s, b, n in moves], "corpora": rows,
@@ -639,7 +641,7 @@ def main():
         print(line, flush=True)
         return 0 if ok else 1
 
-    if not dry:
+    if move:
         MOVING = True
         moves = move_sites(impl, a.pin, a, rec, pins)
         pins = pins_block()
@@ -667,7 +669,7 @@ def main():
             + (["--bin", "run_bsvrs"] if impl == "bsv-rs" else []), cwd=HARNESS, env=env, check=True)
     target = env.get("CARGO_TARGET_DIR") or os.path.join(HARNESS, "target")
     binr = os.path.join(target, "release")
-    if impl == "bsv-rs" and not dry:
+    if impl == "bsv-rs" and move:
         moves += move_vectors(current, a.pin, binr, rec, env)
     if impl == "go-sdk":
         rec.run(["make", "-C", ROOT, "gosdk-build"], check=True)
@@ -823,7 +825,7 @@ def pin_facts(impl, pins):
 
 def write_md(path, d, impl, pin, dry, cols, tot):
     L = []
-    L.append(f"# The {impl} column at {pin} ({'dry run' if dry else 'pin move'}; S3, `make column`, #124)")
+    L.append(f"# The {impl} column at {pin} ({'dry run' if dry else 'pin move' if d['mode'].startswith('pin move') else 'recorded again'}; S3, `make column`, #124)")
     L.append("")
     L.append(f"[M] {d['started'][:10]}. Written by `tools/column.py` from `{d['command']}`; {d['mode']}. "
              f"Tree `{d['tree'][:12]}` ({d['uncommitted_paths_at_start']} uncommitted paths at the start) on `{d['branch']}`, host `{d['host']}`, started {d['started']}, ended {d['ended']}, "
@@ -840,7 +842,9 @@ def write_md(path, d, impl, pin, dry, cols, tot):
     L.append("")
     L.append("## 2. The sites moved")
     L.append("")
-    if not d["sites_moved"]:
+    if not dry and not d["sites_moved"]:
+        L.append("None: the pin stands; the drivers recorded into the corpora in place.")
+    elif not d["sites_moved"]:
         L.append("None: a dry run moves no site and writes nothing under `corpus/`; the drivers recorded into scratch copies under "
                  f"`{d['scratch']}` (outside the record, ignored by git).")
     else:

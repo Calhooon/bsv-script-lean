@@ -14,9 +14,9 @@ not compute:
    `harness/src/bin/sighash_vectors.rs:13`), whatever the scope's bits, so the
    comparison is against `sighashBIP143` called directly, not against the
    dispatch. The pinned crate implements the original digest and the
-   reference's dispatch too (since 0.3.29, bsv-rs#22; at the pin 0.7.0
+   reference's dispatch too (since 0.3.29, bsv-rs#22; at the pin 0.12.0
    `compute_sighash_dispatched_for_signing` and
-   `compute_sighash_original_for_signing`, `src/primitives/bsv/sighash.rs:970–992`,
+   `compute_sighash_original_for_signing`, `src/primitives/bsv/sighash/dispatch.rs:293–318`,
    the dispatch of `interpreter.cpp:2118–2123`); these vectors do not exercise
    them, and the original digest and the dispatch are checked against the
    reference's own rows (2 below).

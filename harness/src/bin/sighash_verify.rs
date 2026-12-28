@@ -4,7 +4,7 @@
 //! Lean check printed for them (`MAINNET <txid> <input> <digest hex>`, from
 //! `lean/Test/SighashCheck.lean`). For every entry the transaction's own
 //! signature must verify against its public key and the LEAN digest: ECDSA on
-//! secp256k1 through the pinned bsv-rs (0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23); `Signature::from_der`, `Signature::verify`,
+//! secp256k1 through the pinned bsv-rs (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23); `Signature::from_der`, `Signature::verify`,
 //! which normalizes a high S: `primitives/ec/ecdsa.rs:90`; the pre-2016
 //! signatures may be high-S). A negative control flips one digest bit per
 //! entry and must fail to verify, so that the leg is known to bite.

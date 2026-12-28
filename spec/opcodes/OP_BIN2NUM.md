@@ -76,5 +76,5 @@ and `OP_BIN2NUM`, and on no other byte. One of the six lemmas
 |---|---|---|
 | `splice.num2bin.width` | 410 | `interpreter.cpp:1741–1778`, `1780–1792`; `limitedstack.cpp:60–69` (`padRight`) |
 | `splice.cat`, `splice.split`, `splice.bin2num` | 70 | `interpreter.cpp:1687–1706`, `1708–1736`, `1780–1792` |
-| `splice.num2bin.memory` | 2 | `interpreter.cpp:1771–1777`, `configscriptpolicy.cpp:139–154`; bsv-rs at 0.3.30 `spend.rs:94` (the default mode's 32,000,000), `96–101` (a word's budget, the node's policy default), `1174–1175` (`OP_NUM2BIN`'s element check); before: `spend.rs:54` at 0.3.24, `1018` at 0.3.27 |
+| `splice.num2bin.memory` | 2 | `interpreter.cpp:1771–1777`, `configscriptpolicy.cpp:139–154`; `src/policy/policy.h:153`; bsv-rs at 0.12.0 `src/script/spend/limits.rs:44` (the crate's own default, 32,000,000 in every mode), `81` (the budget a caller names), `267–291` (the node's figures, a verdict); before: `spend.rs:54` at 0.3.24, `1018` at 0.3.27 |
 

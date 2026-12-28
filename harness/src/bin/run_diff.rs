@@ -20,8 +20,8 @@
 //! CLI's mempool column never does); a word not given explicitly is derived PER
 //! INPUT from the entry's `params.spend_height` and the prevout's `height`
 //! (`engine::word_for`, #20: the spend's era selects the word, the coin's era its
-//! Chronicle marker, `policy.h:235–242`; a pre-Genesis spend or coin has no word
-//! in bsv-rs, which "implements the post-Genesis rule set only", `flags.rs`: such
+//! Genesis and Chronicle markers, `policy.h:225–243`; a spend in a block from
+//! before Genesis has no word in bsv-rs, `ProtocolEra::at_height`, `flags.rs`: such
 //! an input is `NotApplicable`, the corpus's `undecided`, reported and never
 //! counted). Its message is mapped to the reference's `SCRIPT_ERR_*` name through
 //! the cited table (`bsvrs_codes.rs`).
@@ -34,10 +34,10 @@
 //! A bsv-rs ABORT on an entry the spec decides (valid or invalid) is a WITNESS, filed
 //! before any row (`abort_class`; D15 as written, ruled 2026-09-24 on #42: an engine's
 //! abort on an input the reference decides is a witness, never an undecided run; DESIGN
-//! §2.1): a RESOURCE abort (its local memory budget, `Verdict::Resource`) under
+//! §2.1): a RESOURCE abort (a limit of its own, `Verdict::Resource`; the harness names it no memory budget) under
 //! `engine.resource-abort`, a PANIC of the crate (`Verdict::Panic`, caught by
 //! `engine::run_input`) under `engine.exception` (#32's third lens: a panic was skipped as
-//! undecided until then); `undecided` remains for a pre-Genesis input (NotApplicable) and for
+//! undecided until then); `undecided` remains for a spend in a block from before Genesis (NotApplicable) and for
 //! an abort on an entry the spec does not decide (no spec verdict, or one other than valid
 //! or invalid); an entry's column is a witness or undecided, never
 //! both. Before 0.3.26 bsv-rs had no flag word and the two columns
@@ -58,7 +58,8 @@
 //! entry needs its spec line: an id the spec does not cover is RED, exit 1, before
 //! anything is written (`uncovered`; #32's final lens on Lean B, NEW-1: until then
 //! such an entry was skipped, the run could read GREEN, and `--record` rewrote the
-//! corpus without it).
+//! corpus without it). An entry the public edition withholds (`Entry::withheld`) cannot run: it is skipped by
+//! name, counted in the manifest's `entries` and `withheld_entries`, and kept byte for byte by `--record`.
 //!
 //! Run: cargo run --release --bin run_diff -- --corpus ../corpus/seed/seed.jsonl --spec <spec.jsonl> [--witnesses ../corpus/witnesses] [--record]
 
@@ -305,7 +306,8 @@ fn run() -> Result<(), String> {
     let prev_hook = std::panic::take_hook();
     std::panic::set_hook(Box::new(|_| {}));
     let t0 = std::time::Instant::now();
-    let mut entries: Vec<Entry> = Vec::new();
+    let mut withheld = 0u64;
+    let mut entries: Vec<String> = Vec::new();
     let (
         mut n,
         mut no_spec,
@@ -326,6 +328,11 @@ fn run() -> Result<(), String> {
             continue;
         }
         let mut e: Entry = serde_json::from_str(&line).or_err("entry")?;
+        if e.withheld() {
+            withheld += 1;
+            entries.push(line);
+            continue;
+        }
         e.check().or_err("a corpus entry must be well-formed")?;
         n += 1;
         let tx = RawTx::decode(&hex::decode(&e.tx).or_err("tx hex")?).or_err("tx frame")?;
@@ -335,7 +342,7 @@ fn run() -> Result<(), String> {
             .map(|p| p.to_prevout().or_err("prevout"))
             .collect::<Result<_, _>>()?;
         // the per-input words of the entry (engine::word_for, #20): the block word and the standard word of the
-        // spend's era with the coin's Chronicle marker; a pre-Genesis spend or coin is NotApplicable. The spec column
+        // spend's era with the coin's own markers; a spend in a block from before Genesis is NotApplicable. The spec column
         // runs the entry's own (`spec_words`: its explicit `flags` when given, else the word of its `params.consensus`),
         // the like-for-like column the standard word
         let heights: Vec<u32> = e.prevouts.iter().map(|p| p.height).collect();
@@ -401,7 +408,7 @@ fn run() -> Result<(), String> {
                 undecided += 1;
             }
             no_spec += 1;
-            entries.push(e); // unreachable after the coverage gate; an entry is never dropped from a rewrite
+            entries.push(serde_json::to_string(&e).or_err("corpus json")?); // unreachable after the coverage gate; an entry is never dropped from a rewrite
             continue;
         };
         // D15 (2026-09-24, #42), as written: the crate's abort on an entry the spec decides (a resource wall or a panic,
@@ -508,7 +515,7 @@ fn run() -> Result<(), String> {
                 c.smallest = Some((size, e.clone(), a_v, b_v));
             }
         }
-        entries.push(e);
+        entries.push(serde_json::to_string(&e).or_err("corpus json")?);
     }
     std::panic::set_hook(prev_hook);
 
@@ -516,9 +523,12 @@ fn run() -> Result<(), String> {
     std::fs::create_dir_all(&witnesses_dir).or_err("witnesses dir")?;
     let mut witness_lines: Vec<String> = Vec::new();
     let mut summary: Vec<serde_json::Value> = Vec::new();
-    println!("run_diff: {corpus_name}/{file_name} ({n} entries) vs bsv-rs {} (the recorded configuration {cfg:?}; the spec column under the entry's own word per input (its explicit flags when it carries them, else engine::word_for with its params.consensus: the block word when consensus), the spec-mempool column under the standard word per input (engine::word_for, never the entry's flags), from the entry's spend height and the coin's height; entries with a pre-Genesis spend or coin, not applicable to bsv-rs (undecided): {not_applicable}); the spec at {spec_key} ({config}); {:.1}s", bsv_script_harness::BSV_RS_VERSION, t0.elapsed().as_secs_f64());
-    println!("  agree: spec-mempool {} (like-for-like, the standard word), spec {} (the entry's own params: the block word when consensus); bsv-rs undecided {undecided} (a pre-Genesis input, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) {aborts}; the spec undefined-in-reference (Q7, reported, never counted) {undefined_in_reference}; without a spec verdict {no_spec}; recorded bsv-rs verdicts disagreeing with the live run {recorded_disagree}; bsv-rs messages outside the table {unknown_msg}",
+    println!("run_diff: {corpus_name}/{file_name} ({} entries) vs bsv-rs {} (the recorded configuration {cfg:?}; the spec column under the entry's own word per input (its explicit flags when it carries them, else engine::word_for with its params.consensus: the block word when consensus), the spec-mempool column under the standard word per input (engine::word_for, never the entry's flags), from the entry's spend height and the coin's height; entries whose spend is in a block from before Genesis, not applicable to bsv-rs (undecided): {not_applicable}); the spec at {spec_key} ({config}); {:.1}s", n + withheld, bsv_script_harness::BSV_RS_VERSION, t0.elapsed().as_secs_f64());
+    println!("  agree: spec-mempool {} (like-for-like, the standard word), spec {} (the entry's own params: the block word when consensus); bsv-rs undecided {undecided} (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) {aborts}; the spec undefined-in-reference (Q7, reported, never counted) {undefined_in_reference}; without a spec verdict {no_spec}; recorded bsv-rs verdicts disagreeing with the live run {recorded_disagree}; bsv-rs messages outside the table {unknown_msg}",
         agree.get("spec-mempool").copied().unwrap_or(0), agree.get("spec").copied().unwrap_or(0));
+    if withheld > 0 {
+        println!("  {withheld} entries withheld at export SKIPPED BY NAME (the export's marker; the manifest's withheld_entries): {n} entries run");
+    }
     println!("| column | rule | entries | ruling | witness | decided by |");
     println!("|---|---|---|---|---|---|");
     for ((column, rule), c) in &counts {
@@ -576,11 +586,14 @@ fn run() -> Result<(), String> {
     man[&corpus_name] = serde_json::json!({
         "file": format!("{corpus_name}.jsonl"), "sha256": wsha, "witnesses": witness_lines.len(),
         "corpus": corpus_path, "spec": spec_key, "spec_config": config, "bsv-rs": bsv_script_harness::BSV_RS_VERSION,
-        "engine_config": {"recorded": cfg.to_json(), "spec_column": format!("the entry's own word per input (spec_words): its explicit flags[i] (ScriptFlags::from_bits) when it carries flags, else engine::word_for(spend, coin, params.consensus): ScriptFlags::block(era) with the coin's Chronicle marker when params.consensus (= 0x{:X} for a post-Chronicle spend of a post-Chronicle coin), ScriptFlags::standard(era) otherwise", ScriptFlags::block(ProtocolEra::PostChronicle).bits()), "spec_mempool_column": format!("engine::word_for(spend, coin, false): ScriptFlags::standard(era) with the coin's Chronicle marker = 0x{:X} for a post-Chronicle spend of a post-Chronicle coin", ScriptFlags::standard(ProtocolEra::PostChronicle).bits()), "not_applicable_entries": not_applicable},
-        "entries": n, "agree_mempool": agree.get("spec-mempool").copied().unwrap_or(0), "agree_block": agree.get("spec").copied().unwrap_or(0),
+        "engine_config": {"recorded": cfg.to_json(), "spec_column": format!("the entry's own word per input (spec_words): its explicit flags[i] (ScriptFlags::from_bits) when it carries flags, else engine::word_for(spend, coin, params.consensus): ScriptFlags::block(era) with the coin's own Genesis and Chronicle markers when params.consensus (= 0x{:X} for a post-Chronicle spend of a post-Chronicle coin), ScriptFlags::standard(era) otherwise", ScriptFlags::block(ProtocolEra::PostChronicle).bits()), "spec_mempool_column": format!("engine::word_for(spend, coin, false): ScriptFlags::standard(era) with the coin's own Genesis and Chronicle markers = 0x{:X} for a post-Chronicle spend of a post-Chronicle coin", ScriptFlags::standard(ProtocolEra::PostChronicle).bits()), "not_applicable_entries": not_applicable},
+        "entries": n + withheld, "agree_mempool": agree.get("spec-mempool").copied().unwrap_or(0), "agree_block": agree.get("spec").copied().unwrap_or(0),
         "undecided": undecided, "aborts_as_witnesses": aborts, "unknown_messages": unknown_messages, "rules": summary,
         "generated": chrono_stamp(),
     });
+    if withheld > 0 {
+        man[&corpus_name]["withheld_entries"] = serde_json::json!(withheld);
+    }
     std::fs::write(
         &man_path,
         serde_json::to_string_pretty(&man).or_err("serde_json::to_string_pretty(&man)")? + "\n",
@@ -598,11 +611,7 @@ fn run() -> Result<(), String> {
     }
     // record the spec's verdicts into the corpus
     if record {
-        let text: String = entries
-            .iter()
-            .map(|e| serde_json::to_string(e).map(|l| l + "\n"))
-            .collect::<Result<String, _>>()
-            .or_err("corpus json")?;
+        let text = entries.join("\n") + "\n";
         std::fs::write(&corpus_path, &text).or_err("rewrite corpus")?;
         let sha = hex::encode(sha256(text.as_bytes()));
         if let (Some(mp), Some(mut m)) = (manifest_path, manifest) {

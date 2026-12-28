@@ -112,7 +112,7 @@ DESC = {
     'tools/teranode_map.py': ('Renders spec/teranode-map.md from corpus/teranode/map.json and verifies its citations (#87)', 'generator'),
     'tools/test_chain_lint.py': ('Tests the chain purity lint on disposable fixtures (#77)', 'test'),
     'tools/test_check_parameters.py': ('Mutation-tests the parameter census gate (#59)', 'test'),
-    'tools/test_column.py': ('Tests the column\'s manifest merge on a pin move (#148)', 'test'),
+    'tools/test_column.py': ('Tests the column\'s manifest merge on a pin move (#148) and that a record carries no host name', 'test'),
     'tools/test_conformance.py': ('Tests that a replacement run keeps receipts and cannot hide missing spends', 'test'),
     'tools/test_export_cargo.py': ('Tests the export\'s Cargo and Makefile transforms on synthetic fixtures (#107)', 'test'),
     'tools/test_export_gate.py': ('Tests that a failed subprocess or a missing export cannot pass the export gate', 'test'),

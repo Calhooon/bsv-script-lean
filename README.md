@@ -162,7 +162,7 @@ The records say which corpora and modes each run exercised.
 | implementation | role | pin | label |
 |---|---|---|---|
 | bitcoin-sv (SV-node) | node of record | v1.2.3 · `6504a3aff65ba97c0f6c80962b033e35ecbfed4b` | [SRC] |
-| bsv-rs | engine column | 0.7.0 · `5841f98c839859658c0661dd034722f63d545e2f` | [LIT] |
+| bsv-rs | engine column | 0.12.0 · `8c9d0bf75e6f2354c620f8cf1492f5945c3498e1` | [LIT] |
 | go-sdk | SDK engine | v1.7.2 · `2ca481c5931b987a0c8f48bb341c70b7477b6b07` | [LIT] |
 | ts-sdk | SDK engine, source in `bsv-blockchain/ts-stack` | @bsv/sdk 3.0.0 · `4d0ea63c85a836e3509291babb0d8e0c784b70a0` | [LIT] |
 | GoBDK | Teranode's script library | `4eab3acdbbb971724f37e886e836daa1ed444a7f` | [LIT] |

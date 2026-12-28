@@ -107,7 +107,7 @@ record_run() {
     echo "make check record (tools/check.sh; #43)"
     echo "commit: $commit ($REC_DIRTY0 uncommitted paths at the start of the run, $dirty_end at its end)"
     echo "started: $REC_STAMP UTC; wall: ${wall}s ($((wall / 60)) min $((wall % 60)) s)"
-    echo "host: $(hostname -s); load at start: $REC_LOAD0; load at end: $(uptime | sed 's/.*load averages*: //')"
+    echo "host: $(python3 "$ROOT/tools/host_vars.py" RECORD_HOST); load at start: $REC_LOAD0; load at end: $(uptime | sed 's/.*load averages*: //')"
     if [ -n "${CHECK_RECORD_NOTE:-}" ]; then echo "where: $CHECK_RECORD_NOTE"; fi
     echo "status: $([ "$status" = 0 ] && echo GREEN || echo "RED (exit $status)")"
     echo "legs (the verdict lines, in order):"
@@ -304,8 +304,8 @@ axioms() {
 }
 numbers_check() {
   echo "== numbers: lean/Test/NumbersCheck.lean against corpus/numbers =="
-  if [ -f "$ROOT/corpus/numbers/bsv-rs-0.7.0.jsonl" ] && [ -f "$ROOT/lean/Test/NumbersCheck.lean" ]; then
-    ( cd "$ROOT/lean" && lake build numcheck 2>&1 | grep -v "^trace:" | tail -1 && .lake/build/bin/numcheck ../corpus/numbers/bsv-rs-0.7.0.jsonl )
+  if [ -f "$ROOT/corpus/numbers/bsv-rs-0.12.0.jsonl" ] && [ -f "$ROOT/lean/Test/NumbersCheck.lean" ]; then
+    ( cd "$ROOT/lean" && lake build numcheck 2>&1 | grep -v "^trace:" | tail -1 && .lake/build/bin/numcheck ../corpus/numbers/bsv-rs-0.12.0.jsonl )
   else
     echo "numbers: STUB (until #7): the vectors or the check are not seeded. This line is a stub, not a pass."
   fi
@@ -320,8 +320,8 @@ flow_check() {
 }
 arith_check() {
   echo "== arith: lean/Test/ArithCheck.lean against corpus/arith (bsv-rs value vectors · the engine cases) =="
-  if [ -f "$ROOT/corpus/arith/bsv-rs-0.7.0.jsonl" ] && [ -f "$ROOT/corpus/arith/cases.jsonl" ] && [ -f "$ROOT/lean/Test/ArithCheck.lean" ]; then
-    ( cd "$ROOT/lean" && lake build arithcheck 2>&1 | grep -v "^trace:" | tail -1 && .lake/build/bin/arithcheck ../corpus/arith/bsv-rs-0.7.0.jsonl ../corpus/arith/cases.jsonl | grep -v "^  arith-candidate" )
+  if [ -f "$ROOT/corpus/arith/bsv-rs-0.12.0.jsonl" ] && [ -f "$ROOT/corpus/arith/cases.jsonl" ] && [ -f "$ROOT/lean/Test/ArithCheck.lean" ]; then
+    ( cd "$ROOT/lean" && lake build arithcheck 2>&1 | grep -v "^trace:" | tail -1 && .lake/build/bin/arithcheck ../corpus/arith/bsv-rs-0.12.0.jsonl ../corpus/arith/cases.jsonl | grep -v "^  arith-candidate" )
   else
     echo "arith: STUB (until #9): the arithmetic vectors or the check are not seeded. This line is a stub, not a pass."
   fi
@@ -337,7 +337,7 @@ stack_check() {
 crypto_check() {
   echo "== crypto: lean/Test/CryptoCheck.lean (hash vectors · ECDSA vectors from bsv-rs · mainnet inputs through the evaluator · the signature cases) =="
   if [ -f "$ROOT/corpus/crypto/cases.jsonl" ] && [ -f "$ROOT/lean/Test/CryptoCheck.lean" ]; then
-    ( cd "$ROOT/lean" && lake build cryptocheck 2>&1 | grep -v "^trace:" | tail -1 && .lake/build/bin/cryptocheck ../corpus/crypto/ecdsa-bsv-rs-0.7.0.jsonl ../corpus/sighash/mainnet.jsonl ../corpus/crypto/cases.jsonl | grep -v "^  crypto-candidate" )
+    ( cd "$ROOT/lean" && lake build cryptocheck 2>&1 | grep -v "^trace:" | tail -1 && .lake/build/bin/cryptocheck ../corpus/crypto/ecdsa-bsv-rs-0.12.0.jsonl ../corpus/sighash/mainnet.jsonl ../corpus/crypto/cases.jsonl | grep -v "^  crypto-candidate" )
   else
     echo "crypto: STUB (until #11): the crypto corpora or the check are not seeded. This line is a stub, not a pass."
   fi
@@ -364,7 +364,7 @@ sighash_check() {
   echo "== sighash: lean/Test/SighashCheck.lean against corpus/sighash (bsv-rs vectors · the reference's sighash.json · mainnet signatures) =="
   if [ -f "$ROOT/corpus/sighash/mainnet.jsonl" ] && [ -f "$ROOT/lean/Test/SighashCheck.lean" ]; then
     ( cd "$ROOT/lean" && lake build sighashcheck 2>&1 | grep -v "^trace:" | tail -1 \
-      && .lake/build/bin/sighashcheck ../corpus/sighash/bsv-rs-0.7.0.jsonl ../corpus/sighash/bitcoin-sv-v1.2.3-sighash.json ../corpus/sighash/mainnet.jsonl > .lake/sighash.out \
+      && .lake/build/bin/sighashcheck ../corpus/sighash/bsv-rs-0.12.0.jsonl ../corpus/sighash/bitcoin-sv-v1.2.3-sighash.json ../corpus/sighash/mainnet.jsonl > .lake/sighash.out \
       && grep -v "^MAINNET" .lake/sighash.out )
     ( cd "$ROOT/harness" && cargo build --release --quiet --locked --bin sighash_verify \
       && grep "^MAINNET" "$ROOT/lean/.lake/sighash.out" | "${CARGO_TARGET_DIR:-target}/release/sighash_verify" ../corpus/sighash/mainnet.jsonl )   # the binary where cargo put it: CARGO_TARGET_DIR is set in the Modal container (the third launch's finding)

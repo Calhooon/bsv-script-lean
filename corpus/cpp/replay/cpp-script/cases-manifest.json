@@ -4,7 +4,7 @@
   "generator": "tools/cpp_replay.py project (#49 item 2): the spend form of corpus/cpp/script_tests.jsonl.gz",
   "seed": "none (a projection of the committed C++ table, byte-deterministic)",
   "count": 67991,
-  "sha256": "031ca7a6c05d89361e57e80b23b052d833e1890a960dd567843cae04e8169fd5",
+  "sha256": "bcdc6e67a0d0b0005f6db8aeeb40d244b7c1663bb7c48e545cf1284b399a5627",
   "families": {
     "cpp/script_tests/EvalScript_lows": 18,
     "cpp/script_tests/EvalScript_minimal_encoding": 22,
@@ -70,11 +70,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

@@ -14,15 +14,14 @@
 //! the predecessor library's Transaction; the engine configuration is explicit and recorded
 //! (`EngineConfig`); resource exhaustion and panics are `undecided`, not
 //! `invalid`; since the pin moved to bsv-rs 0.3.27 (2026-09-23, #24's engine
-//! leg, #40's pin; 0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, 0.3.32 from 2026-10-06, 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.29 and 0.3.31 never pinned; the lines below at 0.4.4, the crates.io copy of `5c15528`) the engine runs under the NODE'S FLAG WORD
+//! leg, #40's pin; 0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, 0.3.32 from 2026-10-06, 0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.29 and 0.3.31 never pinned; the lines below at 0.12.0, tag `v0.12.0`, `8c9d0bf7`, under `src/script/`) the engine runs under the NODE'S FLAG WORD
 //! (`Spend::set_flags`, `bsv_rs::script::ScriptFlags`: the reference's two
 //! derivations `block(era)` and `standard(era)`, `verify_script_flags.cpp:11–81`
-//! with `policy.h:226–245`, transcribed in the crate), the TypeScript SDK's
+//! with `policy.h:225–243`, transcribed in the crate), the TypeScript SDK's
 //! default mode being neither word.
 
 use std::collections::BTreeMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use std::sync::LazyLock;
 
 use bsv_rs::primitives::bsv::sighash::{TxInput as SigTxInput, TxOutput as SigTxOutput};
 use bsv_rs::script::spend::{Spend, SpendParams};
@@ -47,7 +46,7 @@ pub enum Verdict {
     /// The implementation could not parse the lock or unlock bytes as a script.
     Unparseable(String),
     /// The implementation does not model the rules the input needs (bsv-rs: a
-    /// pre-Genesis block or coin, `flags.rs`: "the post-Genesis rule set only"):
+    /// spend in a block from before Genesis, `ProtocolEra::at_height`):
     /// the corpus's `undecided`, reported and never counted (#20).
     NotApplicable(String),
 }
@@ -103,27 +102,30 @@ pub enum Mode {
 /// The reference's per-input word of a spend in block `spend_height` of a coin created
 /// at `utxo_height` on mainnet, as bsv-rs can carry it (#20): the block word or the
 /// standard word of the spend's era (`ScriptFlags::block`/`standard`,
-/// `verify_script_flags.cpp:32–81`, `11–30`) with the coin's Chronicle marker set by the
-/// COIN's era, not the block's (`InputScriptVerifyFlags`, `policy.h:235–242`; the crate's
-/// `block(era)` sets both markers from the one era). `None` when the spend or the coin is
-/// pre-Genesis: bsv-rs models neither a pre-Genesis block (`ProtocolEra::at_height`, `None`
-/// below the Genesis height) nor a pre-Genesis coin (`ScriptFlags::check`: "UTXO_AFTER_GENESIS
-/// is not set: pre-Genesis UTXO rules are not implemented by this interpreter"), so such an
+/// `verify_script_flags.cpp:32–81`, `11–30`) with the coin's two markers, `UTXO_AFTER_GENESIS`
+/// and `UTXO_AFTER_CHRONICLE`, set by the COIN's era, not the block's (`[SRC]`
+/// `InputScriptVerifyFlags`, bitcoin-sv v1.2.3 `6504a3aff` `src/policy/policy.h:225–243`; the
+/// crate's `block(era)` sets both markers from the one era). A coin from before Genesis has
+/// neither marker: after Chronicle its block word is `0x15462F` and its standard word `0x1547FF`,
+/// which bsv-rs judges since 0.12.0. `None` when the spend is in a block from before Genesis: the
+/// crate models no such block (`ProtocolEra::at_height` is `None` below the Genesis height), so the
 /// input is `Verdict::NotApplicable`, the corpus's `undecided`.
 pub fn word_for(spend_height: u32, utxo_height: u32, consensus: bool) -> Option<ScriptFlags> {
     let era = ProtocolEra::mainnet(spend_height)?;
-    let utxo_era = ProtocolEra::mainnet(utxo_height)?;
     let base = if consensus {
         ScriptFlags::block(era)
     } else {
         ScriptFlags::standard(era)
     };
-    let w = base.without(ScriptFlags::UTXO_AFTER_CHRONICLE);
-    Some(if utxo_era.is_chronicle() {
-        w | ScriptFlags::UTXO_AFTER_CHRONICLE
-    } else {
-        w
-    })
+    let mut word =
+        base.without(ScriptFlags::UTXO_AFTER_GENESIS | ScriptFlags::UTXO_AFTER_CHRONICLE);
+    if let Some(coin) = ProtocolEra::mainnet(utxo_height) {
+        word |= ScriptFlags::UTXO_AFTER_GENESIS;
+        if coin.is_chronicle() {
+            word |= ScriptFlags::UTXO_AFTER_CHRONICLE;
+        }
+    }
+    Some(word)
 }
 
 /// The bsv-rs knobs the runner sets, recorded in every manifest so a verdict is
@@ -132,19 +134,18 @@ pub fn word_for(spend_height: u32, utxo_height: u32, consensus: bool) -> Option<
 /// * `flags`: the node's flag word the engine runs under (`Spend::set_flags`; the
 ///   word's rules under the reference's version gate at every site,
 ///   `interpreter.cpp:40–44`). `None` = the TypeScript SDK's default mode
-///   (`spend.rs:399–402`, `412` at 0.4.4: MINIMALDATA, LOW_S, CLEANSTACK, NULLDUMMY for
+///   (MINIMALDATA, LOW_S, CLEANSTACK, NULLDUMMY for
 ///   version ≤ 1 only, push-only at every version, never NULLFAIL, MINIMALIF or
 ///   DISCOURAGE_UPGRADABLE_NOPS, the Chronicle opcodes for version > 1, a number of
 ///   any length), which is neither of the node's words.
 /// * `require_push_only`: the default mode's knob (read only when `flags` is `None`;
 ///   under a word push-only is the word's rule, `interpreter.cpp:2321–2334`).
-/// * `memory_limit`: `None` = bsv-rs's `DEFAULT_MEMORY_LIMIT` (32,000,000 bytes per
-///   stack, `spend.rs:109`), a LOCAL budget reported as `undecided`; no budget where the
-///   harness is linked to a source tree of bsv-rs (`unnamed_budget`).
+/// * `memory_limit`: a LOCAL budget in bytes, its excess reported as `undecided`; `None` = no local
+///   budget, whichever bsv-rs is linked, so the node's own figures decide (`NO_LOCAL_BUDGET`).
 /// * the script-number length limit (0.3.28, bsv-rs#17): under a word the crate applies
-///   the reference's limit by itself (`Spend::max_script_num_length`, `spend.rs:525–537`:
+///   the reference's limit by itself (`Spend::max_script_num_length`, `spend/num.rs:61`:
 ///   the coin's era's consensus width on the block path, the policy default of 10,000 on
-///   the mempool path, `flags.rs:379–390`); the runner sets no policy (`set_script_num_length_policy`
+///   the mempool path, 4 bytes for a coin from before Genesis on either, `flags.rs:416`); the runner sets no policy (`set_script_num_length_policy`
 ///   stays at the node's default, `docs/PARAMETERS.md` §3).
 ///
 /// The default is the **standard word of a post-Chronicle block**
@@ -211,11 +212,14 @@ impl EngineConfig {
         );
         config.insert(
             "memory_limit".into(),
-            serde_json::json!(self.memory_limit.unwrap_or(32_000_000)),
+            match self.memory_limit {
+                Some(bytes) => serde_json::json!(bytes),
+                None => serde_json::json!(NO_LOCAL_BUDGET),
+            },
         );
         if self.per_input_words {
             config.insert("words".into(), serde_json::json!("per-input"));
-            config.insert("mode".into(), serde_json::json!("the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Chronicle marker by the coin's era; a pre-Genesis spend or coin is not applicable = undecided), the transaction's own version"));
+            config.insert("mode".into(), serde_json::json!("the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version"));
             return config;
         }
         match self.flags {
@@ -238,15 +242,11 @@ impl EngineConfig {
         if let Some(v) = config.get("require_push_only").and_then(|v| v.as_bool()) {
             cfg.require_push_only = v;
         }
-        if let Some(v) = config.get("memory_limit").and_then(|v| v.as_u64()) {
-            // `to_json` records the effective budget; the crate's default (32,000,000,
-            // `spend.rs:109`) reads back as `None` so a record round-trips
-            cfg.memory_limit = if v == 32_000_000 {
-                None
-            } else {
-                Some(v as usize)
-            };
-        }
+        // a number is a budget the configuration names; `NO_LOCAL_BUDGET`'s words, or no key, name none
+        cfg.memory_limit = config
+            .get("memory_limit")
+            .and_then(|v| v.as_u64())
+            .map(|v| v as usize);
         if let Some(bits) = config.get("flags").and_then(|v| v.as_u64()) {
             cfg.flags = Some(ScriptFlags::from_bits(bits as u32).map_err(|e| {
                 format!("a manifest's flag word {bits:#x} is not one the crate knows: {e}")
@@ -276,21 +276,16 @@ fn panic_message(p: Box<dyn std::any::Any + Send>) -> String {
         .unwrap_or_else(|| "<non-string panic payload>".into())
 }
 
-/// The budget a configuration that names none runs under. `None`, the crate's own default, at the
-/// pinned release: every record of this repository says how that release behaves as it ships.
-/// `usize::MAX`, bsv-rs's documented model of a node run with 0, where the lock carries bsv-rs with
-/// no `source`, a tree in place of the release: bsv-rs's own check builds the harness so
-/// (`.github/scripts/sibling_harness.py` there) and asks what the node decides, which a change of the
-/// tree's default must not move. The node's own stack limits are the flag word's in either case.
-fn unnamed_budget(lock: &str) -> Option<usize> {
-    lock.split("\n\n")
-        .any(|package| package.contains("name = \"bsv-rs\"\n") && !package.contains("\nsource = "))
-        .then_some(usize::MAX)
-}
-
-/// `unnamed_budget` of the lock this harness was built with.
-static UNNAMED_BUDGET: LazyLock<Option<usize>> =
-    LazyLock::new(|| unnamed_budget(include_str!("../Cargo.lock")));
+/// What a manifest says of a configuration that names no budget: `run_input` then sets `Some(usize::MAX)`, for the
+/// pinned release and for a source tree of bsv-rs alike, so that the node's own figures decide. The crate's local
+/// budget counts more than the node counts (bsv-rs v0.12.0 `src/script/spend/mod.rs:266–277`: both stacks, the chunk
+/// headers, the arriving element, a step's working memory), so any figure here could stop a run the node finishes.
+/// [SRC] The node's policy figure is `maxstackmemoryusagepolicy`, 100,000,000 bytes (bitcoin-sv v1.2.3
+/// `src/policy/policy.h:153`), the crate's own default for its knob (`src/script/flags.rs:70`,
+/// `src/script/spend/mod.rs:633`; the knob, `src/script/spend/owner.rs:140–149`); its consensus figure is the
+/// operator's, 0 meaning `INT64_MAX` (`src/configscriptpolicy.cpp:280–283`), the crate's default
+/// (`src/script/spend/mod.rs:634`, `src/script/spend/owner.rs:167–178`).
+const NO_LOCAL_BUDGET: &str = "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word";
 
 /// Run input `i` of `tx` against `prevouts[i]` through the bsv-rs engine the harness links.
 #[allow(
@@ -351,12 +346,12 @@ pub fn run_input(
             unlocking_script: unlock,
             input_sequence: input.sequence,
             lock_time: tx.lock_time,
-            memory_limit: cfg.memory_limit.or(*UNNAMED_BUDGET),
+            memory_limit: Some(cfg.memory_limit.unwrap_or(usize::MAX)),
             // No opt-in local work cap: retain the recorded evaluator configuration.
             work_limit: None,
         });
-        // under a word every rule is the word's (`Spend::set_flags`, `spend.rs:471–494`);
-        // without one, the default mode with its push-only knob (`spend.rs:445–447`)
+        // under a word every rule is the word's (`Spend::set_flags`, `spend/word.rs:23`);
+        // without one, the default mode with its push-only knob (`spend/word.rs:18`)
         match cfg.flags {
             Some(w) => spend.set_flags(w),
             None => spend.set_require_push_only(cfg.require_push_only),
@@ -406,7 +401,7 @@ pub fn run_tx_words(
     for (i, word) in words.iter().enumerate() {
         let v = match *word {
             Some(w) => run_input(tx, prevouts, i, mode, &EngineConfig { flags: Some(w), per_input_words: false, ..*cfg }),
-            None => Verdict::NotApplicable("bsv-rs implements the post-Genesis rule set only (flags.rs: ProtocolEra::at_height is None below the Genesis height; ScriptFlags::check refuses a word without UTXO_AFTER_GENESIS): a pre-Genesis spend or coin has no word here".into()),
+            None => Verdict::NotApplicable("bsv-rs models no block from before Genesis (flags.rs: ProtocolEra::at_height is None below the Genesis height; ScriptFlags::check refuses a word without GENESIS): a spend in such a block has no word here".into()),
         };
         if !v.accepted() {
             return (v, Some(i));
@@ -477,8 +472,7 @@ mod tests {
         );
         let j = EngineConfig::default().to_json();
         assert_eq!(EngineConfig::from_json(&j), EngineConfig::default());
-        // the pre-Genesis asserts are S2's below (#20): a spend or coin below Genesis has NO word, never a fallback era
-        // the per-input words (#20): the coin's Chronicle marker is the coin's era's
+        // the per-input words (#20): the coin's two markers are the coin's era's
         assert_eq!(
             word_for(967_896, 967_896, true).map(|w| w.bits()),
             Some(0x3D462F)
@@ -487,8 +481,18 @@ mod tests {
             word_for(967_896, 943_815, true).map(|w| w.bits()),
             Some(0x3D462F & !(1 << 21))
         );
-        assert_eq!(word_for(967_896, 620_537, true), None);
+        // a coin from before Genesis has neither marker (policy.h:225–243)
+        assert_eq!(
+            word_for(967_896, 620_537, true).map(|w| w.bits()),
+            Some(0x15462F)
+        );
+        assert_eq!(
+            word_for(967_896, 620_537, false).map(|w| w.bits()),
+            Some(0x1547FF)
+        );
+        // a spend in a block from before Genesis has no word, never a fallback era
         assert_eq!(word_for(620_537, 100, true), None);
+        assert_eq!(word_for(620_537, 100, false), None);
         assert_eq!(
             word_for(943_816, 943_816, false).map(|w| w.bits()),
             Some(0x3D47FF)
@@ -497,17 +501,86 @@ mod tests {
         assert_eq!(EngineConfig::from_json(&j), EngineConfig::per_input());
     }
 
-    /// The pinned release keeps its own default; the same lock with bsv-rs as a tree (cargo writes no
-    /// `source` and no `checksum` for a path) names no budget.
+    /// The words of a coin from before Genesis, and the word's edges: a coin one below and at each
+    /// activation height, a spend one below and at it. The numbers are the reference's
+    /// (policy.h:225-243 at v1.2.3); `None` is a spend in a block from before Genesis.
     #[test]
-    fn a_tree_of_bsv_rs_runs_under_no_budget_and_the_pinned_release_under_its_own() {
-        let pinned = include_str!("../Cargo.lock");
-        assert_eq!(unnamed_budget(pinned), None);
-        let (before, package) = pinned.split_once("name = \"bsv-rs\"\n").unwrap();
-        let mut lines: Vec<&str> = package.lines().collect();
-        assert!(lines[1].starts_with("source = ") && lines[2].starts_with("checksum = "));
-        lines.drain(1..3);
-        let tree = format!("{before}name = \"bsv-rs\"\n{}\n", lines.join("\n"));
-        assert_eq!(unnamed_budget(&tree), Some(usize::MAX));
+    fn the_words_at_the_edges_of_the_two_activations() {
+        const G: u32 = 620_538;
+        const C: u32 = 943_816;
+        for (spend, coin, block, standard) in [
+            // the Genesis height: the spend one below it and at it, the coin one below it and at it
+            (G - 1, G - 1, None, None),
+            (G, G - 1, Some(0x05462F), Some(0x0547FF)),
+            (G, G, Some(0x0D462F), Some(0x0D47FF)),
+            // the Chronicle height: the spend one below it and at it, over the three eras of a coin
+            (C - 1, G - 1, Some(0x05462F), Some(0x0547FF)),
+            (C - 1, G, Some(0x0D462F), Some(0x0D47FF)),
+            (C - 1, C - 1, Some(0x0D462F), Some(0x0D47FF)),
+            (C, G - 1, Some(0x15462F), Some(0x1547FF)),
+            (C, G, Some(0x1D462F), Some(0x1D47FF)),
+            (C, C - 1, Some(0x1D462F), Some(0x1D47FF)),
+            (C, C, Some(0x3D462F), Some(0x3D47FF)),
+        ] {
+            for (consensus, want) in [(true, block), (false, standard)] {
+                assert_eq!(
+                    word_for(spend, coin, consensus).map(|w| w.bits()),
+                    want,
+                    "spend {spend}, coin {coin}, consensus {consensus}"
+                );
+            }
+        }
+    }
+
+    /// `n` bytes made by OP_NUM2BIN, dropped, and a true top, spent under `cfg`.
+    fn num2bin(n: u32, cfg: &EngineConfig) -> Verdict {
+        let mut script = vec![0x51, 0x04];
+        script.extend_from_slice(&n.to_le_bytes());
+        script.extend_from_slice(&[0x80, 0x75, 0x51]); // OP_NUM2BIN OP_DROP OP_1
+        let prevout = Prevout {
+            txid: [7; 32],
+            vout: 0,
+            script,
+            satoshis: 1,
+        };
+        let tx = RawTx {
+            version: 2,
+            inputs: vec![crate::txraw::RawInput {
+                txid: [7; 32],
+                vout: 0,
+                script: vec![],
+                sequence: 0xffff_ffff,
+            }],
+            outputs: vec![crate::txraw::RawOutput {
+                satoshis: 1,
+                script: vec![0x51],
+            }],
+            lock_time: 0,
+        };
+        run_input(&tx, &[prevout], 0, Mode::Native, cfg)
+    }
+
+    /// A configuration that names no budget runs under none: an element past the node's policy figure is the policy's
+    /// verdict under the standard word and passes under the block word, whichever bsv-rs is linked. A named budget
+    /// is run as named, and a manifest gives both back.
+    #[test]
+    fn no_configuration_runs_under_a_budget_it_does_not_name() {
+        let standard = EngineConfig::default();
+        let block = EngineConfig::under(ScriptFlags::block(ProtocolEra::PostChronicle));
+        assert_eq!(num2bin(100_000_001, &block), Verdict::Accept);
+        assert_eq!(num2bin(99_000_000, &standard), Verdict::Accept);
+        let Verdict::ErrorV(text) = num2bin(100_000_001, &standard) else {
+            panic!("the policy figure is a verdict")
+        };
+        assert!(text.contains("the stack memory policy is 100000000 bytes"));
+        let named = EngineConfig {
+            memory_limit: Some(1_000_000),
+            ..block
+        };
+        assert!(matches!(num2bin(2_000_000, &named), Verdict::Resource(_)));
+        assert_eq!(block.to_json()["memory_limit"], NO_LOCAL_BUDGET);
+        for cfg in [standard, block, named] {
+            assert_eq!(EngineConfig::from_json(&cfg.to_json()), cfg);
+        }
     }
 }

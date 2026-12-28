@@ -10,6 +10,11 @@ its citation and its smallest witness, and every witness is reproducible by one 
       engine message or node reason outside the drivers' tables, or a class row whose class is not in its engine's table
   python3 tools/conformance.py [--replay-record <docs/records/…>]
       the page names the record of the replay of every witness it cites (`tools/witness.sh` on each id), which it ships with
+  python3 tools/conformance.py --engine <name> --into <page>
+      rewrites one implementation's own rows of a written page after its column moved: its runs (section 1), its classes
+      (section 2) and its counts (section 3), its cells of the `corpus/cpp` table and, for bsv-rs, the sentence on the words
+      it judges, each dated with the commit; every other line of the page stays as it was.
+      The instance's receipts are not read, so the public edition, which withholds some, can run it
   python3 tools/conformance.py --ids
       prints every witness id the report cites (one per line), for `tools/witness.sh` replays
   python3 tools/test_conformance.py
@@ -19,7 +24,7 @@ The classification column (#30's "spec-wrong vs implementation-wrong"): IMPLEMEN
 `impl-wrong` (the reference and the spec agree; the implementation differs); SPEC-SIDE is any class where the REFERENCE
 (sv-node) disagrees with the spec (CLAUDE.md rule 4: a spec bug until a human proves otherwise from source; its ruling
 and its note say which side of the spec's scope it sits); OPEN is an implementation's class nobody has ruled (D8)."""
-import json, os, subprocess, sys, datetime, glob
+import json, os, re, subprocess, sys, datetime, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # D135 (the owner's ruling of 2026-09-27): the report REDACTS every witness of a class under a
@@ -272,6 +277,10 @@ def instance_section(refusals):
 
 
 CPP_REPLAY = "corpus/cpp/replay"
+# the sentence under the `corpus/cpp` table that states bsv-rs's scope (tools/cpp_replay.py, bsvrs_judges); `splice` rewrites it
+CPP_SCOPE = ("bsv-rs refuses a word without SIGHASH_FORKID or GENESIS (`engine.word-out-of-scope`) and, since 0.12.0, judges one "
+             "whose coin alone is from before Genesis; on a word outside its scope an agreement is two refusals and not a "
+             "judgment; the last bsv-rs figure counts the spends whose word the crate judges.")
 
 
 def cpp_section():
@@ -331,9 +340,7 @@ def cpp_section():
     L.append(f"| the family | {tot[0]:,} | {tot[1]:,} | {tot[2]:,} | {tot[3]:,} | {tot[4]:,} · {tot[5]:,} · {tot[6]:,} · {tot[13]:,} | "
              f"{tot[7]:,} · {tot[8]:,} · {tot[9]:,} | {tot[10]:,} · {tot[11]:,} · {tot[12]:,} |")
     L += ["", "(– : no run; a file with no spend form has a ledger and no corpus. The classified runs are the `cpp-<stem>` rows of "
-          "§2, each with its citation and its smallest witness. bsv-rs refuses a word without SIGHASH_FORKID, GENESIS or "
-          "UTXO_AFTER_GENESIS (`engine.word-out-of-scope`), so on a word outside its scope an agreement is two refusals and not a "
-          "judgment; the last bsv-rs figure counts the spends whose word the crate judges. `txvalidationcache_tests`' `CheckInputs` "
+          "§2, each with its citation and its smallest witness. " + CPP_SCOPE + " `txvalidationcache_tests`' `CheckInputs` "
           "calls carry their own chain context, so they are projected at the test's own era, one corpus per node configuration "
           "(`cpp-txvalidationcache-t<tip>-g<genesis>-c<chronicle>`, the ledger's `groups`), each run on the lane's own instances "
           "started with those activation heights on a chain of the fixture's shape, the coins read from that chain "
@@ -341,8 +348,69 @@ def cpp_section():
     return L
 
 
+def not_run(m):
+    """The line that lets a reader add up bsv-rs's rows: the entries the public edition withholds were not run."""
+    held = [(c, m[c]) for c in ORDER + sorted(set(m) - set(ORDER)) if c in m and m[c].get("withheld_entries")]
+    if not held:
+        return []
+    return ["Not run: " + "; ".join(
+        f"{c['withheld_entries']} of the {c['entries']} entries of `corpus/{name}`, so its rows add up to {c['entries'] - c['withheld_entries']}"
+        for name, c in held) + ". They are withheld from the public edition.", ""]
+
+
+CPP_TABLE = re.compile(r"^(?:\(\S+'s cells of this table were .*\n\n)?(\| file \| entries \|.*\n(?:\|.*\n)+)", re.M)
+
+
+def splice_cpp(page, report, engine, head, date):
+    """`page` with `engine`'s cells of the `corpus/cpp` table, dated, and bsv-rs's scope sentence taken from `report`; an engine
+    without a column there changes nothing."""
+    new, old = CPP_TABLE.search(report), CPP_TABLE.search(page)
+    if not (new and old):
+        if new or old:
+            raise SystemExit("conformance: the `corpus/cpp` table is in one of the page and the report (nothing written)")
+        return page
+    rows_new, rows_old = ([r.split(" | ") for r in t.group(1).splitlines()] for t in (new, old))
+    at = [i for i, cell in enumerate(rows_new[0]) if cell.startswith(f"{engine}: ")]
+    if not at:
+        return page
+    if [r[0] for r in rows_new] != [r[0] for r in rows_old] or rows_new[0] != rows_old[0]:
+        raise SystemExit("conformance: the `corpus/cpp` table's files or columns differ between the page and the report (nothing written)")
+    for row_new, row_old in zip(rows_new[2:], rows_old[2:]):   # past the header and its rule
+        row_old[at[0]] = row_new[at[0]]
+    note = f"({engine}'s cells of this table were written again on {date} at the commit `{head}`.)\n\n"
+    page = page[:old.start()] + note + "\n".join(" | ".join(r) for r in rows_old) + "\n" + page[old.end():]
+    if engine == "bsv-rs":
+        page, n = re.subn(r"bsv-rs refuses a word without SIGHASH_FORKID.*?whose word the crate judges\.", lambda _: CPP_SCOPE, page)
+        if n != 1:
+            raise SystemExit("conformance: the page does not state bsv-rs's scope once (nothing written)")
+    return page
+
+
+def splice(page, report, engine, head, date):
+    """`page` with `engine`'s run table, class table, count row and cells of the `corpus/cpp` table taken from `report`, each
+    table dated."""
+    e = re.escape(engine)
+    note = f"(These rows were written again on {date} at the commit `{head}`, after {engine}'s column moved.)\n\n"
+    for heading in (rf"### {e}\n", rf"### {e} \(\d+ class rows\)\n"):
+        table = re.compile(rf"^{heading}\n(?:\(These rows were .*\n\n)?((?:Not run: .*\n\n)?(?:\|.*\n)+)", re.M)
+        new, old = table.search(report), table.search(page)
+        if not (new and old):
+            raise SystemExit(f"conformance: no table under `{heading}` in the page or the report (nothing written)")
+        title = new.group(0).split("\n", 1)[0]
+        page = page[:old.start()] + f"{title}\n\n{note}{new.group(1)}" + page[old.end():]
+    row = re.compile(rf"^\| {e} \|(?: \d+ \|){{4}}$", re.M)
+    if len(row.findall(page)) != 1:
+        raise SystemExit(f"conformance: the page has no count row for {engine} (nothing written)")
+    return splice_cpp(row.sub(row.search(report).group(0), page), report, engine, head, date)
+
+
 def main():
     args = sys.argv[1:]
+    only = args[args.index("--engine") + 1] if "--engine" in args else None
+    into = args[args.index("--into") + 1] if "--into" in args else None
+    if bool(only) != bool(into) or only and only not in [e[0] for e in ENGINES]:
+        print("conformance: --engine <name> and --into <page> go together, the name one of " + ", ".join(e[0] for e in ENGINES))
+        return 2
     date = args[args.index("--date") + 1] if "--date" in args else datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     out = args[args.index("--out") + 1] if "--out" in args else os.path.join(ROOT, "docs", f"CONFORMANCE-{date}.md")
     replay = args[args.index("--replay-record") + 1] if "--replay-record" in args else None
@@ -401,7 +469,7 @@ def main():
     historic = load(historic_path) if os.path.exists(os.path.join(ROOT, historic_path)) else {}
     historical_reader_counts = {name: sum(int(r.get("entries", 0)) for r in historic.get(name, {}).get("rules", [])
                                if r.get("column") == "spec" and r.get("rule") == "reference.v1.2.3.int64-overflow") for name in ("gen", "road")}
-    inst = instance_section(refusals)
+    inst = [] if only else instance_section(refusals)
     has_instance = bool(inst)
     if refusals:
         print("conformance: REFUSED (nothing written):\n  " + "\n  ".join(refusals))
@@ -444,6 +512,8 @@ def main():
                   "The tx and road columns include its transaction gate. " +
                   ("The reading of record at v1.2.3 is a defined refusal ([SRC] `int_serialization.h:61\u2013118`, `script_num.cpp:80\u201391` at `6504a3af`); the previous pin's reading and its measurements are recorded in material withheld from the public edition at the maintainers' request (group `d8-node-team-discretion`). ") +
                   "The recorded block tx finality scope boundary remains separately classified.", ""]
+        elif engine == "bsv-rs":
+            L += not_run(load("corpus/witnesses/manifest.json"))
         L += ["| corpus | entries | the implementation | the spec | column | agree | classified | undecided (the corpus) | aborts filed as witnesses (D15; the corpus) | the witness file's sha256 (the manifest's) |", "|---|---|---|---|---|---|---|---|---|---|"]
         for corpus, n, spec, pin, sha, f, agree, und, clsd, cols, wit, ab in rows:
             for i, col in enumerate(cols):
@@ -511,6 +581,13 @@ def main():
               f"{ctx.get('mainnet_bip34_height'):,} ({ctx.get('mainnet_bip34_source')}); the instance's is "
               f"{ctx.get('bip34_height'):,} ({ctx.get('bip34_source')}). No run of this report executes it; "
               "the agreements that turn on it are listed apart in §1.", ""]
+    if only:
+        with open(into, encoding="utf-8") as f:
+            page = splice(f.read(), "\n".join(L), only, head, datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"))
+        with open(into, "w", encoding="utf-8") as f:
+            f.write(page)
+        print(f"conformance: wrote {only}'s rows into {os.path.relpath(into, ROOT)} at {head}")
+        return 0
     open(out, "w", encoding="utf-8").write("\n".join(L))
     print(f"conformance: wrote {os.path.relpath(out, ROOT)} ({len(classes)} class rows, {len(set(ids))} witnesses) at {head}")
     return 0

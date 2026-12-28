@@ -1,4 +1,4 @@
-//! num_vectors (this repo's; #7): emits the pinned bsv-rs's number-type behaviour (0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23); byte-identical to 0.3.24's) on
+//! num_vectors (this repo's; #7): emits the pinned bsv-rs's number-type behaviour (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23); byte-identical to 0.3.24's) on
 //! boundary and random byte strings as JSON lines, for the Lean `Numbers` module's
 //! property check (`lean/Test/NumbersCheck.lean`, `make numcheck`). Deterministic
 //! from its seed. bsv-rs is the implementation under comparison here, not the

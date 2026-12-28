@@ -4,7 +4,7 @@
   "generator": "bsv-script-harness arith_cases 0.0.1 (a hand-written and enumerated table; #9)",
   "seed": "0x0009000900090009 (the operand bytes)",
   "count": 692,
-  "sha256": "f841d9ff49965584854d9786e577ea086433a423994dcff754fa6af8b0449d66",
+  "sha256": "d5019c93810484f84da380d02dcc984c148243f101a18e4f15abd0f20a08a89d",
   "families": {
     "arith/1add/nonminimal": 1,
     "arith/1add/nonminimal/v1": 1,
@@ -104,11 +104,11 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.7.0",
+      "version": "0.12.0",
       "config": {
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }
@@ -266,5 +266,5 @@
   ],
   "engine_executions": 10380,
   "generated": "2026-09-23",
-  "provenance": "bitwise and arithmetic cases with bsv-rs 0.5.0's verdicts; 692 comparable (bitwise/, arith/), the rest arith-candidate/ (recorded, #15's witnesses); synthetic outpoints = sha256 of the entry id"
+  "provenance": "bitwise and arithmetic cases with bsv-rs 0.12.0's verdicts; 692 comparable (bitwise/, arith/), the rest arith-candidate/ (recorded, #15's witnesses); synthetic outpoints = sha256 of the entry id"
 }

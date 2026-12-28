@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/column.sh (bsv-script-lean #124; S3, lane column-124, 2026-10-14): ONE IMPLEMENTATION'S COLUMN ON ONE RELEASE, IN
 # ONE COMMAND. The recon's duty (CLAUDE.md rule 18) re-runs the harness on new pins the week a release lands; this is that
-# re-run as a mechanism. `make column IMPL=<impl> PIN=<version or tag> [COMMIT=<sha>] [PLAN=1] [CORPUS=<name,...>]`.
+# re-run as a mechanism. `make column IMPL=<impl> PIN=<version or tag> [COMMIT=<sha>] [PLAN=1] [RECORD=1] [CORPUS=<name,...>]`.
 #
 #   IMPL   bsv-rs | go-sdk | ts-sdk | gobdk | sv-node | teranode
 #   PIN    the release: equal to the pin of docs/PROVENANCE.md section 1a, a DRY RUN (no site moves, nothing under corpus/
@@ -10,6 +10,8 @@
 #          implementation is built or installed at the pin, every corpus the column records is re-recorded). A pin move is
 #          a landing of its own: it refuses main and an unclean tree, and writes no prose page (the funnel rule is the lander's).
 #   COMMIT the release's source commit when no local clone resolves the tag (ts-sdk always: ts-stack carries no release tag)
+#   RECORD=1 at the current pin records the run into the corpora in place (no site moves), for a change of the harness's
+#          own rule; it refuses main and an unclean tree as a pin move does
 #   PLAN=1 lists every site a move would touch with its value now; writes nothing
 #   CORPUS restricts the run to the named corpora (comma-separated); the record names the restriction
 #
@@ -28,6 +30,7 @@ fi
 args=(--impl "$impl" --pin "$pin")
 [ -n "${COMMIT:-}" ] && args+=(--commit "$COMMIT")
 [ -n "${PLAN:-}" ] && args+=(--plan)
+[ -n "${RECORD:-}" ] && args+=(--record)
 if [ -n "${CORPUS:-}" ]; then
   IFS=, read -r -a cs <<< "$CORPUS"
   for c in "${cs[@]}"; do args+=(--corpus "$c"); done

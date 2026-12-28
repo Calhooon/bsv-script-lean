@@ -36,9 +36,8 @@ consensus rules of `push.truncated`, `flow.unknown-opcode`, `flow.else`,
 tests (`tests/script_flags_witnesses.rs`, `tests/script_residual_witnesses.rs`)
 and this directory carries what remains. The bsv-rs message → `SCRIPT_ERR_*` table is `harness/src/bsvrs_codes.rs`,
 a cited table; a message outside it makes the run RED so the table grows and
-never guesses. A bsv-rs RESOURCE abort (its local memory budget: 32,000,000 bytes through 0.3.29; since 0.3.30 the node's policy
-default 100,000,000 under a word, block path included, where the reference's block budget is `INT64_MAX`: the Finding
-on #47) on an entry the spec decides is a witness under `engine.resource-abort` since 2026-09-24 (D15, #42; an entry
+never guesses. A bsv-rs RESOURCE abort (a limit of the crate's own; the harness names it no local memory budget since 2026-12-28,
+so the node's own figures decide, and no recorded entry ends in one) on an entry the spec decides is a witness under `engine.resource-abort` since 2026-09-24 (D15, #42; an entry
 is a witness or undecided, never both); `undecided` remains for a pre-Genesis input and an entry without a spec
 verdict. No candidate family is left: `corpus/stack`'s two aborts closed at 0.3.30 and their entries were relabelled
 `splice/num2bin/memory` on 2026-09-28 (#26).

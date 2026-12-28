@@ -62,7 +62,7 @@ STAMP="$(date -u +%Y%m%d-%H%M%S)"; OUT="$ROOT/docs/records/$STAMP-box-status-s3.
 {
   echo "# The box's status on $REPO@${SHA:0:12} (tools/box_status.sh, #116)"
   echo
-  echo "[M] $(date -u '+%Y-%m-%d %H:%M:%S') UTC on $(hostname -s). The tripwire record \`docs/records/$NAME\` names commit \`$SHORT\` = \`$SHA\`."
+  echo "[M] $(date -u '+%Y-%m-%d %H:%M:%S') UTC on $(python3 "$ROOT/tools/host_vars.py" RECORD_HOST). The tripwire record \`docs/records/$NAME\` names commit \`$SHORT\` = \`$SHA\`."
   echo "The status \`$CONTEXT\` posted as \`$STATE\` with the description \`$DESC\`."
   echo
   echo "The withheld legs (tools/withheld_legs.py --judge, tools/withheld_legs.txt):"

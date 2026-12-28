@@ -1,6 +1,6 @@
 {
  "engine": "bsv-rs",
- "pin": "0.3.33",
+ "pin": "0.12.0",
  "source": "transcribed 2026-09-26 (S3, set 4) from harness/src/bin/run_diff.rs explain()/rule_record()/era_rule_record() at e74a503, arm by arm in order; the classes' text verbatim",
  "classes": {
   "crypto.checksig.unlock": {
@@ -9,14 +9,14 @@
    "note": "reached only with a non-push unlocking script, which bsv-rs refuses regardless of version"
   },
   "engine.resource-abort": {
-   "decided_by": "the reference decides the input (its verdict recorded in the entry as sv-node@v1.2.2 on both instances, corpus/INDEX.md §4c; the spec's verdict in the witness); bsv-rs 0.3.33 spend.rs:467–473 (the LOCAL budget in force, memory_limit(): with memory_limit None, as engine.rs runs the crate, under a word WORD_MEMORY_LIMIT, 110–118, the node's POLICY default 100,000,000 on the block path as on the mempool path; in the default mode DEFAULT_MEMORY_LIMIT 32,000,000, 108), charged before any growth by check_node_budget 2415–2430 (the policy's verdict first, 2416–2422; then the local budget as a resource_error, 2423–2428, 2451–2463) and at OP_NUM2BIN's element check before the allocation (1190–1191); the reference bounds an element after Genesis by the stack memory budget alone (limitedstack; configscriptpolicy.cpp:139–154; the consensus budget is the operator's MANDATORY -maxstackmemoryusageconsensus, bitcoind.cpp:140–157, 0 meaning INT64_MAX, configscriptpolicy.cpp:280–283 and consensus.h:82, and the spec's oracle sets 0, harness/oracle/bitcoin.conf:40; OP_NUM2BIN's own bound INT32_MAX at interpreter.cpp:1749–1752) and a number by its length at the read (script_num.cpp:62 → interpreter.cpp:1807–1810) or at the shift's result (script_num.cpp:303–317 at v1.2.3); through 0.3.29 the default mode's budget applied in every mode (spend.rs:73 at 0.3.29, spend.rs:72 at 0.3.28): the Finding on #47 (5860579463) is the block path's budget at 0.3.30; the class stays for the seeded run's six (T3's call and the parent's decision, 2026-09-28): under memory_limit Some(usize::MAX), the oracle's budget, each of the four witness lines gives the spec's verdict ([X-local] in T3's window, its sitting-4 END BLOCK, 2026-09-28T13:23:23Z)",
+   "decided_by": "the reference decides the input; the crate stops without a verdict. The harness names no local budget (engine.rs NO_LOCAL_BUDGET: memory_limit Some(usize::MAX)), and every column runs under a flag word, where the crate's 1 GiB bound on an arithmetic result does not apply (bsv-rs 0.12.0 spend/arithmetic_room.rs:29–32, 118, 245: the default mode's alone), so what is left to stop a run is an allocation the allocator refuses (spend/limits.rs:372–404). The reference bounds an element after Genesis by the stack memory budget alone (configscriptpolicy.cpp:139–154; the consensus figure is the operator's mandatory -maxstackmemoryusageconsensus, bitcoind.cpp:140–157, 0 meaning INT64_MAX, configscriptpolicy.cpp:280–283 and consensus.h:82)",
    "ruling": "impl-wrong",
-   "note": "the crate returns no verdict where the reference decides (a refusal with its code or an acceptance): an abort by D15 (2026-09-24, #42), a witness and never an undecided run; the entry names the crate's budget, not a semantics"
+   "note": "an abort where the reference decides is a witness, never an undecided run (D15, #42). No recorded entry reaches this class since 2026-12-28: the four of corpus/million stopped at a local budget of 100,000,000 bytes and agree without one. The row stays so that a stop of the crate's own is filed and not lost"
   },
   "engine.word-out-of-scope": {
-   "decided_by": "bsv-rs 0.3.33 flags.rs:500–519 (ScriptFlags::check: a word without SIGHASH_FORKID, GENESIS or UTXO_AFTER_GENESIS, or with CHRONICLE without GENESIS, is ScriptFlagsError::NotApplicable, the crate's own scope: \"pre-Genesis block rules are not implemented by this interpreter\"), reported by Spend::validate as an evaluation error, spend.rs:523–529 (\"Invalid verification flags: ...\", bsvrs_codes.rs's SCRIPT_ERR_INVALID_FLAGS row; 0.3.30's flags.rs:493-512 and spend.rs:499-505 until lane merge32-49 re-recorded the cpp column at 0.3.32); the reference evaluates such a word (valid_flags refuses only UTXO_AFTER_CHRONICLE without UTXO_AFTER_GENESIS, interpreter.cpp:2259–2262, 2312–2313, and CLEANSTACK without P2SH, 2435–2436; a word without FORKID drops the signature from the script code as the original digest does, CleanupScriptCode 255–263; docs/PARAMETERS.md section 2)",
+   "decided_by": "bsv-rs 0.12.0 flags.rs:563–586 (ScriptFlags::check: a word without SIGHASH_FORKID or GENESIS is ScriptFlagsError::NotApplicable, the crate's own scope: \"it requires SIGHASH_FORKID and GENESIS\"), reported by Spend::validate as an evaluation error, spend/mod.rs:725 (\"Invalid verification flags: ...\", bsvrs_codes.rs's SCRIPT_ERR_INVALID_FLAGS row); the reference evaluates such a word (valid_flags refuses only UTXO_AFTER_CHRONICLE without UTXO_AFTER_GENESIS, interpreter.cpp:2259–2262, 2312–2313, and CLEANSTACK without P2SH, 2435–2436; a word without FORKID drops the signature from the script code as the original digest does, CleanupScriptCode 255–263; docs/PARAMETERS.md section 2)",
    "ruling": "open",
-   "note": "an explicit flag word outside the crate's declared scope (#49's corpus/cpp/replay carries the reference's unit-test words, most of them pre-Genesis and without FORKID): the crate refuses the word where the reference judges the script; the same scope as eras.utxo.pre-genesis's NotApplicable, reached through the entry's explicit word, so the driver files it as a verdict and not as undecided"
+   "note": "an explicit flag word outside the crate's declared scope (#49's corpus/cpp/replay carries the reference's unit-test words, most of them without FORKID or of a block from before Genesis): the crate refuses the word where the reference judges the script; the entry's explicit word reaches the crate, so the driver files the refusal as a verdict and not as undecided. A word whose coin alone is from before Genesis is judged since 0.12.0"
   },
   "eras.height.cltv": {
    "decided_by": "verify_script_flags.cpp:46–48; interpreter.cpp:519–560",
@@ -41,7 +41,7 @@
   "eras.height.p2sh": {
    "decided_by": "verify_script_flags.cpp:38–40 against the tip's height (validation.cpp:2973–2982, 3473)",
    "ruling": "impl-wrong",
-   "note": "the P2SH flag enters the block word one block after p2shHeight; a pre-Genesis coin: NotApplicable in bsv-rs"
+   "note": "the P2SH flag enters the block word one block after p2shHeight; a spend in a block from before Genesis: NotApplicable in bsv-rs"
   },
   "eras.height.uahf": {
    "decided_by": "verify_script_flags.cpp:54–59 (the tip's height); interpreter.cpp:291–307, 2315–2319",
@@ -71,7 +71,7 @@
   "eras.utxo.pre-genesis": {
    "decided_by": "interpreter.cpp:411–427 (the coin's era from the markers), 455–456, 1800–1803, 466–467, 470–471, 520, 563, 829–831, 867–869; configscriptpolicy.cpp:65–154 (the pre-Genesis limits)",
    "ruling": "impl-wrong",
-   "note": "a pre-Genesis coin: bsv-rs has no word for it (NotApplicable); a divergence here is the runner's, investigate"
+   "note": "a coin from before Genesis spent after it: bsv-rs judges it since 0.12.0 under the spend's word without UTXO_AFTER_GENESIS and UTXO_AFTER_CHRONICLE (src/script/spend/pre_genesis.rs)"
   },
   "expansion.as-nop": {
    "decided_by": "interpreter.cpp:609–641 (OP_SUBSTR), 642–666 (OP_LEFT), 667–691 (OP_RIGHT), 692–727 (OP_LSHIFTNUM), 728–764 (OP_RSHIFTNUM): executed for a post-Chronicle UTXO, NOPs before, each in its own pre-Chronicle branch (611–616, 644–649, 669–674, 694–699, 730–735); bsv-rs 0.3.24 spend.rs:407 (0xb3..=0xb7 => {} a NOP in every era)",
@@ -151,7 +151,7 @@
   "p2sh.grandfathered": {
    "decided_by": "interpreter.cpp:2354–2356, 2380–2424 (a pre-Genesis coin only); script.cpp:164–168",
    "ruling": "impl-wrong",
-   "note": "a pre-Genesis coin: NotApplicable in bsv-rs"
+   "note": "a coin from before Genesis: bsv-rs runs the redeem step since 0.12.0 (src/script/spend/pre_genesis.rs:323)"
   },
   "p2sh.output.post-genesis": {
    "decided_by": "validation.cpp:610–623 (bad-txns-vout-p2sh): a transaction-level rule the script engines never see",
@@ -161,7 +161,7 @@
   "p2sh.pushonly": {
    "decided_by": "interpreter.cpp:2385–2387",
    "ruling": "impl-wrong",
-   "note": "the P2SH path's own push-only demand; a pre-Genesis coin: NotApplicable in bsv-rs"
+   "note": "the P2SH path's own push-only demand, at every version; bsv-rs asks it since 0.12.0 (src/script/spend/pre_genesis.rs:324)"
   },
   "push.truncated": {
    "decided_by": "script.h:190–191 (GetOp2 returns false on a truncated push) → interpreter.cpp:450–451 SCRIPT_ERR_BAD_OPCODE; bsv-rs 0.3.24 script.rs:217–260 clamps the push to the bytes present (.min(length))",
@@ -278,34 +278,18 @@
    "class": "engine.resource-abort"
   },
   {
-   "why": "#49's replay (2026-10-06): an explicit word the crate refuses as outside its scope (bsv-rs 0.3.33 flags.rs:500–519), before any shape row",
+   "why": "#49's replay (2026-10-06): an explicit word the crate refuses as outside its scope (bsv-rs 0.12.0 flags.rs:563–586), before any shape row",
    "when": {
     "engine_code": "SCRIPT_ERR_INVALID_FLAGS",
-    "native_starts_with": "Invalid verification flags: SIGHASH_FORKID is not set"
+    "native_starts_with": "Invalid verification flags: SIGHASH_FORKID is not set: a word without it is not implemented by this interpreter (it requires SIGHASH_FORKID and GENESIS)"
    },
    "class": "engine.word-out-of-scope"
   },
   {
-   "why": "#49's replay (2026-10-06): an explicit word the crate refuses as outside its scope (bsv-rs 0.3.33 flags.rs:500–519), before any shape row",
+   "why": "#49's replay (2026-10-06): an explicit word the crate refuses as outside its scope (bsv-rs 0.12.0 flags.rs:563–586), before any shape row",
    "when": {
     "engine_code": "SCRIPT_ERR_INVALID_FLAGS",
-    "native_starts_with": "Invalid verification flags: GENESIS is not set"
-   },
-   "class": "engine.word-out-of-scope"
-  },
-  {
-   "why": "#49's replay (2026-10-06): an explicit word the crate refuses as outside its scope (bsv-rs 0.3.33 flags.rs:500–519), before any shape row",
-   "when": {
-    "engine_code": "SCRIPT_ERR_INVALID_FLAGS",
-    "native_starts_with": "Invalid verification flags: UTXO_AFTER_GENESIS is not set"
-   },
-   "class": "engine.word-out-of-scope"
-  },
-  {
-   "why": "#49's replay (2026-10-06): an explicit word the crate refuses as outside its scope (bsv-rs 0.3.33 flags.rs:500–519), before any shape row",
-   "when": {
-    "engine_code": "SCRIPT_ERR_INVALID_FLAGS",
-    "native_starts_with": "Invalid verification flags: CHRONICLE without GENESIS"
+    "native_starts_with": "Invalid verification flags: GENESIS is not set: a word without it is not implemented by this interpreter (it requires SIGHASH_FORKID and GENESIS)"
    },
    "class": "engine.word-out-of-scope"
   },

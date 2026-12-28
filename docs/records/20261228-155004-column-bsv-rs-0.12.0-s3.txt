@@ -1,0 +1,314 @@
+tools/column.py receipt (make column IMPL=bsv-rs PIN=0.12.0 COMMIT=8c9d0bf75e6f2354c620f8cf1492f5945c3498e1); every command with its cwd, UTC start, 1-minute load and exit
+column: bsv-rs at 0.12.0 (pin move 0.7.0 -> 0.12.0); tree f5085625cddc on lane/repin-012; host the Studio; start 2026-12-28T15:50:04Z; load1 14.57
+$ cargo update -p bsv-rs --precise 0.12.0    [cwd harness; start 2026-12-28T15:50:04Z; load1 14.57]
+  exit 0; end 2026-12-28T15:50:05Z; 1.2 s
+$ cargo build --release --locked --quiet --bin spec_recorded --bin run_diff --bin run_bsvrs    [cwd harness; start 2026-12-28T15:50:05Z; load1 13.73]
+  exit 0; end 2026-12-28T15:50:36Z; 30.8 s
+$ cargo build --release --locked --quiet --bin num_vectors --bin sighash_vectors --bin arith_vectors --bin ecdsa_vectors    [cwd harness; start 2026-12-28T15:50:36Z; load1 11.55]
+  exit 0; end 2026-12-28T15:50:37Z; 0.9 s
+$ $ROOT/harness/target/release/num_vectors --count 1000    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/sighash_vectors --count 500    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/arith_vectors --count 10000    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+  exit 0; end 2026-12-28T15:50:37Z; 0.1 s
+$ $ROOT/harness/target/release/ecdsa_vectors --count 200    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/arith/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/arith.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+  spec_recorded: ../corpus/arith/cases.jsonl: 692 of 692 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/arith.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/arith --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+  run_bsvrs --record: 692 entries recorded as bsv-rs@0.12.0 into ../corpus/arith/cases.jsonl; new sha256 d5019c93810484f84da380d02dcc984c148243f101a18e4f15abd0f20a08a89d in ../corpus/arith/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/arith/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/arith.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+    agree: spec-mempool 692 (like-for-like, the standard word), spec 692 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/arith.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/bytes/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/bytes.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+  spec_recorded: ../corpus/bytes/cases.jsonl: 512 of 512 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/bytes.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/bytes --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+  run_bsvrs --record: 512 entries recorded as bsv-rs@0.12.0 into ../corpus/bytes/cases.jsonl; new sha256 dce7531e1789b9842393d05e6f4dda5917de5960249a87c79f1499b6658a151d in ../corpus/bytes/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/bytes/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/bytes.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:50:37Z; load1 11.55]
+    agree: spec-mempool 512 (like-for-like, the standard word), spec 512 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/bytes.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:50:37Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-bn_op/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-bn_op.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+  spec_recorded: ../corpus/cpp/replay/cpp-bn_op/cases.jsonl: 170 of 170 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-bn_op.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-bn_op --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+  run_bsvrs --record: 170 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-bn_op/cases.jsonl; new sha256 e93247fcf5e3615b0104170dd342b349f419387476b6a4f03bdd957bc45d4fb1 in ../corpus/cpp/replay/cpp-bn_op/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-bn_op/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-bn_op.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+    agree: spec-mempool 170 (like-for-like, the standard word), spec 75 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-bn_op.jsonl (sha256 ee994f078d79f39ecae224cbcf5109bee02f6d63fb033f7b24a4004f2cccef55); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-lrshiftnum/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-lrshiftnum.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+  spec_recorded: ../corpus/cpp/replay/cpp-lrshiftnum/cases.jsonl: 36 of 36 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-lrshiftnum.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-lrshiftnum --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+  run_bsvrs --record: 36 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-lrshiftnum/cases.jsonl; new sha256 47a4733428ca9fd88d5908202e33b869fa0f1542f36ac7360837b5d34c49290c in ../corpus/cpp/replay/cpp-lrshiftnum/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-lrshiftnum/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-lrshiftnum.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+    agree: spec-mempool 32 (like-for-like, the standard word), spec 13 (the entry's own params: the block word when consensus); bsv-rs undecided 4 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-lrshiftnum.jsonl (sha256 7fa30e2acfa6b35dba6323c32517339d19f841dde1ebaae7e2ff2230967e9cdb); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-multisig/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-multisig.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+  spec_recorded: ../corpus/cpp/replay/cpp-multisig/cases.jsonl: 30 of 30 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-multisig.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-multisig --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+  run_bsvrs --record: 30 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-multisig/cases.jsonl; new sha256 d83781220561e74480ad84b08bcb77d92aa9ade2bd160bdec0535c60d34413c8 in ../corpus/cpp/replay/cpp-multisig/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-multisig/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-multisig.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:50:38Z; load1 11.55]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 24 (the entry's own params: the block word when consensus); bsv-rs undecided 30 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-multisig.jsonl (sha256 63536cc44dfcdfa4846d935f282255a4cf77f0ea2b4fc32a04a02be92c004447); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:50:38Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-opcode/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-opcode.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:50:39Z; load1 11.55]
+  spec_recorded: ../corpus/cpp/replay/cpp-opcode/cases.jsonl: 144324 of 144324 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-opcode.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:50:40Z; 1.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-opcode --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:50:40Z; load1 11.55]
+  run_bsvrs --record: 144324 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-opcode/cases.jsonl; new sha256 7aa0e1d6b07b7c51286dccc1291392544310f51789b27a5305144cfb03328f8e in ../corpus/cpp/replay/cpp-opcode/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:50:42Z; 2.8 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-opcode/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-opcode.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:50:42Z; load1 11.67]
+    agree: spec-mempool 96248 (like-for-like, the standard word), spec 67061 (the entry's own params: the block word when consensus); bsv-rs undecided 48076 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-opcode.jsonl (sha256 99ac893f378e59e5609ca9493c75911dec1439e8c6cdc5b0049f430dfad087d1); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:50:46Z; 3.4 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-script/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-script.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:51:04Z; load1 9.97]
+  spec_recorded: ../corpus/cpp/replay/cpp-script/cases.jsonl: 67991 of 67991 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-script.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:51:04Z; 0.5 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-script --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:04Z; load1 9.97]
+  run_bsvrs --record: 67991 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-script/cases.jsonl; new sha256 bcdc6e67a0d0b0005f6db8aeeb40d244b7c1663bb7c48e545cf1284b399a5627 in ../corpus/cpp/replay/cpp-script/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:05Z; 1.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-script/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-script.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:05Z; load1 9.97]
+    agree: spec-mempool 278 (like-for-like, the standard word), spec 357 (the entry's own params: the block word when consensus); bsv-rs undecided 67713 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-script.jsonl (sha256 a19b65c2833ab46288181be3b50ff936dbb46a691b715cb84fdaf2682cf9acac); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:07Z; 1.3 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-script_P2SH/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-script_P2SH.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:51:14Z; load1 9.81]
+  spec_recorded: ../corpus/cpp/replay/cpp-script_P2SH/cases.jsonl: 64 of 64 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-script_P2SH.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:51:14Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-script_P2SH --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:15Z; load1 9.81]
+  run_bsvrs --record: 64 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-script_P2SH/cases.jsonl; new sha256 81b93194a2a0a2f3b4903983e2d8a3ea09e2dc43bbf45694fd67d3b780fd8285 in ../corpus/cpp/replay/cpp-script_P2SH/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:15Z; 0.1 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-script_P2SH/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-script_P2SH.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:15Z; load1 9.81]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 56 (the entry's own params: the block word when consensus); bsv-rs undecided 64 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-script_P2SH.jsonl (sha256 596dceb3abf6e7d1542c9eb24215e0536aa5ab209d0c6fe00c2b470b7ff12df8); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:15Z; 0.1 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-sigopcount/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-sigopcount.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:51:15Z; load1 11.27]
+  spec_recorded: ../corpus/cpp/replay/cpp-sigopcount/cases.jsonl: 6 of 6 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-sigopcount.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:51:15Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-sigopcount --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:15Z; load1 11.27]
+  run_bsvrs --record: 6 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-sigopcount/cases.jsonl; new sha256 3a60218fcc6d0316a5882c020dd39ca7e9c8035ec58d40be0ed7c152e7e84951 in ../corpus/cpp/replay/cpp-sigopcount/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:15Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-sigopcount/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-sigopcount.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:15Z; load1 11.27]
+    agree: spec-mempool 2 (like-for-like, the standard word), spec 6 (the entry's own params: the block word when consensus); bsv-rs undecided 4 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/cpp-sigopcount.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:16Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-transaction/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-transaction.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:51:16Z; load1 11.27]
+  spec_recorded: ../corpus/cpp/replay/cpp-transaction/cases.jsonl: 167 of 167 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-transaction.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:51:16Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-transaction --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:16Z; load1 11.27]
+  run_bsvrs --record: 167 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-transaction/cases.jsonl; new sha256 a8998a2851c289f6248137666b18e94d614c30812b03678686b9e304accffcee in ../corpus/cpp/replay/cpp-transaction/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:16Z; 0.1 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-transaction/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-transaction.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:16Z; load1 11.27]
+    agree: spec-mempool 132 (like-for-like, the standard word), spec 146 (the entry's own params: the block word when consensus); bsv-rs undecided 35 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-transaction.jsonl (sha256 ad9f9aee18dfb8cab0a8fd0d30d5d6407ea11a705a348858548c1236e9a2e9a3); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:16Z; 0.1 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c1/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g1-c1.jsonl --config 'sv-regtest(genesis=1,chronicle=1)'    [cwd harness; start 2026-12-28T15:51:17Z; load1 11.27]
+  spec_recorded: ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c1/cases.jsonl: 1024 of 1024 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g1-c1.jsonl (config sv-regtest(genesis=1,chronicle=1))
+  exit 0; end 2026-12-28T15:51:17Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c1 --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:17Z; load1 11.27]
+  run_bsvrs --record: 1024 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c1/cases.jsonl; new sha256 d1ac655766f02b298cb37ad3ad6813a4985e4afb5444921dfc0056bc2626c59a in ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c1/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:17Z; 0.2 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c1/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g1-c1.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:17Z; load1 11.27]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 1024 (the entry's own params: the block word when consensus); bsv-rs undecided 1024 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/cpp-txvalidationcache-t100-g1-c1.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:17Z; 0.2 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c102/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g1-c102.jsonl --config 'sv-regtest(genesis=1,chronicle=102)'    [cwd harness; start 2026-12-28T15:51:18Z; load1 11.27]
+  spec_recorded: ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c102/cases.jsonl: 2048 of 2048 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g1-c102.jsonl (config sv-regtest(genesis=1,chronicle=102))
+  exit 0; end 2026-12-28T15:51:18Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c102 --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:18Z; load1 11.27]
+  run_bsvrs --record: 2048 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c102/cases.jsonl; new sha256 1c327ac603a5c53de404a6204b8eb70ed6fbc9b4bbb2b55ed61730fa2327265f in ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c102/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:18Z; 0.4 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g1-c102/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g1-c102.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:18Z; load1 11.27]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 2048 (the entry's own params: the block word when consensus); bsv-rs undecided 2048 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/cpp-txvalidationcache-t100-g1-c102.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:19Z; 0.4 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g102-c102/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g102-c102.jsonl --config 'sv-regtest(genesis=102,chronicle=102)'    [cwd harness; start 2026-12-28T15:51:19Z; load1 11.27]
+  spec_recorded: ../corpus/cpp/replay/cpp-txvalidationcache-t100-g102-c102/cases.jsonl: 4097 of 4097 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g102-c102.jsonl (config sv-regtest(genesis=102,chronicle=102))
+  exit 0; end 2026-12-28T15:51:19Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g102-c102 --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:19Z; load1 11.27]
+  run_bsvrs --record: 4097 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-txvalidationcache-t100-g102-c102/cases.jsonl; new sha256 3a07dc3ccfde1c36614a5ae482b0f97b84b7da66e4609e080851a29b23f0a7a3 in ../corpus/cpp/replay/cpp-txvalidationcache-t100-g102-c102/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:20Z; 0.7 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t100-g102-c102/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t100-g102-c102.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:20Z; load1 13.73]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 3073 (the entry's own params: the block word when consensus); bsv-rs undecided 4097 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-txvalidationcache-t100-g102-c102.jsonl (sha256 93b715affa6d84515e6d12ef200a35bd8d37033c5ef2f4edb719a004ed178521); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:21Z; 0.6 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c1/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g1-c1.jsonl --config 'sv-regtest(genesis=1,chronicle=1)'    [cwd harness; start 2026-12-28T15:51:22Z; load1 13.73]
+  spec_recorded: ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c1/cases.jsonl: 4096 of 4096 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g1-c1.jsonl (config sv-regtest(genesis=1,chronicle=1))
+  exit 0; end 2026-12-28T15:51:22Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c1 --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:22Z; load1 13.73]
+  run_bsvrs --record: 4096 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c1/cases.jsonl; new sha256 6b502dddae3bcc6da257fae18732ff7a7784aecf20cd0c774f0b5c6a5e5c1578 in ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c1/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:22Z; 0.1 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c1/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g1-c1.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:22Z; load1 13.73]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 4096 (the entry's own params: the block word when consensus); bsv-rs undecided 4096 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/cpp-txvalidationcache-t101-g1-c1.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:23Z; 0.2 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c103/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g1-c103.jsonl --config 'sv-regtest(genesis=1,chronicle=103)'    [cwd harness; start 2026-12-28T15:51:23Z; load1 13.73]
+  spec_recorded: ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c103/cases.jsonl: 8192 of 8192 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g1-c103.jsonl (config sv-regtest(genesis=1,chronicle=103))
+  exit 0; end 2026-12-28T15:51:24Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c103 --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:24Z; load1 13.73]
+  run_bsvrs --record: 8192 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c103/cases.jsonl; new sha256 ed0de27167dfefda03072773d8e2be707021c6b2e3263f1b4a61e8ce916ea3ef in ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c103/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:24Z; 0.2 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g1-c103/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g1-c103.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:24Z; load1 13.73]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 8192 (the entry's own params: the block word when consensus); bsv-rs undecided 8192 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/cpp-txvalidationcache-t101-g1-c103.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:24Z; 0.4 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g102-c1/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g102-c1.jsonl --config 'sv-regtest(genesis=102,chronicle=1)'    [cwd harness; start 2026-12-28T15:51:26Z; load1 15.83]
+  spec_recorded: ../corpus/cpp/replay/cpp-txvalidationcache-t101-g102-c1/cases.jsonl: 3 of 3 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g102-c1.jsonl (config sv-regtest(genesis=102,chronicle=1))
+  exit 0; end 2026-12-28T15:51:26Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g102-c1 --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:26Z; load1 15.83]
+  run_bsvrs --record: 3 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-txvalidationcache-t101-g102-c1/cases.jsonl; new sha256 aaf7b10525d4936e97a0db98f8e4189fd398b9e612fcb58050b1ed3c6065e63d in ../corpus/cpp/replay/cpp-txvalidationcache-t101-g102-c1/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:26Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g102-c1/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g102-c1.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:26Z; load1 15.83]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 3 (the entry's own params: the block word when consensus); bsv-rs undecided 3 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/cpp-txvalidationcache-t101-g102-c1.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:26Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g103-c103/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g103-c103.jsonl --config 'sv-regtest(genesis=103,chronicle=103)'    [cwd harness; start 2026-12-28T15:51:27Z; load1 15.83]
+  spec_recorded: ../corpus/cpp/replay/cpp-txvalidationcache-t101-g103-c103/cases.jsonl: 16384 of 16384 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g103-c103.jsonl (config sv-regtest(genesis=103,chronicle=103))
+  exit 0; end 2026-12-28T15:51:27Z; 0.3 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g103-c103 --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:51:27Z; load1 15.83]
+  run_bsvrs --record: 16384 entries recorded as bsv-rs@0.12.0 into ../corpus/cpp/replay/cpp-txvalidationcache-t101-g103-c103/cases.jsonl; new sha256 0ddfd3286a02adc8292b6675e9adc45a852620774a37f8fa95832e33f27bad0c in ../corpus/cpp/replay/cpp-txvalidationcache-t101-g103-c103/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:51:27Z; 0.5 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/cpp/replay/cpp-txvalidationcache-t101-g103-c103/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/cpp-txvalidationcache-t101-g103-c103.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:51:28Z; load1 15.83]
+    agree: spec-mempool 0 (like-for-like, the standard word), spec 13312 (the entry's own params: the block word when consensus); bsv-rs undecided 16384 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/cpp-txvalidationcache-t101-g103-c103.jsonl (sha256 032ce53dbb86a795ad9efdb3a2d80712f1875bc42668c63a772975f84045f4be); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:51:28Z; 0.9 s
+column: the 1-minute load is 20.01, at or above 20: waiting (rule 17)
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/crypto/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/crypto.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+  spec_recorded: ../corpus/crypto/cases.jsonl: 84 of 84 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/crypto.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/crypto --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+  run_bsvrs --record: 84 entries recorded as bsv-rs@0.12.0 into ../corpus/crypto/cases.jsonl; new sha256 f4a85382976fe29220d88647fb5f80d6b28aed80180ecf90e332bff412a3ffd1 in ../corpus/crypto/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/crypto/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/crypto.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+    agree: spec-mempool 84 (like-for-like, the standard word), spec 84 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/crypto.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/eras/eras.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/eras.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+  spec_recorded: ../corpus/eras/eras.jsonl: 74 of 74 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/eras.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/eras --manifest manifest.json --record    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+  run_bsvrs --record: 74 entries recorded as bsv-rs@0.12.0 into ../corpus/eras/eras.jsonl; new sha256 c6a062806e4e89342206b64477ae647ace645b27c489fc4f0dfabb69e0e60196 in ../corpus/eras/manifest.json; undecided: a resource wall 0, not applicable 18, a panic 0
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/eras/eras.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/eras.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+    agree: spec-mempool 56 (like-for-like, the standard word), spec 56 (the entry's own params: the block word when consensus); bsv-rs undecided 18 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/eras.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/flow/flow.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/flow.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+  spec_recorded: ../corpus/flow/flow.jsonl: 1094 of 1094 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/flow.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/flow --manifest manifest.json --record    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+  run_bsvrs --record: 1094 entries recorded as bsv-rs@0.12.0 into ../corpus/flow/flow.jsonl; new sha256 d0fcf271a6c725b1caa874e1f584429c2c0ac6d4b7e1af488641e852934d9da8 in ../corpus/flow/manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/flow/flow.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/flow.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+    agree: spec-mempool 1094 (like-for-like, the standard word), spec 1094 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/flow.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/gen/gen.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/gen.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+  spec_recorded: ../corpus/gen/gen.jsonl: 1157 of 1157 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/gen.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:32Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/gen --manifest manifest.json --record    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+  run_bsvrs --record: 1007 entries recorded as bsv-rs@0.12.0 into ../corpus/gen/gen.jsonl; new sha256 f92642f83575e0681a220ba8a335cc86392bb7822c6294b92908232463048459 in ../corpus/gen/manifest.json; undecided: a resource wall 0, not applicable 3, a panic 0
+  exit 0; end 2026-12-28T15:58:32Z; 0.1 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/gen/gen.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/gen.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:32Z; load1 16.55]
+    agree: spec-mempool 1004 (like-for-like, the standard word), spec 1004 (the entry's own params: the block word when consensus); bsv-rs undecided 3 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/gen.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:33Z; 0.1 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/million/witnesses.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/million.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:33Z; load1 16.55]
+  spec_recorded: ../corpus/million/witnesses.jsonl: 4 of 4 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/million.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:33Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/million --manifest manifest.json --record    [cwd harness; start 2026-12-28T15:58:33Z; load1 16.55]
+  run_bsvrs --record: 4 entries recorded as bsv-rs@0.12.0 into ../corpus/million/witnesses.jsonl; new sha256 9168cdb02428d515b76935fff351579518a379283c9130d90b02d5f132e1f6b4 in ../corpus/million/manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:58:33Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/million/witnesses.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/million.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:33Z; load1 16.55]
+    agree: spec-mempool 4 (like-for-like, the standard word), spec 0 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 4; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 1 written to ../corpus/witnesses/million.jsonl (sha256 dab6df880c8039e34b57b0ad5a42591546c857d0944a3fef3225c5d589a76494); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:33Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/road/road.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/road.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:33Z; load1 16.55]
+  spec_recorded: ../corpus/road/road.jsonl: 13512 of 13512 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/road.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:33Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/road --manifest manifest.json --record    [cwd harness; start 2026-12-28T15:58:33Z; load1 16.55]
+  run_bsvrs --record: 13508 entries recorded as bsv-rs@0.12.0 into ../corpus/road/road.jsonl; new sha256 8cfe562565e388ffcd48067bdd2f3a84d274b27b986a1fc91664413753b31af6 in ../corpus/road/manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:58:33Z; 0.3 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/road/road.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/road.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:33Z; load1 16.55]
+    agree: spec-mempool 13508 (like-for-like, the standard word), spec 13508 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/road.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:34Z; 0.4 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/seed/seed.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/seed.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:35Z; load1 16.55]
+  spec_recorded: ../corpus/seed/seed.jsonl: 10000 of 10000 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/seed.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:35Z; 0.1 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/seed --manifest manifest.json --record    [cwd harness; start 2026-12-28T15:58:35Z; load1 16.55]
+  run_bsvrs --record: 10000 entries recorded as bsv-rs@0.12.0 into ../corpus/seed/seed.jsonl; new sha256 f7754b99d24059d90ea686e9ba615b43329a90e383514a34425b86c06985aa74 in ../corpus/seed/manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:58:35Z; 0.3 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/seed/seed.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/seed.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:35Z; load1 16.55]
+    agree: spec-mempool 10000 (like-for-like, the standard word), spec 10000 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/seed.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:36Z; 0.3 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/stack/cases.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/stack.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:37Z; load1 15.87]
+  spec_recorded: ../corpus/stack/cases.jsonl: 262 of 262 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/stack.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:37Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/stack --manifest cases-manifest.json --record    [cwd harness; start 2026-12-28T15:58:37Z; load1 15.87]
+  run_bsvrs --record: 262 entries recorded as bsv-rs@0.12.0 into ../corpus/stack/cases.jsonl; new sha256 f43d4a21519931d4ec7230870c7b5b75b20ca9edda44787beb93ed12d1010253 in ../corpus/stack/cases-manifest.json; undecided: a resource wall 0, not applicable 0, a panic 0
+  exit 0; end 2026-12-28T15:58:37Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/stack/cases.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/stack.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:37Z; load1 15.87]
+    agree: spec-mempool 262 (like-for-like, the standard word), spec 262 (the entry's own params: the block word when consensus); bsv-rs undecided 0 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/stack.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:37Z; 0.0 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/tx/tx.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/tx.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:37Z; load1 15.87]
+  spec_recorded: ../corpus/tx/tx.jsonl: 40 of 40 entries carry spec@cb7e46e and spec-mempool@cb7e46e (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/tx.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:37Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/tx --manifest manifest.json --record    [cwd harness; start 2026-12-28T15:58:37Z; load1 15.87]
+  run_bsvrs --record: 40 entries recorded as bsv-rs@0.12.0 into ../corpus/tx/tx.jsonl; new sha256 17cf96f83741d177963b99600eefa15bc69d7705c8972024ff090146d32f626b in ../corpus/tx/manifest.json; undecided: a resource wall 0, not applicable 8, a panic 0
+  exit 0; end 2026-12-28T15:58:38Z; 0.1 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/tx/tx.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/tx.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:38Z; load1 15.87]
+    agree: spec-mempool 32 (like-for-like, the standard word), spec 32 (the entry's own params: the block word when consensus); bsv-rs undecided 8 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/tx.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:38Z; 0.2 s
+$ $ROOT/harness/target/release/spec_recorded --corpus ../corpus/xsig-144/xsig-144.jsonl --out $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/xsig-144.jsonl --config sv-mainnet-default    [cwd harness; start 2026-12-28T15:58:38Z; load1 15.87]
+  spec_recorded: ../corpus/xsig-144/xsig-144.jsonl: 16 of 16 entries carry spec@f5e7e0a6 and spec-mempool@f5e7e0a6 (0 carry neither); written to $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/xsig-144.jsonl (config sv-mainnet-default)
+  exit 0; end 2026-12-28T15:58:38Z; 0.0 s
+$ $ROOT/harness/target/release/run_bsvrs --corpus ../corpus/xsig-144 --manifest manifest.json --record    [cwd harness; start 2026-12-28T15:58:38Z; load1 15.87]
+  run_bsvrs --record: 16 entries recorded as bsv-rs@0.12.0 into ../corpus/xsig-144/xsig-144.jsonl; new sha256 f45a619ff9e8686315a118201018e32b931240d2d34e0d7e74a364dd7bc398d5 in ../corpus/xsig-144/manifest.json; undecided: a resource wall 0, not applicable 4, a panic 0
+  exit 0; end 2026-12-28T15:58:38Z; 0.0 s
+$ $ROOT/harness/target/release/run_diff --corpus ../corpus/xsig-144/xsig-144.jsonl --spec $ROOT/harness/target/column/20261228-155004-bsv-rs/spec/xsig-144.jsonl --witnesses ../corpus/witnesses --record    [cwd harness; start 2026-12-28T15:58:38Z; load1 15.87]
+    agree: spec-mempool 12 (like-for-like, the standard word), spec 12 (the entry's own params: the block word when consensus); bsv-rs undecided 4 (a spend in a block from before Genesis, or an abort on an entry the spec does not decide); aborts filed as witnesses (D15: `engine.resource-abort`, `engine.exception`) 0; the spec undefined-in-reference (Q7, reported, never counted) 0; without a spec verdict 0; recorded bsv-rs verdicts disagreeing with the live run 0; bsv-rs messages outside the table 0
+    witnesses: 0 written to ../corpus/witnesses/xsig-144.jsonl (sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); manifest ../corpus/witnesses/manifest.json
+  run_diff: GREEN (every divergence explained by a rule with its citation)
+  exit 0; end 2026-12-28T15:58:38Z; 0.0 s

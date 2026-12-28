@@ -1,4 +1,4 @@
-//! The arithmetic vectors (#9): the pinned bsv-rs's number arithmetic (0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23); byte-identical to 0.3.24's) on random
+//! The arithmetic vectors (#9): the pinned bsv-rs's number arithmetic (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23); byte-identical to 0.3.24's) on random
 //! operand pairs and the width boundaries, value by value, for
 //! `lean/Test/ArithCheck.lean`. The operands go through `ScriptNum::from_bytes`
 //! (no minimality requirement; minimality is `num_vectors`'s business), the

@@ -1,5 +1,5 @@
 //! stack_cases (#10): the hand-written stack and splice corpus, emitted in the
-//! corpus format with the pinned bsv-rs's verdict (0.4.4 since 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23), under the node's standard word), for `lean/Test/StackCheck.lean`
+//! corpus format with the pinned bsv-rs's verdict (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, 0.4.4 from 2026-10-12, 0.3.33 from 2026-10-07, bsv-rs#41 (0.3.30 from 2026-09-27, 0.3.28 from 2026-09-24, 0.3.27 on 2026-09-23), under the node's standard word), for `lean/Test/StackCheck.lean`
 //! (`make stackcheck`). Every stack opcode on a small stack with the exact
 //! expected stack verified in the lock (`<t0> OP_EQUALVERIFY … OP_DEPTH OP_0
 //! OP_EQUAL`, top first, so a wrong element or a wrong depth fails under both
