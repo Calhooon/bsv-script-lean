@@ -10,6 +10,10 @@ its citation and its smallest witness, and every witness is reproducible by one 
       engine message or node reason outside the drivers' tables, or a class row whose class is not in its engine's table
   python3 tools/conformance.py [--replay-record <docs/records/…>]
       the page names the record of the replay of every witness it cites (`tools/witness.sh` on each id), which it ships with
+  python3 tools/conformance.py --engine <name> --into <page>
+      rewrites one implementation's own rows of a written page after its column moved: its runs (section 1), its classes
+      (section 2) and its counts (section 3), each dated with the commit; every other line of the page stays as it was.
+      The instance's receipts are not read, so the public edition, which withholds some, can run it
   python3 tools/conformance.py --ids
       prints every witness id the report cites (one per line), for `tools/witness.sh` replays
   python3 tools/test_conformance.py
@@ -19,7 +23,7 @@ The classification column (#30's "spec-wrong vs implementation-wrong"): IMPLEMEN
 `impl-wrong` (the reference and the spec agree; the implementation differs); SPEC-SIDE is any class where the REFERENCE
 (sv-node) disagrees with the spec (CLAUDE.md rule 4: a spec bug until a human proves otherwise from source; its ruling
 and its note say which side of the spec's scope it sits); OPEN is an implementation's class nobody has ruled (D8)."""
-import json, os, subprocess, sys, datetime, glob
+import json, os, re, subprocess, sys, datetime, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # D135 (the owner's ruling of 2026-09-27): the report REDACTS every witness of a class under a
@@ -341,8 +345,30 @@ def cpp_section():
     return L
 
 
+def splice(page, report, engine, head, date):
+    """`page` with `engine`'s run table, class table and count row taken from `report`, each table dated."""
+    e = re.escape(engine)
+    note = f"(These rows were written again on {date} at the commit `{head}`, after {engine}'s column moved.)\n\n"
+    for heading in (rf"### {e}\n", rf"### {e} \(\d+ class rows\)\n"):
+        table = re.compile(rf"^{heading}\n(?:\(These rows were .*\n\n)?((?:\|.*\n)+)", re.M)
+        new, old = table.search(report), table.search(page)
+        if not (new and old):
+            raise SystemExit(f"conformance: no table under `{heading}` in the page or the report (nothing written)")
+        title = new.group(0).split("\n", 1)[0]
+        page = page[:old.start()] + f"{title}\n\n{note}{new.group(1)}" + page[old.end():]
+    row = re.compile(rf"^\| {e} \|(?: \d+ \|){{4}}$", re.M)
+    if len(row.findall(page)) != 1:
+        raise SystemExit(f"conformance: the page has no count row for {engine} (nothing written)")
+    return row.sub(row.search(report).group(0), page)
+
+
 def main():
     args = sys.argv[1:]
+    only = args[args.index("--engine") + 1] if "--engine" in args else None
+    into = args[args.index("--into") + 1] if "--into" in args else None
+    if bool(only) != bool(into) or only and only not in [e[0] for e in ENGINES]:
+        print("conformance: --engine <name> and --into <page> go together, the name one of " + ", ".join(e[0] for e in ENGINES))
+        return 2
     date = args[args.index("--date") + 1] if "--date" in args else datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     out = args[args.index("--out") + 1] if "--out" in args else os.path.join(ROOT, "docs", f"CONFORMANCE-{date}.md")
     replay = args[args.index("--replay-record") + 1] if "--replay-record" in args else None
@@ -401,7 +427,7 @@ def main():
     historic = load(historic_path) if os.path.exists(os.path.join(ROOT, historic_path)) else {}
     historical_reader_counts = {name: sum(int(r.get("entries", 0)) for r in historic.get(name, {}).get("rules", [])
                                if r.get("column") == "spec" and r.get("rule") == "reference.v1.2.3.int64-overflow") for name in ("gen", "road")}
-    inst = instance_section(refusals)
+    inst = [] if only else instance_section(refusals)
     has_instance = bool(inst)
     if refusals:
         print("conformance: REFUSED (nothing written):\n  " + "\n  ".join(refusals))
@@ -511,6 +537,13 @@ def main():
               f"{ctx.get('mainnet_bip34_height'):,} ({ctx.get('mainnet_bip34_source')}); the instance's is "
               f"{ctx.get('bip34_height'):,} ({ctx.get('bip34_source')}). No run of this report executes it; "
               "the agreements that turn on it are listed apart in §1.", ""]
+    if only:
+        with open(into, encoding="utf-8") as f:
+            page = splice(f.read(), "\n".join(L), only, head, datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"))
+        with open(into, "w", encoding="utf-8") as f:
+            f.write(page)
+        print(f"conformance: wrote {only}'s rows into {os.path.relpath(into, ROOT)} at {head}")
+        return 0
     open(out, "w", encoding="utf-8").write("\n".join(L))
     print(f"conformance: wrote {os.path.relpath(out, ROOT)} ({len(classes)} class rows, {len(set(ids))} witnesses) at {head}")
     return 0

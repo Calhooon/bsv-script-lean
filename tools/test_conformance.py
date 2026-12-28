@@ -104,5 +104,22 @@ class InstanceReplacementTests(unittest.TestCase):
         self.assertIn("gap or overlap", " ".join(refusals))
 
 
+class SpliceTests(unittest.TestCase):
+    PAGE = ("intro a at old\n\n### a\n\n| c |\n|---|\n| old |\n\n### b\n\n| c |\n|---|\n| kept |\n\n"
+            "### a (2 class rows)\n\n| class |\n|---|\n| gone |\n| stays |\n\n## 3\n\n| a | 0 | 0 | 0 | 2 |\n| b | 1 | 0 | 0 | 0 |\n")
+    REPORT = ("intro\n\n### a\n\n| c |\n|---|\n| new |\n\n### b\n\n| c |\n|---|\n| other |\n\n"
+              "### a (1 class rows)\n\n| class |\n|---|\n| stays |\n\n## 3\n\n| a | 0 | 0 | 0 | 1 |\n| b | 9 | 0 | 0 | 0 |\n")
+
+    def test_one_implementation_rewritten_the_rest_kept(self):
+        once = conformance.splice(self.PAGE, self.REPORT, "a", "abc", "2026-12-28")
+        self.assertIn("### a (1 class rows)", once)
+        self.assertIn("| new |", once)
+        self.assertIn("| kept |", once)
+        self.assertIn("| a | 0 | 0 | 0 | 1 |\n| b | 1 | 0 | 0 | 0 |", once)
+        for gone in ("| old |", "| gone |", "| other |"):
+            self.assertNotIn(gone, once)
+        self.assertEqual(conformance.splice(once, self.REPORT, "a", "abc", "2026-12-28"), once)
+
+
 if __name__ == "__main__":
     unittest.main()
