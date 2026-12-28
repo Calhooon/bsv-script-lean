@@ -10,7 +10,9 @@ Issue numbers on this page are the archived tracker's ([docs/GLOSSARY.md](GLOSSA
 
 ### bsv-rs
 
-(These rows were written again on 2026-12-28 at the commit `02863565`, after bsv-rs's column moved.)
+(These rows were written again on 2026-12-28 at the commit `944302b7`, after bsv-rs's column moved.)
+
+Not run: 150 of the 1157 entries of `corpus/gen`, so its rows add up to 1007; 4 of the 13512 entries of `corpus/road`, so its rows add up to 13508. They are withheld from the public edition.
 
 | corpus | entries | the implementation | the spec | column | agree | classified | undecided (the corpus) | aborts filed as witnesses (D15; the corpus) | the witness file's sha256 (the manifest's) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -313,6 +315,8 @@ The current reference columns are `sv-node-mempool@v1.2.3` / `sv-node@v1.2.3`, c
 
 Each file of `corpus/cpp` (unit tables harvested at bitcoin-sv v1.2.2, `879fc8b42`, retained as a historical source snapshot) is projected by `tools/cpp_replay.py` into spends where a spend runs the same computation (an `EvalScript` call's stack rebuilt by minimal pushes in the unlocking script; a `VerifyScript` call; the `CheckInputs` and `CScriptCheck` predicates), each under the call's own flag word, and run through the four columns: the spec (`eval/bsvs corpus`), bsv-rs (`run_diff`), the node's consensus instance and its policy instance (`run_svnode`). The `spec` column is the call's word on the consensus instrument; `spec-mempool` is the relay word of the projected heights on the policy instance, a differential of its own and not the unit's call. Every other entry is undecided by name (the reason per entry in the file's ledger); `replayable: false` entries are counted apart. The last column is the node's `spec` verdict against what the C++ check asserts (rule 15: a disagreement is the reference against itself, recorded and never adjusted). That assertion comparison remains the ledger's historical `sv-node@v1.2.2` column; the active script comparisons in this table and above use the joined spec keys and `sv-node@v1.2.3`.
 
+(bsv-rs's cells of this table were written again on 2026-12-28 at the commit `944302b7`.)
+
 | file | entries | a spend form | undecided | not replayable | bsv-rs: agree `spec` · `spec-mempool` · classified · the call's word in the crate's scope | sv-node: agree `spec` · `spec-mempool` · classified | the node vs the unit's assertion: agree · disagree · no assertion |
 |---|---|---|---|---|---|---|---|
 | `corpus/cpp/big_int_tests.jsonl` | 46 | 0 | 46 | 0 | – · – · – · – | – · – · – | – · – · – |
@@ -326,20 +330,20 @@ Each file of `corpus/cpp` (unit tables harvested at bitcoin-sv v1.2.2, `879fc8b4
 | `corpus/cpp/lrshiftnum_tests.jsonl` | 36 | 36 | 0 | 0 | 13 · 32 · 23 · 0 | 36 · 36 · 0 | 36 · 0 · 0 |
 | `corpus/cpp/miner_tests.jsonl` | 9 | 0 | 9 | 0 | – · – · – · – | – · – · – | – · – · – |
 | `corpus/cpp/multisig_tests.jsonl` | 56 | 30 | 26 | 0 | 24 · 0 · 6 · 0 | 30 · 30 · 0 | 30 · 0 · 0 |
-| `corpus/cpp/opcode_tests.jsonl.gz` | 144,381 | 144,324 | 57 | 0 | 67,061 · 123 · 77,263 · 0 | 144,324 · 144,324 · 0 | 144,230 · 0 · 94 |
+| `corpus/cpp/opcode_tests.jsonl.gz` | 144,381 | 144,324 | 57 | 0 | 67,061 · 96,248 · 77,263 · 0 | 144,324 · 144,324 · 0 | 144,230 · 0 · 94 |
 | `corpus/cpp/rpc_tests.jsonl` | 2 | 0 | 2 | 0 | – · – · – · – | – · – · – | – · – · – |
-| `corpus/cpp/script_tests.jsonl.gz` | 135,669 | 67,991 | 67,618 | 60 | 357 · 134 · 67,634 · 124 | 67,991 · 67,991 · 0 | 67,911 · 0 · 80 |
+| `corpus/cpp/script_tests.jsonl.gz` | 135,669 | 67,991 | 67,618 | 60 | 357 · 278 · 67,634 · 124 | 67,991 · 67,991 · 0 | 67,911 · 0 · 80 |
 | `corpus/cpp/script_P2SH_tests.jsonl` | 150 | 64 | 86 | 0 | 56 · 0 · 8 · 0 | 64 · 64 · 0 | 64 · 0 · 0 |
 | `corpus/cpp/scriptnum_tests.jsonl` | 11,017 | 0 | 11,017 | 0 | – · – · – · – | – · – · – | – · – · – |
 | `corpus/cpp/sighash_tests.jsonl` | 1,000 | 0 | 1,000 | 0 | – · – · – · – | – · – · – | – · – · – |
 | `corpus/cpp/sighashtype_tests.jsonl` | 5,121 | 0 | 5,121 | 0 | – · – · – · – | – · – · – | – · – · – |
 | `corpus/cpp/sigopcount_tests.jsonl` | 61 | 6 | 55 | 0 | 6 · 2 · 0 · 0 | 6 · 6 · 0 | 6 · 0 · 0 |
 | `corpus/cpp/test_txnvalidator.jsonl` | 36 | 0 | 36 | 0 | – · – · – · – | – · – · – | – · – · – |
-| `corpus/cpp/transaction_tests.jsonl` | 273 | 167 | 106 | 0 | 108 · 66 · 59 · 66 | 167 · 167 · 0 | 165 · 0 · 2 |
-| `corpus/cpp/txvalidationcache_tests.jsonl.gz` | 286,727 | 35,844 | 250,883 | 0 | 27,650 · 0 · 8,194 · 15,360 | 35,844 · 35,844 · 0 | 35,844 · 0 · 0 |
-| the family | 585,086 | 248,632 | 336,391 | 63 | 95,350 · 527 · 153,282 · 15,550 | 248,632 · 248,632 · 0 | 248,437 · 0 · 195 |
+| `corpus/cpp/transaction_tests.jsonl` | 273 | 167 | 106 | 0 | 146 · 132 · 21 · 132 | 167 · 167 · 0 | 165 · 0 · 2 |
+| `corpus/cpp/txvalidationcache_tests.jsonl.gz` | 286,727 | 35,844 | 250,883 | 0 | 31,748 · 0 · 4,096 · 25,604 | 35,844 · 35,844 · 0 | 35,844 · 0 · 0 |
+| the family | 585,086 | 248,632 | 336,391 | 63 | 99,486 · 96,862 · 149,146 · 25,860 | 248,632 · 248,632 · 0 | 248,437 · 0 · 195 |
 
-(– : no run; a file with no spend form has a ledger and no corpus. The classified runs are the `cpp-<stem>` rows of §2, each with its citation and its smallest witness. bsv-rs refuses a word without SIGHASH_FORKID, GENESIS or UTXO_AFTER_GENESIS (`engine.word-out-of-scope`), so on a word outside its scope an agreement is two refusals and not a judgment; the last bsv-rs figure counts the spends whose word the crate judges. `txvalidationcache_tests`' `CheckInputs` calls carry their own chain context, so they are projected at the test's own era, one corpus per node configuration (`cpp-txvalidationcache-t<tip>-g<genesis>-c<chronicle>`, the ledger's `groups`), each run on the run's own instances started with those activation heights on a chain of the fixture's shape, the coins read from that chain (`tools/cpp_era_run.sh`); its row sums them.)
+(– : no run; a file with no spend form has a ledger and no corpus. The classified runs are the `cpp-<stem>` rows of §2, each with its citation and its smallest witness. bsv-rs refuses a word without SIGHASH_FORKID or GENESIS (`engine.word-out-of-scope`) and, since 0.12.0, judges one whose coin alone is from before Genesis; on a word outside its scope an agreement is two refusals and not a judgment; the last bsv-rs figure counts the spends whose word the crate judges. `txvalidationcache_tests`' `CheckInputs` calls carry their own chain context, so they are projected at the test's own era, one corpus per node configuration (`cpp-txvalidationcache-t<tip>-g<genesis>-c<chronicle>`, the ledger's `groups`), each run on the run's own instances started with those activation heights on a chain of the fixture's shape, the coins read from that chain (`tools/cpp_era_run.sh`); its row sums them.)
 
 ## 2. Every class, with its citation and its smallest witness
 
@@ -349,7 +353,7 @@ The published redacted rows below are retained verbatim from `docs/CONFORMANCE-2
 
 ### bsv-rs (9 class rows)
 
-(These rows were written again on 2026-12-28 at the commit `02863565`, after bsv-rs's column moved.)
+(These rows were written again on 2026-12-28 at the commit `944302b7`, after bsv-rs's column moved.)
 
 | class | kind | ruling | corpus · column | entries | smallest witness (replay: `tools/witness.sh <id>`) | decided by |
 |---|---|---|---|---|---|---|
