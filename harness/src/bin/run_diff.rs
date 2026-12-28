@@ -34,7 +34,7 @@
 //! A bsv-rs ABORT on an entry the spec decides (valid or invalid) is a WITNESS, filed
 //! before any row (`abort_class`; D15 as written, ruled 2026-09-24 on #42: an engine's
 //! abort on an input the reference decides is a witness, never an undecided run; DESIGN
-//! §2.1): a RESOURCE abort (its local memory budget, `Verdict::Resource`) under
+//! §2.1): a RESOURCE abort (a limit of its own, `Verdict::Resource`; the harness names it no memory budget) under
 //! `engine.resource-abort`, a PANIC of the crate (`Verdict::Panic`, caught by
 //! `engine::run_input`) under `engine.exception` (#32's third lens: a panic was skipped as
 //! undecided until then); `undecided` remains for a spend in a block from before Genesis (NotApplicable) and for

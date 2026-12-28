@@ -4,7 +4,7 @@
   "generator": "bsv-script-harness policy_witnesses 0.0.1 (#21: the policy-default witnesses)",
   "seed": "none (constructed)",
   "count": 3,
-  "sha256": "0e474a3bf9ab5982f1830fbc09e5e2961ad61e50f39dcdd49738f0064d2a7f42 (policy-defaults.jsonl); 1cf19696a586f811cbff4fccc5828f16fc82b1f4be65809b6a5c7483a00ee6f3 (policy-defaults-large.jsonl, 20586835 bytes)",
+  "sha256": "7d5a246824bf40f65667fb2904110073566baf7e7eead083c43b61b7edb91754 (policy-defaults.jsonl); 43b49d09e0ebb8d712defbcc18a081208ebfac7de8c443a1eb85bb256a8a55fb (policy-defaults-large.jsonl, 20586835 bytes)",
   "families": {
     "witness-policy/dust": 1,
     "witness-policy/stack-memory": 1,
@@ -22,12 +22,12 @@
   "implementations": [
     {
       "name": "bsv-rs",
-      "version": "0.3.30",
+      "version": "0.12.0",
       "config": {
-        "also": "witness-policy-00001 under memory_limit 104,857,600 and 100,000,000 (the expect keys): invalid under every key, the crate's mempool-path policy of 100,000,000 bytes refusing first",
+        "also": "witness-policy-00001 under memory_limit 104,857,600 (invalid, the crate's mempool-path policy of 100,000,000 bytes) and 100,000,000 (undecided, the local budget reached first), the expect keys",
         "flags": 4016127,
         "flags_names": "P2SH,STRICTENC,DERSIG,LOW_S,NULLDUMMY,SIGPUSHONLY,MINIMALDATA,DISCOURAGE_UPGRADABLE_NOPS,CLEANSTACK,CHECKLOCKTIMEVERIFY,CHECKSEQUENCEVERIFY,NULLFAIL,SIGHASH_FORKID,GENESIS,UTXO_AFTER_GENESIS,CHRONICLE,UTXO_AFTER_CHRONICLE",
-        "memory_limit": 32000000,
+        "memory_limit": "no local budget (Some(usize::MAX)): the node's own figures decide, maxstackmemoryusagepolicy at its default of 100,000,000 bytes under a standard word, no consensus figure under a block word",
         "mode": "under the flag word 0x3D47FF (Spend::set_flags: the word's rules under the reference's version gate at every site), the transaction's own version",
         "require_push_only": true
       }

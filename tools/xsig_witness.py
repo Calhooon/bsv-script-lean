@@ -612,7 +612,7 @@ def restamp_manifest():
     entries = [json.loads(line) for line in body.decode().splitlines() if line.strip()]
     keys = sorted({k for e in entries for k in e["expect"]})
     conf = {
-        "bsv-rs": {"memory_limit": 100000000, "require_push_only": True, "words": "per-input",
+        "bsv-rs": {"memory_limit": re.search(r'NO_LOCAL_BUDGET: &str = "([^"]+)"', (ROOT / "harness/src/engine.rs").read_text()).group(1), "require_push_only": True, "words": "per-input",
                    "mode": "the reference's word per input from the entry's spend height and the coin's height (engine::word_for: the block word of the spend's era when params.consensus, the standard word otherwise, the coin's Genesis and Chronicle markers by the coin's era; a spend in a block from before Genesis is not applicable = undecided), the transaction's own version"},
         "go-sdk": {"adapter": GOSDK_ADAPTER, "mode": WORD_MODE},
         "go-sdk-mempool": {"adapter": GOSDK_ADAPTER, "mode": MEMPOOL_MODE},

@@ -112,6 +112,10 @@ fn run() -> Result<(), String> {
         }
         cfg = EngineConfig::try_from_json(&imp.config)?;
     }
+    if record {
+        // a column is recorded under no local budget (engine.rs NO_LOCAL_BUDGET), whatever figure it stood under before
+        cfg.memory_limit = None;
+    }
     let prev_hook = std::panic::take_hook();
     std::panic::set_hook(Box::new(|_| {}));
     let t0 = std::time::Instant::now();
