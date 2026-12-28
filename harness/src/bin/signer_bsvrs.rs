@@ -1,9 +1,9 @@
-//! bsv-rs signer adapter for #147, measured at bsv-rs v0.7.0 = 5841f98c (#148 d-bis).
+//! bsv-rs signer adapter for #147, at the pinned bsv-rs (0.12.0 since 2026-12-28, 0.7.0 from 2026-10-17, #148 d-bis).
 //! The node column judges the output. Public templates use SigningContext,
-//! which dispatches by hash type at 0.7.0 (template.rs:133-154); the explicit
+//! which dispatches by hash type since 0.7.0 (template.rs:164-191 at 0.12.0); the explicit
 //! scriptCode path uses compute_sighash_dispatched_for_signing, like the hand
 //! control; api-context-scriptcode passes the corpus scriptCode through the
-//! 0.7.0 public override SigningContext::with_script_code (template.rs:114-117).
+//! public override SigningContext::with_script_code (since 0.7.0; template.rs:145-148 at 0.12.0).
 
 use std::io::{BufRead, Write};
 use std::path::Path;
@@ -187,7 +187,7 @@ fn sign(row: &Row, method: &str, traces: &mut Vec<Trace>) -> Result<String> {
                     .compute_sighash(si.sighash_type)
                     .map_err(|e| e.to_string())?,
                 (None, "api-scriptcode") => compute_sighash_dispatched_for_signing(&params),
-                // The library selects the lock; 0.7.0 dispatches by hash type.
+                // The library selects the lock and, since 0.7.0, dispatches by hash type.
                 _ => context
                     .compute_sighash(si.sighash_type)
                     .map_err(|e| e.to_string())?,
