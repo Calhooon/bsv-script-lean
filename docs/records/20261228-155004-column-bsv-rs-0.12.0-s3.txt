@@ -1,5 +1,5 @@
 tools/column.py receipt (make column IMPL=bsv-rs PIN=0.12.0 COMMIT=8c9d0bf75e6f2354c620f8cf1492f5945c3498e1); every command with its cwd, UTC start, 1-minute load and exit
-column: bsv-rs at 0.12.0 (pin move 0.7.0 -> 0.12.0); tree f5085625cddc on lane/repin-012; host Johns-Mac-Studio; start 2026-12-28T15:50:04Z; load1 14.57
+column: bsv-rs at 0.12.0 (pin move 0.7.0 -> 0.12.0); tree f5085625cddc on lane/repin-012; host the Studio; start 2026-12-28T15:50:04Z; load1 14.57
 $ cargo update -p bsv-rs --precise 0.12.0    [cwd harness; start 2026-12-28T15:50:04Z; load1 14.57]
   exit 0; end 2026-12-28T15:50:05Z; 1.2 s
 $ cargo build --release --locked --quiet --bin spec_recorded --bin run_diff --bin run_bsvrs    [cwd harness; start 2026-12-28T15:50:05Z; load1 13.73]

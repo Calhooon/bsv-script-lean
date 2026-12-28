@@ -181,6 +181,6 @@ charged against the memory budget before the result exists (`padRight`, `limited
 | rule | corpus entries | `[SRC]` |
 |---|---|---|
 | `splice.num2bin.width` | 410 | `interpreter.cpp:1741–1778`, `1780–1792`; `limitedstack.cpp:60–69` (`padRight`) |
-| `splice.num2bin.memory` | 2 | `interpreter.cpp:1771–1777`, `configscriptpolicy.cpp:139–154`; bsv-rs at 0.3.30 `spend.rs:94` (the default mode's 32,000,000), `96–101` (a word's budget, the node's policy default), `1174–1175` (`OP_NUM2BIN`'s element check); before: `spend.rs:54` at 0.3.24, `1018` at 0.3.27 |
+| `splice.num2bin.memory` | 2 | `interpreter.cpp:1771–1777`, `configscriptpolicy.cpp:139–154`; `src/policy/policy.h:153`; bsv-rs at 0.12.0 `src/script/spend/limits.rs:44` (the crate's own default, 32,000,000 in every mode), `81` (the budget a caller names), `267–291` (the node's figures, a verdict); before: `spend.rs:54` at 0.3.24, `1018` at 0.3.27 |
 | `flags.v1.minimaldata.push`, `flags.v1.minimaldata.number` | 36 | `interpreter.cpp:433–434`, `473–479`, `331–358`; `script_num.cpp:53–89`, `int_serialization.h:97–129`; the reads `546`, `577`, `622`, `624`, `655`, `680`, `709`, `717`, `745`, `753`, `1015`, `1129`, `1163`, `1235`, `1300–1301`, `1386–1390`, `1524`, `1551`, `1717`, `1747`; `policy.h:190` |
 

@@ -61,6 +61,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import host_vars  # noqa: E402  the public label of this machine
 RECORDS = os.path.join(ROOT, "docs", "records")
 OBLIGATIONS = "corpus/teranode/obligations.json"
 ABSENCES = "corpus/teranode/absences.json"

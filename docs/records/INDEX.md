@@ -224,7 +224,7 @@ Kinds: make-check, make-check-box and make-check-modal are the tripwire's record
 | 2026-10-17 02:03:26 | [20261017-020326-s3-147-signer-column-go-sdk-s3.json](20261017-020326-s3-147-signer-column-go-sdk-s3.json) | measurement |  |  |  |
 | 2026-10-17 02:03:26 | [20261017-020326-s3-147-signer-column-bsv-rs-s3.json](20261017-020326-s3-147-signer-column-bsv-rs-s3.json) | measurement |  |  |  |
 | 2026-10-17 01:56:02 | [20261017-015602-column-bsv-rs-0.7.0-s3.txt](20261017-015602-column-bsv-rs-0.7.0-s3.txt) | measurement |  |  |  |
-| 2026-10-17 01:56:02 | [20261017-015602-column-bsv-rs-0.7.0-s3.md](20261017-015602-column-bsv-rs-0.7.0-s3.md) | measurement |  |  | `docs/PROVENANCE.md`, `docs/WRITE-UP.md`, `docs/recon.md` |
+| 2026-10-17 01:56:02 | [20261017-015602-column-bsv-rs-0.7.0-s3.md](20261017-015602-column-bsv-rs-0.7.0-s3.md) | measurement |  |  | `docs/PROVENANCE.md`, `docs/recon.md` |
 | 2026-10-17 01:56:02 | [20261017-015602-column-bsv-rs-0.7.0-s3.json](20261017-015602-column-bsv-rs-0.7.0-s3.json) | measurement |  |  |  |
 | 2026-10-17 01:52:16 | [20261017-015216-s3-152-signer-chain-set.jsonl](20261017-015216-s3-152-signer-chain-set.jsonl) | other |  |  |  |
 | 2026-10-17 01:52:16 | [20261017-015216-s3-152-signer-chain-s3.md](20261017-015216-s3-152-signer-chain-s3.md) | other | 33cf7316 |  |  |
