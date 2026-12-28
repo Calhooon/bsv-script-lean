@@ -65,7 +65,6 @@ import io
 import os
 import re
 import shutil
-import socket
 import subprocess
 import sys
 import tarfile
@@ -397,9 +396,11 @@ def _report(r: dict) -> bool:
 def check(label: str = "tree", committed: bool = False):
     """The tripwire on Modal on the CURRENT working tree (or, with --committed, on the tree of HEAD alone): exit 0 iff
     `make check-local` is GREEN there. The record names the commit; its stamp is the run's start time in the container."""
+    sys.path.insert(0, str(ROOT / "tools"))  # here and not above: in the container this module lives beside no tree
+    import host_vars
     name = _tree_name(committed)
     app_id = getattr(app, "app_id", None) or ""
-    ok = _report(check_remote.remote(_ship(committed), label, name, app_id, socket.gethostname()))
+    ok = _report(check_remote.remote(_ship(committed), label, name, app_id, host_vars.record_host()))
     sys.exit(0 if ok else 1)
 
 

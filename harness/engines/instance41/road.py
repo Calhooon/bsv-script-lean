@@ -10,12 +10,14 @@ listeners) and checks the disk headroom. No corpus file is rewritten.
 
 import hashlib
 import json
-import socket
 import subprocess
 import sys
 from pathlib import Path
 
 import instance
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+import host_vars  # noqa: E402  tools/host_vars.py, the public label of this machine
 
 
 def attest():
@@ -44,7 +46,7 @@ def attest():
             "binary_sha256": instance.BINARY_SHA256,
             "settings_hash": hashlib.sha256(canonical).hexdigest(),
             "settings_hash_definition": "sha256 of UTF-8 compact sorted-key JSON of settings",
-            "settings": settings, "host": socket.gethostname(), "pid": state["pid"],
+            "settings": settings, "host": host_vars.record_host(), "pid": state["pid"],
             "listeners": addresses, "rpc": instance.RPC_URL,
             "validator": "127.0.0.1:8081"}
 
